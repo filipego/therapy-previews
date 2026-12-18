@@ -1,0 +1,159 @@
+/* Teamer Counseling, Version 1: page structure, type and sections. Team, portraits and the bio dialog are in team.css. */
+:root{
+--paper:#fff;--cream:#f7f3ed;--cream-deep:#efe8dc;--hair:#ece6dc;
+--text:#1b1b1b;--ink:#4a4a4a;
+--teal:#00776e;--teal-hover:#005f58;
+--sans:"Inter",sans-serif;
+--section:136px;--title-gap:clamp(48px,7.8vw,112px);
+--lead:clamp(21px,1.8vw,26px);
+--radius:clamp(14px,1.5vw,20px)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--text);font:400 16px/1.65 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cream-deep);color:var(--text)}
+.wrap{width:min(91%,1440px);margin-inline:auto}
+h1,h2,h3{color:var(--text);font-family:var(--sans);font-weight:620;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,60px);line-height:1.06}
+p{max-width:70ch;text-wrap:pretty}
+a,button{font:inherit;color:var(--text);cursor:pointer}
+button{border:0;background:none;padding:0}
+a{text-decoration:none;text-underline-offset:5px}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+address{font-style:normal}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+
+/* sections: white and cream alternate, nothing drawn between them */
+.space{padding-block:var(--section)}
+.band{background:var(--cream)}
+section h2{margin-top:-.16em}
+@supports (text-box-trim:trim-start){section h2{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}}
+.lead{font-size:var(--lead);line-height:1.4;letter-spacing:-.02em;max-width:34ch}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.arrow-link svg{flex:none}
+
+/* header */
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 0;font-size:15px;font-weight:500;position:relative}
+.home-link{display:block}
+.logo{width:clamp(190px,17vw,240px)}
+#main-nav{display:flex;align-items:center;gap:clamp(16px,2.3vw,44px)}
+.phone{display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* hero: words on the left, the three therapists on the right */
+.hero{display:grid;grid-template-columns:minmax(0,45%) minmax(0,49%);justify-content:space-between;align-items:center;padding:clamp(48px,6vw,88px) 0 var(--section)}
+.hero h1{font-size:clamp(40px,4.45vw,66px);line-height:1.06;letter-spacing:-.03em}
+.opening p{margin-top:36px;font-size:clamp(19px,1.5vw,21px);line-height:1.5;letter-spacing:-.015em;max-width:34ch}
+.button{display:flex;align-items:center;width:fit-content;gap:24px;margin-top:44px;padding:14px 26px;border-radius:40px;background:var(--teal);color:#fff;font-size:16px;font-weight:500;transition:background .2s}
+.button:hover{background:var(--teal-hover);text-decoration:none}
+
+/* about: title on its own row, lead left and body right starting on one line */
+.ab{display:grid;grid-template-columns:minmax(0,44%) minmax(0,calc(50% - 24px));justify-content:space-between;align-items:start;row-gap:var(--title-gap)}
+.ab h2{grid-column:1/-1}
+.ab-body p+p{margin-top:20px}
+
+/* we can help: the nine issues, all equal, light lines only between rows */
+.help-body{margin-top:var(--title-gap)}
+.help-body .lead{max-width:none}
+.sv-list{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,5),auto);grid-template-columns:1fr 1fr;column-gap:48px;margin-top:48px;font-size:18px;line-height:1.4;letter-spacing:-.015em}
+.sv-list li{padding:14px 0;border-bottom:1px solid var(--hair)}
+.sv-list li.end{border-bottom:0}
+
+
+/* services: pills down the left, the chosen service on the right */
+.sv-body{display:grid;grid-template-columns:minmax(0,24%) minmax(0,calc(50% - 24px));justify-content:space-between;align-items:start;margin-top:var(--title-gap)}
+.choices{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.choices button{white-space:nowrap;padding:9px 16px;border-radius:40px;background:var(--paper);font-size:15px;font-weight:500;line-height:1.45;letter-spacing:0;transition:background .2s}
+.choices button:hover{background:var(--cream-deep)}
+.choices [aria-pressed=true],.choices [aria-pressed=true]:hover{background:var(--teal);color:#fff}
+.panels h3{font-size:clamp(28px,2.6vw,38px);line-height:1.1;letter-spacing:-.03em}
+.panels .lead{margin-top:20px;max-width:62ch;font-size:16px;line-height:1.65;letter-spacing:-.011em}
+
+/* rates and insurance: a short teaser, three equal notes */
+.rt-body{margin-top:var(--title-gap)}
+.rt-body .lead{max-width:none}
+.rt-items{margin-top:clamp(56px,6.4vw,92px)}
+.rt-items li{display:grid;grid-template-columns:minmax(0,32%) minmax(0,calc(50% - 24px));justify-content:space-between;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--cream-deep)}
+.rt-items li:first-child{padding-top:0}
+.rt-items li:last-child{border-bottom:0;padding-bottom:0}
+.rt-items h3{font-size:22px;font-weight:500;line-height:1.3;letter-spacing:-.02em}
+.rt-items p{font-size:18px;line-height:1.55;letter-spacing:-.015em;max-width:52ch;text-wrap:pretty}
+.rt-body .arrow-link{margin-top:56px}
+
+/* contact: details in one row, then the map across the page */
+.ct-list{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(32px,4vw,64px);row-gap:28px;margin-top:var(--title-gap)}
+.ct-list dt{margin-bottom:10px;font-size:14px;color:var(--ink)}
+.ct-list dd{font-size:clamp(19px,1.6vw,23px);font-weight:500;line-height:1.4;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ct-list a{text-decoration:underline;text-decoration-thickness:1px}
+.ct-list address{font:400 16px/1.6 var(--sans);letter-spacing:-.011em;padding-top:4px}
+.ct-map{display:block;width:100%;height:440px;margin-top:clamp(48px,5.5vw,80px);border:0;border-radius:var(--radius)}
+
+/* footer */
+.site-footer{background:var(--cream);padding:var(--section) 0 96px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,216px);column-gap:24px;row-gap:48px;align-items:start}
+.footer-logo{display:block;width:fit-content}
+.footer-logo img{width:220px}
+.footer-col h2{margin:0 0 14px;font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em}
+.footer-col ul{display:grid;gap:6px}
+.footer-col li,.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{margin-top:64px;padding-top:32px;border-top:1px solid var(--cream-deep)}
+.footer-base p{font-size:14px;line-height:1.5;color:var(--ink)}
+
+@media(max-width:1180px){
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-logo{grid-column:1/-1}
+}
+@media(max-width:1020px){
+.phone{display:none}
+.hero{grid-template-columns:minmax(0,46%) minmax(0,50%)}
+}
+@media(max-width:900px){
+.hero{grid-template-columns:100%;row-gap:56px}
+.hero h1{font-size:min(9.4vw,76px)}
+.sv-body{grid-template-columns:100%;row-gap:32px}
+.choices{flex-direction:row;flex-wrap:wrap}
+.rt-items li{grid-template-columns:100%;row-gap:8px;padding:22px 0}
+
+}
+@media(max-width:820px){
+:root{--section:88px}
+.wrap{width:calc(100% - 48px)}
+.ab{grid-template-columns:100%;row-gap:28px}
+.ab h2{margin-bottom:calc(var(--title-gap) - 28px)}
+.sv-list{display:block}
+.sv-list li.end{border-bottom:1px solid var(--hair)}
+.sv-list li:last-child{border-bottom:0}
+/* phone and tablet menu: opens at once, no slide */
+header{z-index:20}
+.home-link,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+.bars{position:relative;display:block;width:26px;height:18px}
+.bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text)}
+.bars i:nth-child(1){top:0}.bars i:nth-child(2){top:8px}.bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav{display:none;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:112px 24px 32px;background:var(--paper);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(27,27,27,.12),0 30px 60px rgba(27,27,27,.18);font-size:24px;font-weight:540;letter-spacing:-.025em}
+#main-nav.is-open{display:flex}
+#main-nav a{padding:14px 0}
+#main-nav a:hover{text-decoration:none}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:40px;background:var(--teal);color:#fff;font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+}
+@media(max-width:620px){
+.button{padding:10px 20px;gap:16px;font-size:15px}
+.ct-list{grid-template-columns:100%}
+.footer-top{grid-template-columns:max-content minmax(0,1fr);column-gap:48px;row-gap:40px}
+.footer-col:last-child{grid-column:1/-1}
+}
+@media(max-width:520px){
+.logo{width:min(52vw,200px)}
+h2{font-size:clamp(34px,10.5vw,44px)}
+.hero h1{font-size:clamp(40px,11.6vw,56px)}
+.opening p{font-size:19px}
+.sv-list{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
