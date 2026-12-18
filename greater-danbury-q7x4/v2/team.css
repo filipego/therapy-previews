@@ -1,0 +1,524 @@
+/* Meet our team: three options, for review. */
+.review-note{width:min(91%,1440px);margin:0 auto;padding:12px 20px;border:1.5px dashed #367582;border-radius:12px;background:#fff;font-size:14px;color:#2b5d68}
+.review-note strong{color:#1b1b1b;margin-right:6px}
+.review-note span{opacity:.75;margin-left:6px}
+.tm{--tm-display:var(--display);--tm-ease:cubic-bezier(.16,1,.3,1)}
+.tm h2{font:620 clamp(40px,4.2vw,64px)/1.06 var(--tm-display);letter-spacing:-.04em}
+.tm h2{isolation:isolate}
+.tm mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.tm mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f6c9c7' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.tm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:64px 96px;align-items:end;margin-bottom:72px}
+.tm-lead{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;font-weight:400;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.tm-filter{border:0;min-width:0}
+.tm-filter legend{font-size:15px;font-weight:500;color:var(--text)}
+.tm-filter .status{margin-top:16px}
+.tm-people{list-style:none}
+.tm-person a{display:block;line-height:1.25}
+.tm-person a:hover{text-decoration:none}
+.tm-photo{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:24%;overflow:hidden;background:var(--sea);font:540 clamp(20px,2.4vw,34px)/1 var(--tm-display);color:var(--text)}
+.tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 28%;transition:transform .6s var(--tm-ease)}
+.tm-person a:hover img{transform:scale(1.05)}
+.tm-text{display:block;margin-top:16px;text-align:center}
+.tm-name{display:block;font-size:17px;font-weight:500;color:var(--text)}
+.tm-cred{display:block;margin-top:4px;font-size:14px;color:var(--ink)}
+.tm-person a:hover .tm-name{text-decoration:underline;text-underline-offset:5px}
+.tm-person[hidden]{display:none}
+.tm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Option 1: grid, non-matches removed */
+.tm--hide .tm-people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 32px}
+
+/* Option 2: matches grow, the rest shrink and fade */
+.tm--grow .tm-people{display:flex;flex-wrap:wrap;gap:48px 32px;align-items:flex-start}
+.tm--grow .tm-people{--n:5}
+.tm--grow .tm-person{width:calc((100% - 192px)/7)}
+.tm--grow .tm-person.is-match{width:calc((100% - (var(--n) - 1)*32px)/var(--n))}
+.tm--grow .tm-person.is-match .tm-name{font-size:19px}
+.tm--grow .tm-person.is-rest{width:64px;margin-right:-16px;opacity:.55;filter:grayscale(1);transition:opacity .2s,filter .2s}
+.tm--grow .tm-person.is-rest:hover,.tm--grow .tm-person.is-rest:focus-within{opacity:1;filter:none}
+.tm--grow .tm-person.is-rest .tm-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.tm--grow .tm-person.is-rest .tm-photo{font-size:18px}
+.tm--grow .tm-break{flex-basis:100%;height:0;margin-top:-16px}
+
+/* Option 3: moving title, staggered round photos */
+.tm--fun{overflow-x:clip}
+.tm-marquee{margin-bottom:72px;white-space:nowrap}
+.tm-track{display:inline-flex;gap:.45em;padding-right:.45em;font:540 clamp(72px,11vw,168px)/1.1 var(--tm-display);letter-spacing:-.04em;color:var(--text)}
+.tm-track span:nth-child(even){color:var(--sea)}
+@media(prefers-reduced-motion:no-preference){.tm-track{animation:tm-roll 48s linear infinite}}
+@keyframes tm-roll{to{transform:translateX(-50%)}}
+.tm--fun .tm-people{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 32px}
+.tm--fun .tm-photo{border-radius:50%}
+
+@media(max-width:1020px){
+.tm-head{grid-template-columns:1fr;align-items:start;margin-bottom:56px}
+.tm--hide .tm-people{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tm--grow .tm-person{width:calc((100% - 128px)/5)}
+.tm--grow .tm-person.is-match{width:calc((100% - 64px)/3)}
+.tm--fun .tm-people{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:620px){
+.review-note{width:calc(100% - 48px)}
+.review-note span{display:block;margin:4px 0 0}
+.tm--hide .tm-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+.tm--grow .tm-people{gap:32px 20px}
+.tm--grow .tm-person{width:calc((100% - 40px)/3)}
+.tm--grow .tm-person.is-match{width:calc((100% - 20px)/2)}
+.tm--grow .tm-person.is-rest{width:48px;margin-right:-8px}
+.tm--grow .tm-name{font-size:15px}
+.tm--fun .tm-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+.tm-marquee{margin-bottom:48px}
+}
+
+/* Hero: headline baseline sits level with the bottom of the button */
+
+
+/* Team on tablet and phone */
+@media(max-width:1020px){
+.tm-head{gap:40px}
+.tm-lead{max-width:60ch}
+}
+@media(max-width:620px){
+.tm-head{margin-bottom:40px}
+.tm-lead{margin-top:24px;font-size:18px}
+.tm-filter .chips{display:flex;flex-wrap:nowrap;gap:8px;margin-inline:-24px;padding:4px 24px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.tm-filter .chips::-webkit-scrollbar{display:none}
+.tm-filter .chip{flex:none;scroll-snap-align:start}
+.tm-filter .chip:last-child{margin-right:24px}
+.tm-filter .chip>span{padding:12px 20px;font-size:15px;white-space:nowrap}
+.tm-name{font-size:16px}
+}
+
+/* Version 2 hero: centered headline, button under it, full-width photo */
+body{overflow-x:clip}
+.opening{display:block;text-align:center;padding:88px 0 80px}
+.opening h1{white-space:normal;max-width:none;margin:0 auto;font-size:clamp(52px,8.4vw,128px);line-height:1}
+.opening p{margin:36px auto 0;max-width:44ch;font-size:clamp(18px,1.5vw,21px)}
+.opening .button{margin:32px auto 0}
+.hero .shore{width:100vw;max-width:none;margin-left:calc(50% - 50vw);height:clamp(300px,44vw,640px);border-radius:0;object-position:50% 60%}
+@media(max-width:820px){.opening{padding:56px 0 56px}.opening p{margin-top:28px}}
+
+/* Phone and tablet menu: hamburger button, panel slides down */
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .2s,top .45s cubic-bezier(.16,1,.3,1)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav .mobile-phone svg{display:none}
+@media(max-width:820px){
+header{z-index:20}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px;padding:0}
+#main-nav{display:flex;position:absolute;top:100%;left:-24px;right:-24px;width:auto;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 32px;background:var(--paper);border-radius:0 0 28px 28px;box-shadow:0 28px 48px -20px rgba(29,35,114,.22);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -60px 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1),visibility 0s}
+#main-nav a{padding:14px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s cubic-bezier(.16,1,.3,1)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:nth-child(1){transition-delay:.06s}
+#main-nav.is-open a:nth-child(2){transition-delay:.1s}
+#main-nav.is-open a:nth-child(3){transition-delay:.14s}
+#main-nav.is-open a:nth-child(4){transition-delay:.18s}
+#main-nav.is-open a:nth-child(5){transition-delay:.22s}
+#main-nav.is-open a:nth-child(6){transition-delay:.28s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:28px;padding:16px 24px;border-radius:40px;background:var(--sea);font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums;position:relative}
+#main-nav .mobile-phone::before{content:"";position:absolute;left:0;right:0;top:-14px;height:1px;background:var(--line)}
+#main-nav .mobile-phone svg{display:block}
+}
+
+/* Light blue band sits on "What we do" (right under the hero), not on specialties */
+.special{background:none}
+#services{background:var(--mist);box-shadow:0 0 0 100vmax var(--mist);clip-path:inset(0 -100vmax)}
+#services .choices button{background:var(--paper)!important}
+#services .choices button:hover{background:var(--sea)!important}
+#services .choices [aria-pressed=true]{background:var(--navy)!important;color:white}
+.hero{padding-bottom:clamp(48px,6vw,88px)}
+
+/* Even space above and below each section's content.
+   Big titles carry blank space above the letters, which made the top gap look larger. */
+section h2{margin-top:-.16em}
+.tm-track span{margin-top:-.19em}
+@supports (text-box-trim:trim-start){
+section h2,.tm-track span{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+}
+/* the last line of text in a section should not add its own space below */
+#insurance .billing p,#insurance .billing a,.locations .online,.contact form small{text-box-trim:trim-end;text-box-edge:cap alphabetic}
+.special details:last-of-type:not([open]) summary,#start details:last-of-type:not([open]) summary{padding-bottom:0}
+
+/* What we do: title and paragraph on the left, service buttons on the right (same as the team header) */
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:72px}
+#services .intro{max-width:none;margin:0;text-align:left}
+#services .intro p{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+#services .choices{flex-wrap:nowrap;justify-content:flex-start;gap:8px;margin:0}
+#services .choices button{flex:none;white-space:nowrap;padding:12px 20px;font:500 15px/1.45 var(--sans)}
+@media(max-width:1240px){.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:56px}#services .choices{flex-wrap:wrap}}
+@media(max-width:620px){
+.sv-head{gap:32px;margin-bottom:40px}
+#services .intro p{margin-top:24px;font-size:18px}
+}
+/* Button rows you can swipe (finger) or drag (mouse) on small screens */
+@media(max-width:620px){
+.tm-filter .chips,#services .choices{display:flex;flex-wrap:nowrap;gap:8px;margin-inline:calc((100% - 100vw)/2);padding:4px calc((100vw - 100%)/2);overflow-x:auto;scroll-padding-inline:calc((100vw - 100%)/2);scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);cursor:grab;user-select:none;-webkit-user-select:none}
+.tm-filter .chips::-webkit-scrollbar,#services .choices::-webkit-scrollbar{display:none}
+.tm-filter .chips.is-dragging,#services .choices.is-dragging{cursor:grabbing;scroll-snap-type:none}
+.tm-filter .chip:last-child{margin-right:0}
+}
+
+/* Smaller service and license buttons, same size on both rows */
+#services .choices button,.tm-filter .chip>span{padding:8px 14px!important;font:500 13px/1.45 var(--sans)!important;letter-spacing:0}
+.tm-filter .count{font-size:11px}
+#services .choices,.tm-filter .chips{gap:6px}
+@media(max-width:620px){.tm-filter .chips,#services .choices{scroll-snap-type:none}.tm-filter .chip{scroll-snap-align:none}}
+/* no sticky text column */
+.special .split>div:first-child{position:static}
+
+/* Specialties are part of "What we do" (as on the practice's own site) */
+.sv-special{margin-top:120px}
+.sv-special h3{font:620 clamp(32px,3vw,44px)/1.1 var(--display);letter-spacing:-.035em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.sv-special .split>div:first-child p:first-of-type{margin-top:28px}
+.sv-special summary{padding-block:14px}
+.sv-special details:first-of-type summary{padding-top:0}
+@media(max-width:820px){.sv-special{margin-top:80px}}
+/* specialties list lines up with the service text above it */
+@media(min-width:821px){.sv-special .split{grid-template-columns:49% 43%}.sv-special .split>div:first-child p{max-width:52ch}}
+/* hamburger sits level with the logo lettering (the logo's tails hang below its text) */
+.menu-toggle .bars{transform:translateY(-4px)}
+/* no line above the call button in the phone menu */
+@media(max-width:820px){#main-nav .mobile-phone::before{display:none}#main-nav .mobile-phone{margin-top:20px}}
+/* stronger shadow under the open phone menu so it lifts off the photo */
+@media(max-width:820px){
+#main-nav{box-shadow:0 10px 20px rgba(8,12,40,.32),0 30px 60px rgba(8,12,40,.5)}
+#main-nav.is-open{clip-path:inset(0 0 -140px 0)}
+}
+/* the phone menu drops from the very top of the screen, not from the line above the hero title */
+@media(max-width:820px){
+header>a:first-child,.menu-toggle{position:relative;z-index:3}
+#main-nav{top:0;padding-top:calc(100% * 0 + 104px)}
+}
+/* stacked layout: more room between "Explore all services" and the specialties list */
+@media(max-width:820px){.sv-special .split{gap:88px}}
+/* hero ends with the same space every other section uses */
+.hero{padding-bottom:var(--section)}
+/* buttons are a size smaller on phone */
+@media(max-width:620px){.button{padding:10px 20px;gap:16px;font-size:15px}}
+/* arrow on a link that sits at the end of a sentence */
+.inline-arrow{white-space:nowrap}
+.inline-arrow svg{display:inline-block;width:20px;height:20px;margin-left:4px;vertical-align:-4px}
+/* standalone links carry the arrow */
+.links a{display:inline-flex;align-items:center;gap:8px}
+/* "See all plans" sits under its sentence as its own link */
+.access .inline-arrow{display:flex;width:fit-content;align-items:center;gap:8px;margin-top:16px;font-size:17px;font-weight:500}
+.access .inline-arrow svg{margin-left:0;vertical-align:0}
+
+/* How to get started: same structure as "What we do" (title + paragraph, links on the right, then photo and steps) */
+#start .intro{max-width:none;margin:0;text-align:left}
+#start .intro p{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+#start .intro p+p{margin-top:16px;font-size:17px;letter-spacing:-.011em}
+#start .st-head .links{margin:0;flex-wrap:nowrap;white-space:nowrap}
+.st-body{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+.st-body .desk{margin:0;width:100%;height:auto;aspect-ratio:1.55;object-fit:cover;object-position:center 55%;border-radius:16px}
+.st-body details:first-of-type summary{padding-top:0}
+@media(max-width:1240px){#start .st-head .links{flex-wrap:wrap}}
+@media(max-width:820px){.st-body{grid-template-columns:100%;gap:40px}.st-body .desk{aspect-ratio:1.6}}
+@media(max-width:620px){#start .intro p{margin-top:24px;font-size:18px}#start .intro p+p{margin-top:12px;font-size:16px}}
+/* How to get started: more room above the photo row; steps centered against the photo */
+#start .st-head{margin-bottom:104px}
+@media(min-width:821px){.st-body{align-items:center}}
+@media(max-width:820px){#start .st-head{margin-bottom:56px}}
+
+/* How to get started + contact form are one section, last on the page */
+#start{background:var(--mist)}
+#start .st-body{align-items:start}
+#start .st-body .contact-form{min-width:0}
+/* background order: insurance takes the stronger blue, locations go plain */
+#insurance{background:var(--sea);box-shadow:0 0 0 100vmax var(--sea);clip-path:inset(0 -100vmax)}
+.locations{background:none}
+.site-footer{padding-top:var(--section)}
+@media(max-width:820px){#start .st-body{gap:56px}}
+
+/* How to get started, take 3: steps as a timeline, then photo beside the form */
+#start .st-head{margin-bottom:88px}
+.st-line{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.st-line li{position:relative;padding:36px 40px 0 0;border-top:1.5px solid rgba(29,35,114,.3)}
+.st-line li:last-child{padding-right:0}
+.st-line li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--navy)}
+.st-line h3{font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--text)}
+.st-line p{margin-top:12px;font-size:16px;line-height:1.55;color:var(--text)}
+.st-line a{font-weight:600;color:#161b62;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.st-contact{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:stretch;margin-top:104px}
+.st-photo{position:relative;min-height:320px}
+.st-photo .desk{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:center;border-radius:16px}
+.st-form{min-width:0}
+.st-form .hand{margin:0 0 32px;font-size:clamp(30px,3vw,42px)}
+@media(max-width:1020px){.st-line{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px}.st-line li:nth-child(2n){padding-right:0}}
+@media(max-width:820px){#start .st-head{margin-bottom:56px}.st-contact{grid-template-columns:100%;gap:40px;margin-top:72px}.st-photo{min-height:0;aspect-ratio:1.5}}
+@media(max-width:620px){
+.st-line{grid-template-columns:100%;row-gap:0}
+.st-line li{padding:0 0 36px 28px;border-top:0;border-left:1.5px solid rgba(29,35,114,.3)}
+.st-line li:last-child{padding-bottom:0}
+.st-line li::before{top:0;left:-7px}
+.st-line h3{font-size:20px;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+}
+/* form fields use the page off-white (same as the footer), not pure white */
+.field input,.field textarea{background:var(--paper)}
+
+/* How to get started, take 4: two ways to reach us as cards, then two plain notes */
+.st-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.st-ways article{padding:40px;border-radius:16px;background:var(--paper)}
+.st-ways h3,.st-notes h3{font:600 22px/1.2 var(--display);letter-spacing:-.02em;color:var(--text)}
+.st-big{display:block;width:fit-content;max-width:100%;margin-top:20px;font:620 clamp(24px,2.7vw,40px)/1.1 var(--display);letter-spacing:-.035em;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+.st-big:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.st-ways p,.st-notes p{margin-top:16px;max-width:52ch;font-size:16px;line-height:1.55;color:var(--text)}
+.st-ways p a{font-weight:600;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.st-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px}
+.st-notes>div{padding-inline:40px}
+.st-notes p{margin-top:12px}
+.st-ready{margin:0 0 32px;font:620 clamp(30px,2.8vw,40px)/1.1 var(--display);letter-spacing:-.035em;color:var(--text);text-box-trim:trim-start;text-box-edge:cap alphabetic}
+@media(max-width:820px){.st-ways,.st-notes{grid-template-columns:100%}.st-notes{gap:40px;margin-top:48px}}
+@media(max-width:620px){.st-ways{gap:16px}.st-ways article{padding:28px 24px}.st-notes>div{padding-inline:24px}}
+
+/* notes first, then the two contact cards right above the form */
+.st-notes{margin-top:0}
+.st-notes>div{padding-inline:0}
+.st-ways{margin-top:72px}
+.st-contact{margin-top:120px}
+@media(max-width:820px){.st-ways{margin-top:48px}.st-contact{margin-top:80px}}
+/* more room between the intro and the two notes */
+#start .st-head{margin-bottom:128px}
+@media(max-width:820px){#start .st-head{margin-bottom:72px}}
+/* softer, slightly blue-tinted white for the cards and form fields on the light blue section */
+#start{--soft:#f0f6f7}
+#start .st-ways article,#start .field input,#start .field textarea{background:var(--soft)}
+/* last block on the page: less empty space under the footer */
+.site-footer{padding-bottom:80px}
+/* footer: column titles lead, links are smaller; roomier on tablet; less space underneath */
+.footer-col h2{font-size:17px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-col ul{gap:6px}
+.footer-brand p{font-size:15px;line-height:1.5}
+.site-footer{padding-bottom:56px}
+@media(max-width:1020px){.footer-top{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}.footer-brand{grid-column:1/-1}}
+@media(max-width:620px){.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}.footer-col:last-child{grid-column:1/-1}}
+/* contact boxes are as wide as the note paragraphs above them */
+#start{--note-w:470px}
+#start .st-notes p{max-width:var(--note-w)}
+@media(min-width:821px){#start .st-ways article{max-width:var(--note-w)}}
+/* footer base: copyright sits on the last line of the paragraph; paragraph a bit wider, no lone last word */
+@media(min-width:821px){.footer-base{align-items:flex-end}}
+.footer-base p:first-child{max-width:68ch;text-wrap:pretty}
+/* footer columns: each as wide as its own text, with the same gap between them */
+@media(min-width:621px){
+.footer-top{grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:clamp(56px,7vw,104px)}
+.footer-col{overflow-wrap:normal}
+}
+@media(min-width:621px) and (max-width:1020px){
+.footer-top{grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:clamp(56px,10vw,104px)}
+.footer-brand{grid-column:1/-1}
+}
+/* footer columns: equal width, so the three titles start the same distance apart, and further apart */
+@media(min-width:1021px){.footer-top{grid-template-columns:minmax(0,1fr) repeat(3,216px);column-gap:24px}}
+@media(min-width:621px) and (max-width:1020px){.footer-top{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}}
+/* Call us / Email us without the box, same plain style as the two notes above */
+#start .st-ways article{padding:0;background:none;border-radius:0}
+#start .st-ways p{margin-top:12px;max-width:none}
+#start .st-ways{margin-top:64px}
+@media(max-width:820px){#start .st-ways{gap:40px;margin-top:40px}}
+/* a little more room between the two rows of get-started items */
+#start .st-ways{margin-top:88px}
+@media(max-width:820px){#start .st-ways{margin-top:40px}}
+
+/* Insurance and fees + Our locations: same header and pill buttons as "What we do" */
+#insurance .intro,#locations .intro{max-width:none;margin:0;text-align:left}
+#insurance .intro p,#locations .intro p{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.coverage,.office{display:block;margin-top:0}
+#insurance .choices,#locations .choices{flex-direction:row;align-items:center;flex-wrap:nowrap;justify-content:flex-start;gap:6px;margin:0}
+#insurance .choices button,#locations .choices button{flex:none;white-space:nowrap;padding:8px 14px!important;border-radius:40px;font:500 13px/1.45 var(--sans)!important;letter-spacing:0;color:var(--text);text-align:center}
+#insurance .choices button:after,#locations .choices button:after{display:none!important}
+#insurance .choices button{background:var(--paper)!important}
+#insurance .choices button:hover{background:var(--mist)!important}
+#locations .choices button{background:var(--mist)!important}
+#locations .choices button:hover{background:var(--sea)!important}
+#insurance .choices [aria-pressed=true],#locations .choices [aria-pressed=true]{background:var(--navy)!important;color:#fff}
+/* insurance body: the benefits note on the left, the plan details on the right */
+.ins-body{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+#insurance .billing{display:block;max-width:none;margin:0}
+#insurance .billing p{max-width:22ch;font:560 clamp(24px,2.3vw,34px)/1.2 var(--display);letter-spacing:-.03em;color:var(--text);text-box-trim:trim-start;text-box-edge:cap alphabetic}
+#insurance .billing a{display:inline-block;margin-top:28px;font-size:18px;font-weight:500;color:var(--text)}
+#insurance .panels h3:first-child{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+/* location panel: photo on the left, address on the right */
+.office article{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:center}
+.office article[hidden]{display:none}
+.office img{aspect-ratio:1.55;height:auto;width:100%;object-fit:cover}
+.office article>div{display:block;margin-top:0}
+.office address{font:560 clamp(24px,2.3vw,34px)/1.25 var(--display);letter-spacing:-.03em;font-style:normal;color:var(--text)}
+.office article .arrow-link{margin-top:28px}
+@media(max-width:1240px){#insurance .choices,#locations .choices{flex-wrap:wrap}}
+@media(max-width:820px){
+.ins-body,.office article{grid-template-columns:100%;gap:40px}
+.office article{gap:28px}
+#insurance .billing{order:2}
+#insurance .billing p{max-width:none}
+}
+@media(max-width:620px){#insurance .intro p,#locations .intro p{margin-top:24px;font-size:18px}}
+/* insurance section uses the full page width like the other sections */
+.coverage{max-width:none;margin:0}
+/* "See all plans": under the first paragraph on desktop, under the last one when stacked */
+.access .inline-arrow{grid-column:1;justify-self:start}
+@media(max-width:820px){.access .inline-arrow{margin-top:0}}
+.access .inline-arrow{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* Our locations title: same size and highlighter as "Meet our team" */
+#locations h2{font:620 clamp(40px,4.2vw,64px)/1.06 var(--display);letter-spacing:-.04em;isolation:isolate}
+#locations mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+#locations mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f6c9c7' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+/* insurance intro: one balanced block, no two-word last line */
+#insurance .intro p{max-width:none;text-wrap:balance}
+/* more room between a section's header (title, paragraph, buttons) and its content */
+.tm-head,#insurance .sv-head,#locations .sv-head{margin-bottom:112px}
+@media(max-width:1240px){.tm-head,#insurance .sv-head,#locations .sv-head{margin-bottom:80px}}
+@media(max-width:620px){.tm-head,#insurance .sv-head,#locations .sv-head{margin-bottom:56px}}
+/* service titles and insurance plan names: same size as "Our specialties" */
+#services .service article h3,.ins-names{font:620 clamp(32px,3vw,44px)/1.1 var(--display);letter-spacing:-.035em}
+.ins-names{gap:.18em}
+@media(max-width:820px){.ins-names{font-size:clamp(32px,3vw,44px)}}
+
+/* Insurance and fees, plan names large on the left, details on the right, benefits note below */
+.ins-body{display:block}
+#insurance .panels article{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+#insurance .panels article[hidden]{display:none}
+.ins-names{display:grid;gap:.12em;margin:0;padding:0;list-style:none;font:560 clamp(40px,4.6vw,68px)/1.08 var(--display);letter-spacing:-.04em;color:var(--text)}
+.ins-names li:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-info>p:first-child{margin-top:0;font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--text);text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-info h3{margin-top:40px}
+.ins-info p{color:var(--text)}
+#insurance .billing{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start;max-width:none;margin:104px 0 0;font-size:17px}
+#insurance .billing p{max-width:46ch;font:400 17px/1.55 var(--sans);letter-spacing:0;color:var(--text);text-box-trim:none}
+#insurance .billing a{display:inline;margin:0;font-size:17px;font-weight:500;justify-self:start}
+@media(max-width:820px){
+#insurance .panels article,#insurance .billing{grid-template-columns:100%}
+#insurance .panels article{gap:40px}
+.ins-names{font-size:clamp(36px,10vw,48px)}
+#insurance .billing{gap:16px;margin-top:64px;order:0}
+}
+/* plan names read as one line of text, not a stacked list; first paragraph same size as the others */
+#insurance h3.ins-names{display:block;margin:0;max-width:20ch;font:620 clamp(32px,3vw,44px)/1.15 var(--display);letter-spacing:-.035em;text-wrap:balance;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-info>p:first-child{font-size:inherit;line-height:inherit}
+
+/* In network: the copay sentence is the large line; the three plan groups are equal on the right */
+#insurance p.ins-names{display:block;margin:0;max-width:22ch;font:620 clamp(32px,3vw,44px)/1.15 var(--display);letter-spacing:-.035em;color:var(--text);text-wrap:balance;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-info>h3:first-child{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-info h3+p{margin-top:0}
+
+/* ===== Version 2 direction: centered, open, big type. "What we do" ===== */
+:root{interpolate-size:allow-keywords}
+.v2-head{max-width:860px;margin-inline:auto;text-align:center}
+.v2-head h2{margin-inline:auto}
+.v2-head>p{margin:40px auto 0;max-width:34ch;font:500 clamp(24px,2.6vw,38px)/1.25 var(--display);letter-spacing:-.03em;color:var(--text);text-wrap:balance}
+/* services: a stack of big names; the open one shows its photo and text */
+.v2-svc{margin-top:112px;text-align:center}
+.v2-svc summary{display:block;width:fit-content;margin-inline:auto;padding:.14em .3em;list-style:none;cursor:pointer;font:620 clamp(38px,6.2vw,92px)/1.04 var(--display);letter-spacing:-.04em;color:color-mix(in srgb,var(--text) 30%,var(--mist));transition:color .35s cubic-bezier(.16,1,.3,1)}
+.v2-svc summary::-webkit-details-marker{display:none}
+.v2-svc summary:hover,.v2-svc details[open] summary{color:var(--text)}
+.v2-svc summary:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:12px}
+.v2-svc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center;max-width:1080px;margin:36px auto 64px;text-align:left}
+.v2-svc-body img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:999px}
+.v2-svc-body p{max-width:52ch;font-size:17px;line-height:1.6;color:var(--text)}
+.v2-svc-body .arrow-link{margin-top:24px}
+@media(prefers-reduced-motion:no-preference){
+.v2-svc details::details-content{block-size:0;overflow:clip;opacity:0;transition:block-size .6s cubic-bezier(.16,1,.3,1),opacity .45s ease,content-visibility .6s allow-discrete}
+.v2-svc details[open]::details-content{block-size:auto;opacity:1}
+}
+/* specialties: centered intro, then large rounded tags */
+.v2-spec{margin-top:136px}
+.v2-spec .v2-head h3{font:620 clamp(32px,3vw,44px)/1.1 var(--display);letter-spacing:-.035em}
+.v2-spec .v2-head>p{margin-top:28px;max-width:60ch;font:400 clamp(17px,1.3vw,19px)/1.6 var(--sans);letter-spacing:0;text-wrap:pretty}
+.v2-spec .v2-head>p+p{margin-top:16px}
+.v2-spec .v2-head .arrow-link{margin:32px auto 0}
+#services .v2-tags .choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:980px;margin:72px auto 0;padding:0;overflow:visible;-webkit-mask-image:none;mask-image:none}
+#services .v2-tags .choices button{flex:none;padding:14px 26px!important;border-radius:999px;font:500 clamp(17px,1.5vw,21px)/1.3 var(--sans)!important;letter-spacing:-.01em;background:var(--paper)!important;color:var(--text);transition:background .25s,color .25s,transform .25s cubic-bezier(.16,1,.3,1)}
+#services .v2-tags .choices button:hover{background:var(--sea)!important}
+#services .v2-tags .choices button:active{transform:scale(.97)}
+#services .v2-tags .choices [aria-pressed=true]{background:var(--navy)!important;color:#fff}
+.v2-tags .panels{max-width:720px;margin:56px auto 0}
+.v2-tags .panels article{display:block}
+.v2-tags .panels article[hidden]{display:none}
+.v2-tags .panels ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:0;padding:0;list-style:none;font-size:17px;line-height:1.5;text-align:center}
+.v2-tags .panels article>p:first-child{text-align:center;margin-bottom:20px}
+.v2-tags .panels h4{margin-top:40px;font:600 22px/1.2 var(--display);letter-spacing:-.02em}
+.v2-tags .panels h4:first-child{margin-top:0}
+.v2-tags .panels h4+p{margin-top:12px;font-size:17px;line-height:1.6}
+@media(max-width:820px){
+.v2-head>p{margin-top:28px}
+.v2-svc{margin-top:72px}
+.v2-svc-body{grid-template-columns:100%;gap:28px;margin:24px auto 48px}
+.v2-svc-body img{border-radius:32px}
+.v2-spec{margin-top:88px}
+#services .v2-tags .choices{gap:8px;margin-top:48px}
+#services .v2-tags .choices button{padding:11px 18px!important}
+.v2-tags .panels{margin-top:40px}
+}
+.v2-svc summary::after,.v2-svc summary::before{display:none!important;content:none!important}
+
+/* What we do, round 2: all five services visible, each a narrower block, staggered left / right */
+.v2-head>p{max-width:56ch;font:400 clamp(18px,1.45vw,21px)/1.5 var(--sans);letter-spacing:-.015em;text-wrap:pretty}
+.v2-svc{display:grid;gap:40px;margin-top:104px;text-align:left}
+.v2-svc article{display:grid;grid-template-columns:300px minmax(0,1fr);gap:48px;align-items:center;width:min(100%,820px)}
+.v2-svc article:nth-child(even){margin-left:auto}
+.v2-svc article img{width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:999px}
+.v2-svc article h3{font:620 clamp(26px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.03em;color:var(--text)}
+.v2-svc article p{margin-top:14px;max-width:none;font-size:16px;line-height:1.6;color:var(--text)}
+.v2-svc article .arrow-link{margin-top:18px}
+@media(max-width:1020px){.v2-svc article{width:min(100%,680px);grid-template-columns:220px minmax(0,1fr);gap:32px}}
+@media(max-width:700px){
+.v2-svc{gap:56px;margin-top:64px}
+.v2-svc article,.v2-svc article:nth-child(even){width:100%;margin:0;grid-template-columns:100%;gap:24px}
+.v2-svc article img{border-radius:32px}
+}
+
+/* more room between the staggered services */
+.v2-svc{gap:96px}
+@media(max-width:1020px){.v2-svc{gap:72px}}
+@media(max-width:700px){.v2-svc{gap:56px}}
+
+/* Our locations: every office visible, staggered like the services */
+#locations .v2-head>p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.v2-loc address{margin-top:14px;font:400 16px/1.6 var(--sans);font-style:normal;letter-spacing:0;color:var(--text)}
+/* Our locations: bigger photos, and the staggered pair sits centered on the page */
+@media(min-width:701px){
+.v2-loc{max-width:1040px;margin-inline:auto}
+.v2-loc article{width:fit-content;grid-template-columns:400px 290px;gap:56px}
+}
+@media(min-width:701px) and (max-width:1020px){
+.v2-loc{max-width:680px}
+.v2-loc article{grid-template-columns:280px 250px;gap:36px}
+}
+/* Our locations: blocks reach the same left and right edges as the services above */
+@media(min-width:1021px){.v2-loc{max-width:none}.v2-loc article{grid-template-columns:440px 290px}}
+/* staggered blocks: a soft rise as each one scrolls in, and a slight drift on the photo */
+@media(min-width:701px) and (prefers-reduced-motion:no-preference){
+.v2-rise .v2-svc article{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.v2-rise .v2-svc article.is-in{opacity:1;transform:none}
+@supports (animation-timeline:view()){
+.v2-svc article img{animation:v2-drift linear both;animation-timeline:view()}
+@keyframes v2-drift{from{translate:0 16px}to{translate:0 -16px}}
+}
+}
+/* Insurance and fees on Version 2: title, paragraph and buttons centered; the rest unchanged */
+#insurance .sv-head{display:block;text-align:center}
+#insurance .intro{text-align:center}
+#insurance .intro p{max-width:56ch;margin-inline:auto;text-wrap:balance}
+#insurance .choices{justify-content:center;margin-top:40px}
+@media(max-width:820px){#insurance .choices{margin-top:28px}}
+/* How to get started on Version 2: title, text and the two links centered; the rest unchanged */
+#start .st-head{display:block;text-align:center}
+#start .st-head .intro{max-width:none;margin:0;text-align:center}
+#start .st-head .intro p{max-width:56ch;margin-inline:auto;text-wrap:balance}
+#start .st-head .links{display:flex;justify-content:center;flex-wrap:wrap;margin-top:40px}
+@media(max-width:820px){#start .st-head .links{margin-top:28px}}
+/* Version 2: no highlighter on the "Our locations" title */
+#locations mark{font-weight:inherit;padding:0}
+#locations mark::before{display:none}
+/* Our locations: the text column is only as wide as its text, so right-hand blocks end at the page edge */
+@media(min-width:1021px){.v2-loc article{grid-template-columns:440px max-content}}
+@media(min-width:701px) and (max-width:1020px){.v2-loc article{grid-template-columns:280px max-content}}
