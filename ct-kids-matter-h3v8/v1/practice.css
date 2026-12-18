@@ -1,0 +1,251 @@
+/* Counseling Associates of Greater Danbury: their logo colors and the sections their content needs. */
+:root{--navy:#4654a3;--sea:#cfe0c0;--mist:#eef4e8;--paper:#fbfbf8;--line:#c6d3bb;--sea-deep:#4f6b3f;--field:#8a9a80;--blush:#f4b8b6}
+:focus-visible{outline-color:#4654a3}
+header .logo{width:clamp(210px,22vw,300px);height:auto}
+/* hero: the team's own faces in place of a stock photo */
+.opening{grid-template-columns:minmax(0,1fr) 30%}
+.opening h1{font-size:min(5.5vw,88px)}
+.faces{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(8px,1.1vw,18px)}
+.faces li{aspect-ratio:1;border-radius:24%;overflow:hidden;background:var(--sea)}
+.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
+@media(max-width:1020px){.opening h1{font-size:min(8.6vw,80px)}}
+@media(max-width:700px){.opening h1{font-size:clamp(44px,13vw,64px);white-space:normal;max-width:none;line-height:1.02}.faces{grid-template-columns:repeat(4,1fr);gap:8px}}
+/* about */
+.ab{display:grid;grid-template-columns:minmax(0,46%) minmax(0,44%);justify-content:space-between;align-items:start}
+.ab-head h2,.ex h2,.ins-head h2,.ct h2{font-size:clamp(34px,4.2vw,60.48px)}
+.ab-head p{margin-top:24px;font-size:clamp(19px,1.6vw,23px);line-height:1.45;color:var(--text);text-wrap:pretty}
+.ab-body{font-size:17px;line-height:1.65;color:var(--text);text-wrap:pretty;padding-top:12px}
+@media(max-width:820px){.ab{grid-template-columns:100%;gap:32px}.ab-body{padding-top:0}}
+/* expertise and clientele: each list reads as one large line of text, every item the same size */
+#expertise{background:var(--mist)}
+.ex{display:grid;gap:clamp(72px,8vw,112px)}
+.ex-row h2{font-size:clamp(26px,2.2vw,32px);letter-spacing:-.03em}
+.ex-list{margin-top:28px;max-width:1180px;font:500 clamp(28px,3.5vw,52px)/1.22 var(--display);letter-spacing:-.035em;color:var(--text);text-wrap:pretty}
+.ex-list li{display:inline}
+.ex-list li:not(:last-child)::after{content:", "}
+@media(max-width:820px){.ex{gap:56px}.ex-list{margin-top:20px;line-height:1.28}}
+/* team cards open the bio */
+.tm-open{display:block;width:100%;text-align:inherit;line-height:1.25;color:inherit}
+button.tm-open:hover img{transform:scale(1.05)}
+button.tm-open:hover .tm-name{text-decoration:underline;text-underline-offset:5px}
+.tm-photo img{object-fit:cover}
+.tm-text .tm-cred+.tm-cred{margin-top:2px}
+.bio{width:min(92vw,760px);max-height:min(88dvh,860px);padding:48px;border:0;border-radius:28px;background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain}
+.bio::backdrop{background:rgba(43,26,82,.42)}
+.bio-top{display:grid;grid-template-columns:128px 1fr;gap:28px;align-items:center}
+.bio-top h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em}
+.bio-cred{margin-top:8px;font-size:16px;color:var(--ink)}
+.bio-photo{width:128px;font-size:28px}
+.bio-body{margin-top:32px;font-size:17px;line-height:1.65}
+.bio-body p+p,.bio-body ul+p,.bio-body p+ul{margin-top:16px}
+.bio-body ul{list-style:disc;padding-left:22px}
+.bio-close{float:right;margin:-20px -20px 0 16px;padding:10px 18px;border-radius:40px;background:var(--mist);font-weight:500;font-size:15px}
+.bio-close:hover{background:var(--sea)}
+@media(max-width:600px){.bio{padding:28px 22px}.bio-top{grid-template-columns:88px 1fr;gap:18px}.bio-photo{width:88px}.bio-close{margin:-8px -6px 0 12px}}
+/* insurance: every plan the same size */
+.ins-head p{margin-top:24px;font-size:clamp(19px,1.6vw,23px);line-height:1.45;color:var(--text)}
+.ins-plans{margin-top:56px;columns:4;column-gap:48px;font:500 clamp(18px,1.5vw,22px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.ins-plans li{break-inside:avoid;padding-block:8px}
+.ins-slide{margin-top:56px;max-width:52ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;color:var(--text);text-wrap:pretty}
+@media(max-width:1020px){.ins-plans{columns:3}}
+@media(max-width:700px){.ins-plans{columns:2;column-gap:24px;margin-top:36px;font-size:17px}.ins-slide{margin-top:36px}}
+/* contact */
+#contact{background:var(--mist)}
+.ct{display:grid;grid-template-columns:minmax(0,44%) minmax(0,48%);justify-content:space-between;align-items:center}
+.ct-list{margin:56px 0 0;display:grid;gap:28px}
+.ct-list div{display:grid;grid-template-columns:96px 1fr;align-items:baseline}
+.ct-list dt{font-size:15px;color:var(--ink)}
+.ct-list dd{margin:0;font:500 clamp(20px,1.9vw,26px)/1.35 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.ct-list address{font-style:normal}
+.ct-list a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.ct-photo{width:100%;height:auto;aspect-ratio:1.28;object-fit:cover;border-radius:24px}
+@media(max-width:820px){.ct{grid-template-columns:100%;gap:48px}.ct-list{margin-top:36px}.ct-list div{grid-template-columns:76px 1fr}}
+.footer-brand .logo img{width:min(100%,300px);height:auto}
+.footer-base p:first-child{max-width:none}
+.tm-text .tm-cred{line-height:1.4}
+/* hero: text and button stacked under the headline */
+.opening{display:block;padding:64px 0 48px}
+.opening h1{margin-bottom:0}
+.opening p{margin-top:28px;max-width:none}
+.opening .button{margin-top:28px}
+@media(max-width:820px){.opening{padding:44px 0 36px}.opening p,.opening .button{margin-top:22px}}
+/* About us sits closer to the hero: no color change separates them */
+.hero{padding-bottom:0}
+#about{padding-top:clamp(96px,10vw,148px)}
+/* insurance: the two sentences are paragraph size, the plans carry the section */
+.ins-head p{font-size:17px;line-height:1.6;margin-top:20px}
+.ins-slide{font-size:15px;line-height:1.55;max-width:60ch}
+/* footer: tagline centered under the logo, and the three columns spaced evenly */
+.footer-brand{justify-items:center;width:fit-content;gap:16px}
+.footer-brand p{max-width:none;text-align:center}
+@media(min-width:1021px){.footer-top{grid-template-columns:minmax(0,1fr) repeat(3,max-content);column-gap:clamp(56px,6vw,96px)}}
+@media(min-width:621px) and (max-width:1020px){.footer-top{grid-template-columns:repeat(3,max-content);justify-content:start;column-gap:clamp(40px,8vw,88px)}}
+.footer-brand{justify-self:start}
+.footer-brand{width:min(100%,300px)}.footer-brand .logo,.footer-brand .logo img{display:block;width:100%}
+/* expertise and clientele: sizes swapped, big title with the list in the smaller size */
+.ex-row h2{font-size:clamp(28px,3.5vw,52px);letter-spacing:-.04em}
+.ex-list{margin-top:24px;font:500 clamp(22px,2.2vw,32px)/1.3 var(--display);letter-spacing:-.03em}
+/* no highlighter on "Meet our team" */
+.tm mark{font-weight:inherit;padding:0}
+.tm mark::before{display:none}
+/* about, expertise and clientele share one tinted band and the same two columns; the team then starts on white */
+.hero{padding-bottom:var(--section)}
+#about{background:var(--mist);padding-top:var(--section)}
+#expertise{background:var(--mist);padding-top:0}
+.ex{grid-template-columns:minmax(0,46%) minmax(0,44%);justify-content:space-between;align-items:start;gap:0}
+.ex-row h2{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em}
+.ex-list{max-width:none;margin-top:28px;font:400 clamp(18px,1.4vw,20px)/1.5 var(--display);letter-spacing:-.015em}
+@media(max-width:820px){.ex{grid-template-columns:100%;gap:56px}.ex-list{margin-top:20px}}
+
+/* ===== CT Kids Matter: their pink, their logo ===== */
+:root{--navy:#cc0f6e;--sea:#fbd3e6;--mist:#fdf1f7;--paper:#fff;--line:#f1c4da;--sea-deep:#a30b57;--field:#94848c}
+::selection{background:#fbd3e6;color:#1b1b1b}
+header .logo{width:auto;height:84px}
+.footer-brand{width:auto}.footer-brand .logo,.footer-brand .logo img{width:132px;height:auto}
+/* hero: all 28 clinicians in two rows */
+.faces{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:10px}
+.faces li{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--sea)}
+.faces img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.faces span{display:grid;place-items:center;width:100%;height:100%;font-weight:600;font-size:clamp(11px,1.2vw,17px)}
+.tm-photo img,.bio-photo img{object-position:50% 22%}
+@media(max-width:700px){.faces{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.faces li{border-radius:9px}header .logo{height:60px}}
+.ab-body p+p{margin-top:20px}
+/* services */
+#services{background:var(--paper);padding-top:var(--section)}
+.sv-head h2{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.035em;line-height:1.05;max-width:16ch}
+.sv-head .choices{margin-top:48px}
+.panels{margin-top:56px}
+.panels article{display:grid;grid-template-columns:minmax(0,34%) minmax(0,56%);justify-content:space-between;align-items:start}
+.panels article[hidden]{display:none}
+.panels h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.03em;line-height:1.15}
+.sv-text{font-size:17px;line-height:1.65}
+.sv-text p+p,.sv-text ul+p,.sv-text p+ul{margin-top:18px}
+.sv-list{columns:2;column-gap:40px;font-weight:500}
+.sv-list li{break-inside:avoid;padding:3px 0}
+/* why in home */
+#why{background:var(--mist)}
+.why h2{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.035em;line-height:1.05;max-width:16ch}
+.why-text{margin-top:56px;columns:3;column-gap:clamp(32px,4vw,64px);font-size:17px;line-height:1.65}
+.why-text p{break-inside:avoid}
+.why-towns{margin-top:48px;max-width:70ch;font:500 clamp(18px,1.4vw,20px)/1.5 var(--display);letter-spacing:-.015em}
+.ct-note{margin-top:32px;max-width:44ch;font-size:15px;line-height:1.6}
+#team{padding-top:var(--section)}
+@media(max-width:900px){.why-text{columns:1}.why-text p+p{margin-top:18px}.panels article{grid-template-columns:100%;gap:20px}.sv-list{columns:1}.sv-head .choices{margin-top:32px}.panels{margin-top:40px}.why-text{margin-top:36px}}
+.opening h1{white-space:normal;font-size:clamp(40px,5.4vw,80px);line-height:1.02;max-width:17ch;text-wrap:balance}
+.sv-head{display:block}.sv-head h2{max-width:none}
+.ct-list div:last-child dd{font-size:20px;line-height:1.5}
+#contact{background:var(--paper)}
+#services .sv-head .choices{margin-top:48px}@media(max-width:900px){#services .sv-head .choices{margin-top:32px}}
+.faces img,.tm-photo img,.bio-photo img{object-position:50% 50%}
+/* hero, round 2: wider and larger headline, faces in three rows of nine */
+.opening h1{font-size:clamp(40px,6.3vw,96px);max-width:none;line-height:1;letter-spacing:-.04em}
+.faces{grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.faces li{border-radius:clamp(12px,1.6vw,24px)}
+@media(max-width:700px){.faces{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.faces li:nth-child(n+25){display:none}.opening p br{display:none}}
+/* about us: title on its own row; below it the lead and the two paragraphs start on one line */
+.ab{grid-template-columns:minmax(0,46%) minmax(0,44%);justify-content:space-between;row-gap:44px;align-items:start}
+.ab-head{display:contents}
+.ab-head h2{grid-column:1/-1;margin:0}
+.ab-head p{margin:0}
+.ab-body{padding-top:0}
+.ab-body p{font-size:18px;line-height:1.6}
+@media(max-width:820px){.ab{grid-template-columns:100%;row-gap:28px}}
+/* services, round 2: two-line title; the six choices sit beside the text they switch, as a side list */
+#services .sv-head h2{max-width:15ch;text-wrap:balance}
+.sv-body{display:grid;grid-template-columns:minmax(0,24%) minmax(0,62%);justify-content:space-between;align-items:start;margin-top:72px}
+#services .sv-body .choices{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;overflow:visible}
+#services .sv-body .choices button{white-space:nowrap}
+#services .panels{margin-top:0}
+.panels article{display:block}
+.panels h3{font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1.1}
+.sv-text{margin-top:28px}
+.sv-text>p:first-child{font:400 clamp(19px,1.5vw,22px)/1.45 var(--display);letter-spacing:-.015em}
+.sv-list{columns:2;column-gap:48px;margin-top:28px!important;font:400 18px/1.4 var(--display)}
+.sv-list li{padding:9px 0;border-top:1px solid var(--line)}
+.sv-list+p{margin-top:32px!important}
+.sv-text p{max-width:62ch}
+@media(max-width:900px){.sv-body{grid-template-columns:100%;row-gap:32px;margin-top:40px}#services .sv-body .choices{flex-direction:row;flex-wrap:wrap}.sv-list{columns:1}}
+#services .sv-body .choices{gap:6px}
+#services .sv-body .choices button{font-size:17px;padding:11px 18px}
+#services .sv-body .choices button{font-size:17px!important;padding:11px 18px!important}
+/* one title-to-content distance for every section, matched to the team section */
+:root{--title-gap:clamp(48px,7.8vw,112px)}
+.ab{row-gap:var(--title-gap)}
+.sv-body{margin-top:var(--title-gap)}
+.why-text{margin-top:var(--title-gap)}
+#contact h2{margin-bottom:0}#contact .ct-list{margin-top:var(--title-gap)}
+@media(max-width:820px){.ab{row-gap:28px}.ab-head h2{margin-bottom:calc(var(--title-gap) - 28px)}}
+/* services: smaller side pills; every list item has a line above and below */
+#services .sv-body .choices button{font-size:15px!important;padding:9px 16px!important}
+.sv-list{padding:1px 0}
+.sv-list li{border-top:0;box-shadow:0 -1px 0 var(--line),0 1px 0 var(--line)}
+/* service lists, round 3: no line above the first row, none under the last row */
+.sv-list{columns:auto;display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows,5),auto);grid-template-columns:1fr 1fr;column-gap:48px;padding:0}
+.sv-list li{box-shadow:none;border-bottom:1px solid var(--line)}
+.sv-list li.end{border-bottom:0}
+@media(max-width:900px){.sv-list{display:block}.sv-list li.end{border-bottom:1px solid var(--line)}.sv-list li:last-child{border-bottom:0}}
+/* service list lines: very light pink, just visible on white */
+.sv-list li{border-bottom-color:#f6e6ee}
+/* text sizes: body paragraphs 16px, lead paragraphs clearly larger */
+.ab-head p{font:400 clamp(21px,1.8vw,26px)/1.4 var(--display);letter-spacing:-.02em}
+.ab-body p{font-size:16px;line-height:1.65}
+.sv-text,.sv-text p{font-size:16px;line-height:1.65}
+.sv-text>p:first-child{font-size:clamp(20px,1.6vw,23px);line-height:1.45}
+/* why in home, round 2: title on the left, one reading column on the right, towns note larger in the same column */
+.why{display:grid;grid-template-columns:minmax(0,36%) minmax(0,52%);justify-content:space-between;align-items:start}
+.why h2{grid-column:1;grid-row:1/span 2;max-width:12ch}
+.why-text{grid-column:2;margin-top:0;columns:auto;font-size:16px;line-height:1.65}
+.why-text p+p{margin-top:18px}
+.why-towns{grid-column:2;margin-top:44px;max-width:none;font:400 clamp(20px,1.6vw,23px)/1.45 var(--display);letter-spacing:-.02em}
+@media(max-width:900px){.why{grid-template-columns:100%}.why h2,.why-text,.why-towns{grid-column:1;grid-row:auto}.why-text{margin-top:var(--title-gap)}}
+/* why in home: two-line title, wider left column */
+.why{grid-template-columns:minmax(0,43%) minmax(0,49%)}
+.why h2{max-width:none;text-wrap:balance}
+@media(max-width:900px){.why{grid-template-columns:100%}}
+.why{grid-template-columns:minmax(0,49%) minmax(0,45%)}
+@media(max-width:900px){.why{grid-template-columns:100%}}
+/* insurance, round 2: one title, the eight plans in large type, four across, a line between the two rows */
+#insurance .ins{display:block}
+#insurance .ins-head{display:block;margin:0}
+#insurance .ins-plans{margin-top:var(--title-gap);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px;row-gap:0;max-width:none;font:500 clamp(22px,2.1vw,30px)/1.2 var(--display);letter-spacing:-.025em}
+#insurance .ins-plans li{padding:22px 0;margin:0}
+#insurance .ins-plans li:nth-child(n+5){border-top:1px solid var(--line)}
+@media(max-width:900px){#insurance .ins-plans{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}#insurance .ins-plans li{padding:16px 0}#insurance .ins-plans li:nth-child(n+3){border-top:1px solid var(--line)}}
+/* contact: office photo with the map under it */
+.ct-media{display:grid;gap:16px;align-content:start}
+.ct-media .ct-photo{width:100%;height:auto;display:block}
+.ct-map{width:100%;height:clamp(240px,24vw,340px);border:0;border-radius:16px;display:block}
+/* contact, round 2: tinted band again; details in three columns, then photo and map side by side at one height */
+#contact{background:var(--mist)}
+#contact .ct{display:block}
+#contact .ct-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4vw,64px);row-gap:48px;max-width:none}
+#contact .ct-text h2{grid-column:1/-1;margin:0 0 calc(var(--title-gap) - 48px)}
+#contact .ct-list{display:contents}
+#contact .ct-list>div{display:block;margin:0;padding:0;border:0}
+#contact .ct-list dt{margin:0 0 10px;font-size:14px}
+#contact .ct-list dd,#contact .ct-list dd address,#contact .ct-list div:last-child dd{margin:0;font:500 clamp(19px,1.6vw,23px)/1.4 var(--display);letter-spacing:-.02em}
+#contact .ct-note{margin:0;max-width:none;font-size:16px;line-height:1.65;align-self:end}
+#contact .ct-media{margin-top:clamp(48px,5.5vw,80px);grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+#contact .ct-media .ct-photo,#contact .ct-map{width:100%;height:clamp(280px,31vw,460px);object-fit:cover;border-radius:clamp(14px,1.6vw,24px)}
+@media(max-width:820px){#contact .ct-text{grid-template-columns:100%;row-gap:28px}#contact .ct-media{grid-template-columns:100%}}
+#contact .ct-text{grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr) minmax(0,1fr)}
+#contact .ct-note{align-self:start;padding-top:31px}
+#contact .ct-media .ct-photo{object-fit:cover!important;object-position:50% 50%;aspect-ratio:auto;max-width:none;padding:0;background:none}
+@media(max-width:820px){#contact .ct-text{grid-template-columns:100%}#contact .ct-note{padding-top:0}}
+/* band colors: insurance light pink, contact white, a thin line above the footer */
+#insurance{background:var(--mist)}
+#insurance .ins-plans li:nth-child(n+5){border-top-color:#f1d3e2}
+#contact{background:var(--paper)}
+.site-footer{border-top:1px solid #f1d3e2}
+#insurance{box-shadow:0 0 0 100vmax var(--mist)}
+/* no line above the footer; the photo and map already close the page, so less space under them */
+.site-footer{border-top:0}
+#contact{padding-bottom:clamp(32px,4vw,56px)}
+/* footer: light pink band; the logo's white background blends into it */
+#contact{padding-bottom:var(--section)}
+.site-footer{background:var(--mist)}
+.site-footer .logo img{mix-blend-mode:multiply}
+/* phone fixes: services choices line up with the text edge, footer email stays whole, bio header has room */
+@media(max-width:620px){#services .sv-body .choices{padding-inline:0}.footer-brand{grid-column:1/-1}.footer-top{grid-template-columns:max-content minmax(0,1fr);column-gap:48px}}
+@media(max-width:360px){.footer-top{grid-template-columns:100%}}
+@media(max-width:600px){.bio-top{display:block}.bio-top>div{margin-top:18px}}
