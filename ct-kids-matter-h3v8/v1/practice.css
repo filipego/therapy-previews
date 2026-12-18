@@ -249,3 +249,7 @@ header .logo{width:auto;height:84px}
 @media(max-width:620px){#services .sv-body .choices{padding-inline:0}.footer-brand{grid-column:1/-1}.footer-top{grid-template-columns:max-content minmax(0,1fr);column-gap:48px}}
 @media(max-width:360px){.footer-top{grid-template-columns:100%}}
 @media(max-width:600px){.bio-top{display:block}.bio-top>div{margin-top:18px}}
+/* main hero button: same colors as Version 2 */
+.opening .button{background:var(--navy);color:#fff}
+.opening .button:hover{background:var(--sea-deep);color:#fff}
+.opening .button:focus-visible{outline-color:var(--navy)}
