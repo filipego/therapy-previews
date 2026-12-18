@@ -1,0 +1,215 @@
+/* Empowered Life Mental Health Counseling, Version 1. Built on the Great South Bay f-v1 template. */
+:root{
+  --ink:#0e1a2b;          /* all text, close to the logo lettering */
+  --mint:#d3e9e7;         /* their page color, used for the tinted bands */
+  --mint-deep:#b8dcd8;    /* highlighter and hover */
+  --teal:#0d6b67;         /* buttons and the selected pill (white text 6.33:1) */
+  --white:#fff;
+  --rule:#cfe0de;          /* light line between service rows */
+  --mist:#f1f8f7;          /* footer: a very light mint to set it apart */
+  --field:#6b8a92;        /* input outline, 3.7:1 on white */
+  --error:#a3263b;
+  --section:136px;
+  --sans:"Inter",sans-serif;
+  --title:620 clamp(32px,3vw,44px)/1.1 var(--sans);   /* the one size for content titles */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--mint-deep);color:var(--ink)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3{color:var(--ink);text-wrap:balance}
+h2{font:620 clamp(40px,4.2vw,64px)/1.06 var(--sans);letter-spacing:-.04em}
+p{text-wrap:pretty}
+button,a{font:inherit;color:var(--ink);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+address{font-style:normal}
+
+/* ---------- header ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+.brand{display:block}
+header .logo{width:auto;height:88px}
+#main-nav{gap:clamp(16px,2.3vw,44px)}
+.phone{gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- buttons and links ---------- */
+.button{width:fit-content;gap:20px;background:var(--teal);color:var(--white);border-radius:40px;padding:12px 24px;font-size:16px;font-weight:500;white-space:nowrap;transition:background .2s}
+.button:hover{background:var(--ink);text-decoration:none}
+.button:active{transform:translateY(1px)}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;margin-top:32px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px}
+
+/* ---------- hero: title left, welcome line and button right, their waiting room below (Great South Bay pattern) ---------- */
+.hero{padding-bottom:var(--section)}
+.opening{display:grid;grid-template-columns:1fr 32%;gap:4%;align-items:end;padding:56px 0 56px}
+.hero h1{font:640 clamp(40px,3.9vw,58px)/1.06 var(--sans);letter-spacing:-.035em;max-width:17em;text-wrap:balance}
+.opening p{font-size:clamp(18px,1.52vw,23px);line-height:1.4;max-width:30ch;text-wrap:pretty}
+.opening .button{margin-top:32px}
+.hero-photo{display:block;width:100%;height:clamp(360px,38vw,560px);object-fit:cover;object-position:12% 45%;border-radius:16px}
+
+/* ---------- section rhythm (f-v1) ---------- */
+.space{padding-block:var(--section)}
+.band{background:var(--mint)}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:112px}
+.intro p{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em}
+.lead-big,.intro p.lead-big{font:560 clamp(24px,2.3vw,34px)/1.25 var(--sans);letter-spacing:-.03em;max-width:24ch}
+
+/* highlighter title: only on white sections */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23b8dcd8' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* small item titles (issues, services, Optum) */
+.issues h3,.services h3{font:600 22px/1.2 var(--sans);letter-spacing:-.02em}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+.about-head .lead-big{margin-top:40px}
+.about-body p{max-width:60ch}
+.about-body p+p{margin-top:20px}
+.about-body p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+
+/* ---------- issues we treat ---------- */
+.issues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px 64px}
+.issues img{width:148px;height:148px;border-radius:50%}
+.issues h3{margin-top:28px}
+.issues p{margin-top:12px;max-width:40ch}
+
+/* ---------- services ---------- */
+/* services: their six, as rows on the page's two columns, light lines between rows */
+.services li{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:baseline;padding:32px 0}
+.services li + li{border-top:1px solid var(--rule)}
+.services li:first-child{padding-top:0}
+.services p{font-size:19px;line-height:1.5;max-width:40ch}
+
+/* ---------- insurance ---------- */
+/* insurance: their nine as equal names, three across; Optum's plans as one line under the group */
+.insurers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 64px;font:600 clamp(24px,2.2vw,32px)/1.2 var(--sans);letter-spacing:-.025em}
+.ins-note{margin-top:64px;font-size:17px;line-height:1.5;max-width:none}
+#insurance .sv-head{margin-bottom:80px}
+
+/* ---------- contact ---------- */
+.contact .intro p.lead-big{max-width:none}
+.reach{display:grid;grid-template-columns:repeat(3,max-content);column-gap:clamp(48px,8vw,128px);row-gap:32px}
+.reach dt,.field label{font-size:14px;font-weight:500;color:var(--ink)}
+.reach dd{margin-top:8px;font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-.015em}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--mint-deep);text-underline-offset:6px}
+.reach a:hover{text-decoration-color:var(--teal)}
+.contact .sv-head{margin-bottom:72px}
+.st-contact{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:stretch;margin-top:96px}
+/* left: their waiting room, the text-message note under it; right: the form */
+.st-side{display:flex;flex-direction:column;gap:28px;padding-top:31px}   /* photo top meets the first input box (label 23px + 8px gap) */
+.st-side .sms{text-box-trim:trim-end;text-box-edge:cap alphabetic}   /* last line sits on the Send button's bottom edge */
+.st-photo{position:relative;flex:1;min-height:320px}
+.st-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;border-radius:16px}
+.st-form{min-width:0}
+.contact-form{display:grid;gap:24px}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 16px;font:400 17px/1.5 var(--sans);color:var(--ink);background:var(--white);border:1px solid var(--field);border-radius:6px;transition:border-color .2s;caret-color:var(--teal)}
+.field textarea{min-height:160px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:var(--ink)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.field [aria-invalid="true"]{border-color:var(--error)}
+.field-error{font-size:14px;color:var(--error)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-note{font-size:14px;line-height:1.5;max-width:36ch}
+.sms{font-size:13px;line-height:1.55;max-width:70ch}
+
+/* ---------- footer ---------- */
+.site-footer{padding:96px 0 56px;background:var(--mist)}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,216px);column-gap:24px;row-gap:48px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:24px}
+.footer-brand img{width:auto;height:96px}
+.footer-brand address{font-size:15px;line-height:1.5}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-col a:hover{text-decoration-color:var(--teal);text-underline-offset:4px}
+.footer-base{display:flex;justify-content:space-between;gap:24px;margin-top:80px}
+.footer-base p{font-size:14px;line-height:1.5}
+
+/* ---------- tablet ---------- */
+@media(max-width:1240px){
+.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:80px}
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:1020px){
+.phone{display:none}
+.issues{grid-template-columns:repeat(2,minmax(0,1fr))}
+.insurers{column-gap:32px}
+.reach{grid-template-columns:repeat(2,max-content)}
+}
+@media(max-width:820px){
+:root{--section:88px}
+.wrap{width:calc(100% - 48px)}
+header .logo{height:60px}
+/* phone menu: hamburger, panel drops from the top (f-v1) */
+header{z-index:20}
+.brand,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--ink);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav{display:flex;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:108px 24px 32px;background:var(--white);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(14,26,43,.18),0 30px 60px rgba(14,26,43,.28);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:12px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:nth-child(2){transition-delay:.04s}
+#main-nav.is-open a:nth-child(3){transition-delay:.08s}
+#main-nav.is-open a:nth-child(4){transition-delay:.12s}
+#main-nav.is-open a:nth-child(5){transition-delay:.16s}
+#main-nav.is-open a:nth-child(6){transition-delay:.2s}
+#main-nav.is-open a:nth-child(7){transition-delay:.24s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:40px;background:var(--teal);color:var(--white);font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+.opening{display:block;padding:32px 0 40px}
+.hero h1{font-size:clamp(38px,8.4vw,60px);max-width:none}
+.opening p{margin-top:28px}
+.hero-photo{height:clamp(280px,50svh,480px)}
+.services li{grid-template-columns:100%;gap:10px;padding:28px 0}
+.about,.st-contact{grid-template-columns:100%;gap:40px}
+.about-body p:first-child{text-box-trim:none}
+.reach{grid-template-columns:1fr;row-gap:24px}
+.st-contact{margin-top:64px}
+.st-photo{flex:none;min-height:0;aspect-ratio:1.3}
+/* phone: photo, then the form, then the text-message note right under it */
+.st-side{display:contents;padding-top:0}
+.st-form{order:1}
+.sms{order:2;margin-top:-12px}
+.sv-head{margin-bottom:56px}
+.intro p{margin-top:24px}
+.footer-base{flex-direction:column;gap:8px;margin-top:56px}
+}
+@media(max-width:620px){
+.issues,.insurers{grid-template-columns:1fr;gap:56px}
+.insurers{gap:20px}
+.ins-note{margin-top:40px}
+.field-pair{grid-template-columns:1fr}
+.button{padding:10px 20px;gap:16px;font-size:15px}
+.intro p{font-size:18px}
+h2{font-size:clamp(38px,11vw,48px)}
+.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-col:last-child{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.nb{white-space:nowrap}
+.footer-col li{text-wrap:balance}
+.issues p,.services p,.ins-note{text-wrap:balance}

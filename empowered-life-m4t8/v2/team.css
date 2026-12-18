@@ -1,0 +1,64 @@
+/* Meet our team, Version 2: moving title, round photos, role and language pills, bio pop-up (Greater Danbury v2). */
+.tm{overflow-x:clip}
+.tm-marquee{margin-bottom:72px;white-space:nowrap}
+.tm-track{display:inline-flex;gap:.45em;padding-right:.45em;font:560 clamp(72px,11vw,168px)/1.1 var(--sans);letter-spacing:-.04em;color:var(--ink)}
+.tm-track span{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.tm-track span:nth-child(even){color:var(--mint-deep)}
+@media(prefers-reduced-motion:no-preference){.tm-track{animation:tm-roll 48s linear infinite}}
+@keyframes tm-roll{to{transform:translateX(-50%)}}
+
+.tm-head,.tm-people{max-width:var(--cols);margin-inline:auto}
+.tm-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:96px}
+.tm-lead{max-width:40ch;font-size:var(--lead);line-height:1.45;letter-spacing:-.018em}
+.tm-filter{border:0;min-width:0}
+.tm-filter legend{font-size:14px;font-weight:500;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0}
+.chip input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.chip>span{display:block;padding:10px 18px;border-radius:999px;background:var(--white);font:500 14px/1.45 var(--sans);letter-spacing:0;color:var(--ink);white-space:nowrap;transition:background .2s}
+.chip:hover>span{background:var(--mint-deep)}
+.chip input:checked+span{background:var(--teal);color:var(--white)}
+.count{margin-left:4px;font-size:12px}
+.status{margin-top:16px;font-size:14px}
+
+/* round photos; rows are centered, five across on desktop so nine people sit as five and four */
+.tm-people{--per:5;--gx:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--gx)}
+.tm-person{flex:0 0 calc((100% - (var(--per) - 1) * var(--gx)) / var(--per))}
+.tm-person[hidden]{display:none}
+.tm-open{display:block;width:100%;text-align:center;line-height:1.25;color:inherit}
+.tm-photo{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--mint-deep);font:540 clamp(20px,2.4vw,34px)/1 var(--sans);color:var(--ink)}
+.tm-photo img{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s var(--ease)}
+.tm-open:hover img{transform:scale(1.05)}
+.tm-text{display:block;margin:18px -16px 0}
+.tm-name{display:block;font-size:18px;font-weight:500}
+.tm-cred{display:block;margin-top:4px;font-size:15px;text-wrap:balance}
+.tm-open:hover .tm-name{text-decoration:underline;text-underline-offset:5px}
+
+.bio{width:min(92vw,760px);max-height:min(88dvh,860px);padding:48px;border:0;border-radius:32px;background:var(--white);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.bio::backdrop{background:rgba(14,26,43,.45)}
+.bio-top{display:grid;grid-template-columns:128px 1fr;gap:28px;align-items:center}
+.bio-top h2{font-size:clamp(26px,2.6vw,34px);letter-spacing:-.03em}
+.bio-cred{margin-top:8px;font-size:15px;line-height:1.5}
+.bio-cred span{display:block}
+.bio-photo{width:128px;font-size:28px}
+.bio-body{margin-top:32px;font-size:17px;line-height:1.65}
+.bio-close{float:right;margin:-20px -20px 0 16px;padding:10px 18px;border-radius:999px;background:var(--mint);font-weight:500;font-size:15px}
+.bio-close:hover{background:var(--mint-deep)}
+
+@media(max-width:1240px){.tm-head{grid-template-columns:1fr;align-items:start;margin-bottom:72px}}
+@media(max-width:1020px){.tm-people{--per:3;--gx:32px}}
+@media(max-width:820px){.tm-marquee{margin-bottom:48px}.tm-head{margin-bottom:56px}}
+@media(max-width:620px){
+.tm-people{--per:2;--gx:20px;row-gap:36px}
+.tm-name{font-size:15px}
+.tm-text{margin-inline:-10px}
+.tm-name{letter-spacing:-.02em}
+.tm-cred{font-size:13px;letter-spacing:-.01em}
+.chip>span{padding:9px 14px;font-size:13px}
+.bio{padding:28px 22px}
+.bio-top{grid-template-columns:1fr;gap:20px}
+.bio-top h2{font-size:28px}
+.bio-photo{width:88px}
+.bio-close{position:absolute;top:22px;right:22px;float:none;margin:0}
+}
