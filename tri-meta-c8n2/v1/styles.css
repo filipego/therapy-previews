@@ -1,0 +1,249 @@
+/* Tri-Meta Counseling and Associates, Version 1. Built from Great South Bay f-v1: same grid, type scale,
+   section header, highlighter title, team grid, photo plus form contact block and footer. */
+:root{
+  --navy:#1f2a44;--cream:#f5efe6;--gold:#d4a017;--gold-tint:#f2e2b0;--gold-soft:#f7ecc9;
+  --paper:#ffffff;--foot:#faf6ef;--text:#1f2a44;--ink:#3a4560;--line:#ddd3c3;--field:#8a8f9c;
+  --section:136px;--sans:"Inter",sans-serif;--t-small:14px;--ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--paper);color:var(--text);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold-tint);color:var(--navy)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3{font:620 clamp(40px,4.2vw,64px)/1.06 var(--sans);letter-spacing:-.04em;color:var(--text);text-wrap:balance}
+h3{font:600 24px/1.25 var(--sans);letter-spacing:-.02em}
+button,a,select{font:inherit;color:var(--text);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+img{display:block;max-width:100%;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+.space{padding-block:var(--section)}
+.band{background:var(--cream)}
+
+/* ---------- header (f-v1) ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+.logo{height:84px;width:auto}
+#main-nav{gap:clamp(16px,2.6vw,48px)}
+.phone{gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- hero (f-v1) ---------- */
+.opening{display:grid;grid-template-columns:1fr 32%;gap:4%;align-items:end;padding:56px 0 48px}
+h1{font-size:min(6.6vw,104px);line-height:1;white-space:nowrap;letter-spacing:-.04em;margin-bottom:-.136em}
+.opening p{font-size:clamp(18px,1.52vw,23px);line-height:1.4;max-width:38ch;text-wrap:pretty}
+.button{width:fit-content;gap:24px;background:var(--navy);color:#fff;border-radius:40px;padding:12px 24px;margin-top:24px;font-size:16px;font-weight:500;transition:background .2s,color .2s}
+.button:hover{background:var(--gold-tint);color:var(--navy);text-decoration:none}
+.hero{padding-bottom:var(--section)}
+.hero-photo{width:100%;height:auto;aspect-ratio:2.3;object-position:50% 60%;border-radius:16px;background:var(--cream)}
+
+/* ---------- section header (f-v1 sv-head): title and paragraph left, buttons or link right ---------- */
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:112px}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.intro p,.tm-lead{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.head-link{margin:0!important;white-space:nowrap}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500;text-decoration:underline;text-decoration-thickness:1px}
+.arrow-link svg{transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(3px)}
+
+/* highlighter title, white sections only (f-v1 mark, gold tint) */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23f2e2b0' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* two columns used down the page (f-v1 49% / 43%) */
+.split,.letter,.st-contact{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+
+/* ---------- about: the letter, directors left, text right ---------- */
+.directors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.directors img{width:100%;height:auto;aspect-ratio:4/5;border-radius:16px;background:var(--cream)}
+.dir-name{margin-top:16px;font-weight:500;line-height:1.3}
+.dir-role{margin-top:4px;font-size:var(--t-small);color:var(--ink)}
+.letter-body p{max-width:60ch;text-wrap:pretty}
+.letter-body p+p{margin-top:20px}
+.letter-body p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+
+/* ---------- services and fees: text only, light lines between rows ---------- */
+.rows li{padding:16px 0;border-bottom:1px solid var(--line);text-wrap:pretty}
+.rows li:first-child{border-top:1px solid var(--line)}
+.big-rows li{font:600 24px/1.25 var(--sans);letter-spacing:-.02em;padding:20px 0}
+.fee-notes h3,.tier h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.tier+.tier{margin-top:48px}
+.tier dl{margin-top:16px}
+.tier dl div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.tier dl div:first-child{border-top:1px solid var(--line)}
+.tier dd{font-weight:600;font-variant-numeric:tabular-nums}
+.fee-notes>div+div{margin-top:48px}
+.fee-notes p{margin-top:12px;max-width:52ch;text-wrap:pretty}
+
+/* ---------- contact (f-v1 photo beside the form) ---------- */
+.reach{display:grid;row-gap:32px}
+.reach dt{font-size:var(--t-small);font-weight:500;color:var(--ink)}
+.reach dd{margin-top:8px;font:560 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:var(--gold);text-underline-offset:6px}
+.st-contact{align-items:stretch}
+.st-form{min-width:0}
+.st-ready{margin:0 0 32px;font:620 clamp(30px,2.8vw,40px)/1.1 var(--sans);letter-spacing:-.035em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.contact-form{display:grid;gap:24px}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label{font-size:var(--t-small);font-weight:500;line-height:1.4;text-wrap:pretty}
+.field input,.field select{width:100%;min-height:52px;padding:12px 16px;font:400 17px/1.5 var(--sans);color:var(--text);background:#fff;border:1px solid var(--field);border-radius:6px;transition:border-color .2s}
+.field select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2a44' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/20px no-repeat;padding-right:44px}
+.field input:hover,.field select:hover{border-color:var(--navy)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field [aria-invalid="true"]{border-color:#a3263b}
+.field-error{font-size:var(--t-small);color:#a3263b}
+.field-note{font-size:var(--t-small);line-height:1.5;color:var(--ink);text-wrap:pretty}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-foot .button{margin:0}
+.form-note{font-size:var(--t-small);line-height:1.5;max-width:36ch}
+
+/* ---------- footer (f-v1) ---------- */
+.site-footer{background:var(--foot);padding:104px 0 56px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,216px);gap:48px 24px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:24px}
+.footer-brand img{height:96px;width:auto}
+address{font-style:normal;font-size:15px;line-height:1.5}
+.footer-col{min-width:0}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{display:flex;justify-content:space-between;align-items:flex-end;gap:64px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.footer-base p{font-size:var(--t-small);line-height:1.5}
+.footer-base p:first-child{max-width:68ch;text-wrap:pretty}
+.footer-base p:last-child{white-space:nowrap}
+
+/* ---------- tablet ---------- */
+/* ---------- services: their own photos in a 4 by 2 grid, title under each (their Services page layout) ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 32px}
+.svc-photo{overflow:hidden;border-radius:16px;background:var(--cream)}
+.svc-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.svc-grid li:hover .svc-photo img{transform:scale(1.04)}
+.svc-grid h3{margin-top:18px;max-width:20ch;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.011em}   /* between the team names (17px) and body text: labels, not headings */
+@media(prefers-reduced-motion:reduce){.svc-photo img{transition:none}}
+@media(max-width:1020px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 24px}}
+@media(max-width:620px){.svc-grid{gap:40px 16px}.svc-grid h3{font-size:16px;margin-top:12px}}
+@media(max-width:1240px){.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:80px}}
+@media(max-width:1020px){
+.phone{display:none}
+.opening{grid-template-columns:1fr 37%}
+h1{font-size:5.9vw}
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:820px){
+:root{--section:88px}
+.wrap{width:calc(100% - 48px)}
+header{z-index:20}
+.logo{height:72px}
+.opening{display:block;padding:40px 0 44px}
+h1{font-size:min(11.4vw,96px);margin-bottom:28px}
+.opening p{max-width:34ch;font-size:20px}
+.hero-photo{aspect-ratio:auto;height:clamp(320px,50svh,520px)}
+.split,.letter,.st-contact{grid-template-columns:100%;gap:56px}
+.directors{max-width:600px}
+.reach{grid-template-columns:1fr 1fr;margin-bottom:72px}
+.reach div:last-child{grid-column:1/-1}
+.footer-base{flex-direction:column;align-items:start;gap:16px}
+}
+@media(max-width:620px){
+.sv-head{gap:32px;margin-bottom:56px}
+.intro p,.tm-lead{margin-top:24px;font-size:18px}
+section h2{font-size:clamp(38px,11vw,52px)}
+.button{padding:10px 20px;gap:16px;font-size:15px}
+.directors{gap:12px}
+.dir-name{font-size:15px}
+.dir-role{font-size:13px}
+.big-rows li{font-size:21px;padding:16px 0}
+h3{font-size:21px}
+.reach{grid-template-columns:1fr}
+.field-pair{grid-template-columns:1fr}
+.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-col:last-child{grid-column:1/-1}
+}
+@media(max-width:520px){
+.opening{padding-top:24px}
+h1{font-size:clamp(52px,15.5vw,72px);line-height:1.02;white-space:normal;max-width:6em;margin-bottom:24px}
+.opening p{font-size:18px}
+.hero-photo{height:340px;object-position:50% 60%}
+}
+
+/* ---------- phone menu (f-v1): hamburger, panel slides down from the top ---------- */
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+@media(max-width:820px){
+header>a:first-child,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+#main-nav{display:flex;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:120px 24px 32px;background:var(--paper);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(31,42,68,.18),0 30px 60px rgba(31,42,68,.28);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:14px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:nth-child(2){transition-delay:.04s}
+#main-nav.is-open a:nth-child(3){transition-delay:.08s}
+#main-nav.is-open a:nth-child(4){transition-delay:.12s}
+#main-nav.is-open a:nth-child(5){transition-delay:.16s}
+#main-nav.is-open a:nth-child(6){transition-delay:.2s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:40px;background:var(--navy);color:#fff;font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* phone: directors as a list (photo beside name), names never wrap */
+@media(max-width:620px){
+.directors{grid-template-columns:1fr;gap:16px}
+.directors li{display:grid;grid-template-columns:96px 1fr;column-gap:20px;align-items:center;align-content:center}
+.directors img{grid-row:span 2;width:96px}
+.dir-name{margin:0;align-self:end;font-size:17px}
+.dir-role{align-self:start;font-size:14px}
+}
+@media(max-width:520px){h1{font-size:clamp(44px,14.4vw,64px);max-width:none}}
+
+/* contact: phone, email and address stacked in a narrow left column with the map under them; "Book my appointment" and the form on the right.
+   The left column runs the full height of the right one: phone label level with the title, map bottom level with the Send button. */
+.st-contact{grid-template-columns:38% 52%;align-items:stretch}
+.ct-info{display:flex;flex-direction:column}
+.ct-info .reach{grid-template-columns:1fr;row-gap:32px;margin:0}
+.ct-info .reach div:first-child dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.st-map{position:relative;flex:1 1 auto;min-height:280px;margin-top:56px;overflow:hidden;border-radius:16px;background:var(--cream)}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-book{display:flex;flex-direction:column}
+.form-note:empty{display:none}
+/* below 1020 the columns stack: contact details, then the form, then the map */
+@media(max-width:1020px){
+.st-contact{display:flex;flex-direction:column;gap:0}
+.ct-info{display:contents}
+.ct-info .reach{order:1;grid-template-columns:1fr 1fr;margin-bottom:72px}
+.ct-book{order:2;margin-bottom:56px}
+.st-map{order:3;flex:none;width:100%;margin-top:0;min-height:0;aspect-ratio:4/3;max-height:420px}
+}
+@media(max-width:620px){.ct-info .reach{grid-template-columns:1fr}}
+
+/* psychological assessments: on white under the photo grid, their three gold icons in the same four columns as the photos */
+.assess{margin-top:136px}
+.assess h3{font-size:32px;line-height:1.15;letter-spacing:-.03em}
+.assess p{margin-top:20px;max-width:62ch;font-size:20.88px;line-height:1.55;color:var(--ink);text-wrap:pretty}
+.assess-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px;margin-top:56px}
+.assess-icon{display:block;width:72px;height:72px;color:var(--gold)}
+.assess-icon svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.assess-icon svg path{fill:currentColor;stroke:none}
+.assess-icon svg path.ic-cut{fill:#fff}   /* the two figures inside their gold circle */
+.assess-list h4{margin:20px 0 0;max-width:20ch;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.011em}
+@media(max-width:1020px){.assess-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.assess{margin-top:96px}.assess h3{font-size:28px}}
+@media(max-width:620px){.assess p{font-size:18px}.assess-list{grid-template-columns:1fr;gap:28px}.assess-list li{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center}.assess-icon{width:56px;height:56px}.assess-list h4{margin:0;font-size:17px}}
+/* the address reads as a short paragraph at body size, under the two big contact links (Filipe's usual treatment) */
+.reach-addr dd{font:400 17px/1.6 var(--sans);letter-spacing:-.011em;margin-top:10px}
