@@ -1,0 +1,51 @@
+/* The team: office filter, portrait cards and the bio dialog. */
+
+.tm-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:var(--radius);background:var(--tint)}
+
+/* office filter: pills above the grid, the first office chosen on load */
+.tm-filter{margin-top:var(--title-gap)}
+.tm-pills{display:flex;flex-wrap:wrap;gap:14px}
+.tm-pills button{white-space:nowrap;padding:9px 16px;border-radius:40px;background:var(--paper);font-size:15px;font-weight:500;line-height:1.45;letter-spacing:0;transition:background .2s,color .2s}
+.tm-pills button:hover{background:var(--tint-deep)}
+.tm-pills [aria-pressed=true],.tm-pills [aria-pressed=true]:hover{background:var(--brand);color:#fff}
+.tm-pills .count{margin-left:4px;font-size:13px;font-variant-numeric:tabular-nums;opacity:.75}
+.status{margin-top:20px;font-size:14px;color:var(--ink)}
+
+/* the grid: five across on a wide screen, every card the same */
+.tm-people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:56px 32px;margin-top:56px}
+.tm-photo{display:block;width:100%}
+.tm-name{margin-top:20px;font-size:19px;font-weight:500;line-height:1.25;letter-spacing:-.02em}
+.tm-name button{text-align:left;line-height:inherit}
+.tm-name button:hover,.tm-photo:hover+.tm-name button{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.tm-cred,.tm-role{font-size:15px;line-height:1.45;color:var(--ink);text-wrap:balance}
+.tm-cred{margin-top:6px}
+
+/* bio dialog: opens without motion, closes with Escape or Close */
+.bio{width:min(92vw,760px);max-height:min(88dvh,860px);padding:48px;border:0;border-radius:28px;background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain}
+.bio::backdrop{background:rgba(27,27,27,.45)}
+.bio-close{float:right;margin:-20px -20px 0 16px;padding:10px 18px;border-radius:40px;background:var(--tint);font-size:15px;font-weight:500;transition:background .2s}
+.bio-close:hover{background:var(--tint-deep)}
+.bio-top{display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:center}
+.bio-photo{width:120px;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--tint)}
+.bio-top h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.03em}
+.bio-cred{margin-top:8px;color:var(--ink)}
+.bio-body{margin-top:32px}
+.bio-body p+p{margin-top:16px}
+.bio-body a{text-decoration:underline;text-decoration-thickness:1px;overflow-wrap:anywhere}
+
+@media(max-width:1240px){
+.tm-people{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1020px){
+.tm-people{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 32px}
+}
+@media(max-width:620px){
+.tm-people{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 20px;margin-top:40px}
+.tm-name{margin-top:14px;font-size:17px}
+.tm-cred,.tm-role{font-size:14px}
+.bio{padding:28px 22px}
+.bio-close{margin:-8px -6px 0 12px}
+.bio-top{display:block}
+.bio-top>div{margin-top:18px}
+.bio-photo{width:96px}
+}
