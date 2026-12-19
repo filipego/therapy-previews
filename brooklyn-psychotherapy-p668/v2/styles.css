@@ -1,0 +1,258 @@
+/* Brooklyn Psychotherapy, Version 2: centered titles, round shapes (built on Tri-Meta Version 2) in Version 1's colors:
+   charcoal #272727 for all text and the buttons, the tan of their logo only for the highlighter, hover and the
+   selected location. The team and the bio pop-up are in team.css. */
+:root{
+  --text:#272727;         /* all text, buttons, selected pill */
+  --ink:#4f4b45;          /* small notes (still a dark gray) */
+  --cream:#f4f1eb;        /* tinted bands (team, insurance) */
+  --gold-tint:#e6dfd1;    /* highlighter and hover */
+  --gold-soft:#ece7dd;    /* behind a photo that has not loaded */
+  --white:#fff;
+  --foot:#faf8f5;
+  --line:#ddd6c9;
+  --field:#8d8a84;        /* input outline */
+  --error:#a3263b;
+  --section:120px;
+  --head-gap:96px;        /* space under a centered section title before its content */
+  --sans:"Inter",sans-serif;
+  --lead:clamp(19px,1.6vw,23px);
+  --h3:600 clamp(24px,2vw,30px)/1.18 var(--sans);   /* the one size for content titles */
+  --cols:1240px;
+  --col-gap:clamp(40px,6vw,96px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--white);color:var(--text);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--gold-tint);color:var(--text)}
+.wrap{width:min(91%,1440px);margin-inline:auto}
+h1,h2,h3{color:var(--text);text-wrap:balance}
+h2{font:620 clamp(32px,3vw,46px)/1.08 var(--sans);letter-spacing:-.035em}
+p{text-wrap:pretty}
+button,a,select{font:inherit;color:var(--text);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+address{font-style:normal}
+.nb{white-space:nowrap}
+
+/* ---------- header (Version 1: same small logo, it is only 318 x 89) ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+.brand{display:block}
+header .logo{width:auto;height:40px}
+#main-nav{gap:clamp(16px,2.6vw,48px)}
+.phone{gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- buttons and arrow links (no underline, the arrow moves) ---------- */
+.button{width:fit-content;gap:20px;background:var(--text);color:var(--white);border-radius:999px;padding:14px 26px;font-size:16px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.button:hover{background:var(--gold-tint);color:var(--text);text-decoration:none}
+.button:active{transform:translateY(1px)}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.arrow-link:hover{text-decoration:none}
+.arrow-link svg{flex:none;transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(3px)}
+
+/* ---------- section rhythm: every title centered ---------- */
+.space{padding-block:var(--section)}
+.band{background:var(--cream)}
+section h2{margin-top:-.16em}
+@supports (text-box-trim:trim-start){section h2{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}}
+.v2-head{max-width:880px;margin-inline:auto;text-align:center}
+.lead{font-size:var(--lead);line-height:1.45;letter-spacing:-.018em}
+.v2-head .lead{margin:32px auto 0;max-width:48ch;text-wrap:balance}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col-gap);max-width:var(--cols);margin:var(--head-gap) auto 0}
+
+/* highlighter title, white sections only: the tan mark stands the same distance above the capitals as below the baseline */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.14em -.14em .14em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23e6dfd1' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* content titles share one size */
+.svc-text h3,.st-ready{font:var(--h3);letter-spacing:-.025em}
+
+/* ---------- hero: centered title, their sentence, one button, then the waiting room ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(48px,6vw,88px) 0 var(--section)}
+.hero h1{max-width:20ch;font:620 min(4.1vw,60px)/1.06 var(--sans);letter-spacing:-.04em}
+.hero .lead{margin-top:32px;max-width:46ch;text-wrap:balance}
+.hero .button{margin-top:40px}
+.hero-photo{width:100%;margin-top:72px;aspect-ratio:2.15;object-position:50% 58%;border-radius:40px;background:var(--cream)}
+
+/* ---------- about: the founder's arch portrait centered, her letter in two columns, then the sign and a therapy room ---------- */
+#about{padding-top:0}
+.founder{width:clamp(180px,17vw,240px);margin:var(--head-gap) auto 0;text-align:center}
+.founder img{width:100%;aspect-ratio:4/5;object-position:50% 30%;border-radius:50% 50% 32px 32px/40% 40% 32px 32px;background:var(--gold-soft)}
+.founder figcaption{display:grid;gap:4px;margin-top:20px;line-height:1.3}
+.dir-name{font-size:18px;font-weight:500}
+.dir-role{font-size:15px}
+.letter{align-items:start;margin-top:88px}
+.ab-say{font:540 clamp(19px,1.5vw,21px)/1.55 var(--sans);letter-spacing:-.016em}
+.ab-body p{font-size:17px;line-height:1.65}
+.ab-body p+p{margin-top:20px}
+.ab-body .arrow-link{margin-top:32px}
+.about-photo{width:100%;max-width:var(--cols);margin:104px auto 0;aspect-ratio:2.1;object-position:40% 50%;border-radius:32px;background:var(--cream)}
+
+/* ---------- services: their six services as centered text in two rows of three ---------- */
+.svc-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:80px 64px;max-width:var(--cols);margin:var(--head-gap) auto 0;text-align:center}
+.svc-text p{margin:16px auto 0;max-width:34ch}
+.svc-more{margin-top:80px;text-align:center}
+
+/* ---------- insurance and sliding scale: Version 1 layout (approved): three parts, a strong title left, the content right ---------- */
+.ins3{max-width:var(--cols);margin:var(--head-gap) auto 0;display:grid;row-gap:112px}
+.ins-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;align-items:start}
+.ins-row h3{font:var(--h3);letter-spacing:-.025em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-body{min-width:0}
+.ins-body .ins-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.015em;max-width:40ch;margin:0;text-wrap:pretty;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-plans{margin:36px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;max-width:720px;font-size:17px;line-height:1.4}
+.ins-body .ins-small{font-size:15px;line-height:1.5;color:var(--ink);margin:28px 0 0;max-width:60ch}
+.ins-body .arrow-link{margin-top:24px}
+.ins-body .ins-lead + .arrow-link{margin-top:28px}
+@media(max-width:1020px){.ins-row{grid-template-columns:100%;row-gap:20px}.ins3{row-gap:88px}}
+@media(max-width:620px){.ins3{row-gap:64px}.ins-plans{gap:14px 20px;font-size:16px;margin-top:28px}}
+
+/* ---------- contact: phone and email in one centered row; the two offices with their map switch above the map, the form beside them ---------- */
+.reach{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px clamp(64px,7vw,104px);margin-top:64px;text-align:center}
+.reach dt,.locs dt{font-size:14px;font-weight:500}
+.reach dd{margin-top:8px;font-size:clamp(19px,1.45vw,21px);line-height:1.35;font-weight:540;letter-spacing:-.018em}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:6px}
+.ct-side{display:flex;flex-direction:column;min-width:0}
+.locs .reach-addr{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:64px}
+.locs dt{grid-column:1/-1;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.locs dd{margin-top:12px;font-size:17px;line-height:1.6}
+.addr{display:block}
+/* the location switch (Version 1): the office on the map is bold with the tan highlighter, the other has the arrow */
+.map-pick{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;color:var(--text)}
+.map-pick svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.map-pick:hover svg{transform:translateX(3px)}
+.map-pick[aria-pressed="true"]{font-weight:600;cursor:default}
+.map-pick[aria-pressed="true"] svg{display:none}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23e6dfd1' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.map-pick:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:2px}
+.reach+.ct2{margin-top:120px}
+.ct2{align-items:stretch}
+.ct-map{position:relative;flex:1 1 auto;min-height:280px;margin-top:40px;overflow:hidden;border-radius:32px;background:var(--cream)}   /* from the top of the form title to the bottom of Send */
+.ct-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-book{min-width:0}
+.st-ready{margin-bottom:32px;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.contact-form{display:grid;gap:24px;min-width:0}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label{padding-inline:4px;font-size:14px;font-weight:500;line-height:1.4;text-wrap:pretty}
+.field input,.field select{width:100%;min-height:52px;padding:13px 20px;font:400 17px/1.5 var(--sans);color:var(--text);background:var(--white);border:1px solid var(--field);border-radius:16px;transition:border-color .2s;caret-color:var(--text)}
+.field select{appearance:none;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23272727' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 18px center/20px no-repeat;padding-right:48px}
+.field input:hover,.field select:hover{border-color:var(--text)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--text);outline-offset:1px;border-color:var(--text)}
+.field [aria-invalid="true"]{border-color:var(--error)}
+.field-error{padding-inline:4px;font-size:14px;color:var(--error)}
+.field-note{padding-inline:4px;font-size:14px;line-height:1.5;color:var(--ink)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-note{font-size:14px;line-height:1.5;max-width:36ch}
+.form-note:empty{display:none}
+
+/* ---------- footer (Version 1) ---------- */
+.site-footer{background:var(--foot);padding:104px 0 56px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,216px);gap:48px 24px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:24px}
+.footer-brand img{height:40px;width:auto}
+address{font-size:15px;line-height:1.5}
+.footer-col{min-width:0}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin:0 0 14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{display:flex;justify-content:space-between;align-items:flex-end;gap:64px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.footer-base p{font-size:14px;line-height:1.5}
+.footer-base p:first-child{max-width:68ch}
+.footer-base p:last-child{white-space:nowrap}
+
+/* ---------- tablet ---------- */
+@media(max-width:1020px){
+.phone{display:none}
+.hero h1{font-size:min(4.6vw,46px)}
+.svc-text{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 48px;max-width:760px}
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:820px){
+:root{--section:80px;--head-gap:56px}
+.wrap{width:calc(100% - 48px)}
+header .logo{height:36px}
+/* phone menu: hamburger, panel drops from the top */
+header{z-index:20}
+.brand,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav{display:flex;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:120px 24px 32px;background:var(--white);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(39,39,39,.18),0 30px 60px rgba(39,39,39,.28);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:12px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:nth-child(2){transition-delay:.04s}
+#main-nav.is-open a:nth-child(3){transition-delay:.08s}
+#main-nav.is-open a:nth-child(4){transition-delay:.12s}
+#main-nav.is-open a:nth-child(5){transition-delay:.16s}
+#main-nav.is-open a:nth-child(6){transition-delay:.2s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:999px;background:var(--text);color:var(--white);font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+.hero h1{font-size:calc((100vw - 48px) / 16.5)}
+.hero .lead{margin-top:24px}
+.hero .button{margin-top:32px}
+.hero-photo{margin-top:56px;aspect-ratio:1.5;border-radius:32px}
+.v2-head .lead{margin-top:24px}
+.cols{grid-template-columns:100%}
+.founder{width:200px}
+.letter{row-gap:24px;margin-top:56px;max-width:640px}
+.about-photo{margin-top:72px;aspect-ratio:16/10;border-radius:32px}
+.svc-text{gap:56px 40px}
+.svc-more{margin-top:56px}
+.reach{margin-top:48px}
+.reach+.ct2{margin-top:88px}
+/* phone: details, the form, then the map */
+.ct2{row-gap:56px;max-width:640px}
+.ct-book{order:1}
+.ct-side{order:2}
+.ct-map{flex:none;min-height:0;height:clamp(300px,52vw,420px)}
+.footer-base{flex-direction:column;align-items:start;gap:16px}
+}
+@media(max-width:620px){
+:root{--section:56px;--head-gap:48px}
+.button{padding:12px 22px;gap:16px;font-size:15px}
+h2{font-size:clamp(28px,7.6vw,34px)}
+.hero h1{font-size:clamp(30px,8.2vw,40px);line-height:1.1;hyphens:manual}
+.hero h1 .nb{white-space:normal}   /* phones: "psychotherapeutic" may break at its soft hyphen */
+.hero .lead{font-size:18px}
+.hero-photo{aspect-ratio:1.08;border-radius:28px;margin-top:44px}
+.lead{font-size:18px}
+.lead,.v2-head .lead{text-wrap:pretty}
+.founder{width:168px}
+.ab-say{font-size:19px}
+.about-photo{margin-top:56px;aspect-ratio:4/3;border-radius:24px}
+.svc-text{grid-template-columns:1fr;row-gap:44px}
+.svc-text h3,.ins-row h3,.st-ready{font-size:22px}
+.reach{flex-direction:column;align-items:center;gap:32px}
+.reach dd{font-size:19px}
+.locs .reach-addr{column-gap:32px}
+.field-pair{grid-template-columns:1fr}
+.reach+.ct2{margin-top:64px}
+.ct2{row-gap:48px}
+.ct-map{border-radius:24px;height:clamp(320px,88vw,400px)}
+.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-col:last-child{grid-column:1/-1}
+}
+@media(max-width:440px){.locs .reach-addr{grid-template-columns:1fr}.locs dd+dd{margin-top:24px}}
+@media(max-width:520px){.ins-plans{grid-template-columns:1fr;gap:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

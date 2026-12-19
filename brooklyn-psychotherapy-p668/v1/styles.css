@@ -1,0 +1,313 @@
+/* Brooklyn Psychotherapy, Version 1. Built from Great South Bay f-v1 (via Tri-Meta v1): same grid, type scale,
+   section header, highlighter title, team grid, contact block and footer. Colors from their site: charcoal #272727
+   for text and buttons, the tan of their logo (#b7ac95) only as a tint (bands, highlighter, hover). */
+:root{
+  --navy:#272727;--cream:#f4f1eb;--gold:#b7ac95;--gold-tint:#e6dfd1;--gold-soft:#ece7dd;
+  --paper:#ffffff;--foot:#faf8f5;--text:#272727;--ink:#4f4b45;--line:#ddd6c9;--field:#8d8a84;
+  --section:136px;--sans:"Inter",sans-serif;--t-small:14px;--ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--paper);color:var(--text);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold-tint);color:var(--navy)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3{font:620 clamp(40px,4.2vw,64px)/1.06 var(--sans);letter-spacing:-.04em;color:var(--text);text-wrap:balance}
+h3{font:600 24px/1.25 var(--sans);letter-spacing:-.02em}
+button,a,select{font:inherit;color:var(--text);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+img{display:block;max-width:100%;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+.space{padding-block:var(--section)}
+.band{background:var(--cream)}
+
+/* ---------- header (f-v1) ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+.logo{height:40px;width:auto}   /* their logo file is only 318 x 89: kept small so it stays sharp */
+#main-nav{gap:clamp(16px,2.6vw,48px)}
+.phone{gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- hero (f-v1) ---------- */
+.opening{display:grid;grid-template-columns:minmax(0,1fr) 32%;gap:4%;align-items:end;padding:56px 0 48px}
+h1{font-size:min(4.8vw,72px);line-height:1.04;letter-spacing:-.04em;margin-bottom:-.16em;text-wrap:balance}
+.opening p{font-size:clamp(18px,1.52vw,23px);line-height:1.4;max-width:38ch;text-wrap:pretty}
+.button{width:fit-content;gap:24px;background:var(--navy);color:#fff;border-radius:40px;padding:12px 24px;margin-top:24px;font-size:16px;font-weight:500;transition:background .2s,color .2s}
+.button:hover{background:var(--gold-tint);color:var(--navy);text-decoration:none}
+.hero{padding-bottom:0}   /* the About section's own top padding is the only gap after the photo */
+.hero-photo{width:100%;height:auto;aspect-ratio:2.3;object-position:50% 58%;border-radius:16px;background:var(--cream)}
+
+/* ---------- section header (f-v1 sv-head): title and paragraph left, buttons or link right ---------- */
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:112px}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.intro p,.tm-lead{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.head-link{margin:0!important;white-space:nowrap}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.arrow-link svg{transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(3px)}
+
+/* highlighter title, white sections only (f-v1 mark, gold tint) */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.15em -.14em .15em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23e6dfd1' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* two columns used down the page (f-v1 49% / 43%) */
+.split,.about,.st-contact{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+
+/* ---------- about (f-v1 photo left, text right): their sign photo, About page text, signed by the founder ---------- */
+.about{align-items:start}
+.about-photo{width:100%;height:auto;aspect-ratio:4/3;object-position:40% 50%;border-radius:16px;background:var(--cream)}
+.about-body>p{max-width:60ch;text-wrap:pretty}
+.about-body>p+p{margin-top:20px}
+.about-body>p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.sign{display:flex;align-items:center;gap:16px;margin:40px 0}
+.sign img{width:64px;height:64px;border-radius:12px;background:var(--gold-soft)}
+.sign div{display:grid;gap:2px;line-height:1.35}
+.sign-name{font-weight:500}
+.sign-role{font-size:var(--t-small);color:var(--ink)}
+
+/* ---------- services: f-v1 text grid (their site has no service photos) ---------- */
+.svc-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:72px 48px}
+.svc-text h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.svc-text p{margin-top:16px;max-width:44ch;text-wrap:pretty}
+
+/* ---------- insurance and sliding scale: plain lists, no table lines ---------- */
+.ins h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-note{margin-top:16px;max-width:52ch;text-wrap:pretty}
+.plans{columns:2;column-gap:32px;margin-top:28px;font-weight:500;line-height:1.45}
+.plans li{break-inside:avoid;padding:5px 0;text-wrap:balance}
+.plans-one{columns:1}
+.ins .arrow-link{margin-top:28px}
+.ins-side>div+div{margin-top:64px}
+
+/* ---------- contact (f-v1 photo beside the form) ---------- */
+.reach{display:grid;row-gap:32px}
+.reach dt{font-size:var(--t-small);font-weight:500;color:var(--ink)}
+.reach dd{margin-top:8px;font:560 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:6px}
+.st-contact{align-items:stretch}
+.st-form{min-width:0}
+.st-ready{margin:0 0 32px;font:620 clamp(30px,2.8vw,40px)/1.1 var(--sans);letter-spacing:-.035em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.contact-form{display:grid;gap:24px}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label{font-size:var(--t-small);font-weight:500;line-height:1.4;text-wrap:pretty}
+.field input,.field select{width:100%;min-height:52px;padding:12px 16px;font:400 17px/1.5 var(--sans);color:var(--text);background:#fff;border:1px solid var(--field);border-radius:6px;transition:border-color .2s}
+.field select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f2a44' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 14px center/20px no-repeat;padding-right:44px}
+.field input:hover,.field select:hover{border-color:var(--navy)}
+.field input:focus-visible,.field select:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field [aria-invalid="true"]{border-color:#a3263b}
+.field-error{font-size:var(--t-small);color:#a3263b}
+.field-note{font-size:var(--t-small);line-height:1.5;color:var(--ink);text-wrap:pretty}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45;cursor:pointer}
+.check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--navy)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-foot .button{margin:0}
+.form-note{font-size:var(--t-small);line-height:1.5;max-width:36ch}
+
+/* ---------- footer (f-v1) ---------- */
+.site-footer{background:var(--foot);padding:104px 0 56px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,216px);gap:48px 24px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:24px}
+.footer-brand img{height:40px;width:auto}
+address{font-style:normal;font-size:15px;line-height:1.5}
+.footer-col{min-width:0}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{display:flex;justify-content:space-between;align-items:flex-end;gap:64px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.footer-base p{font-size:var(--t-small);line-height:1.5}
+.footer-base p:first-child{max-width:68ch;text-wrap:pretty}
+.footer-base p:last-child{white-space:nowrap}
+
+/* ---------- tablet ---------- */
+@media(max-width:1240px){.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:80px}}
+@media(max-width:1020px){
+.svc-text{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
+.phone{display:none}
+.opening{display:block;padding:48px 0 48px}
+h1{font-size:min(7vw,68px);margin-bottom:28px}
+.opening p{max-width:44ch}
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:820px){
+:root{--section:88px}
+.wrap{width:calc(100% - 48px)}
+header{z-index:20}
+.logo{height:36px}
+.opening{display:block;padding:40px 0 44px}
+h1{font-size:calc((100vw - 48px) / 12.4);margin-bottom:28px}
+.opening p{max-width:34ch;font-size:20px}
+.hero-photo{aspect-ratio:auto;height:clamp(320px,50svh,520px)}
+.split,.about,.st-contact{grid-template-columns:100%;gap:56px}
+.about-photo{aspect-ratio:16/10}
+.reach{grid-template-columns:1fr 1fr;margin-bottom:72px}
+.reach div:last-child{grid-column:1/-1}
+.footer-base{flex-direction:column;align-items:start;gap:16px}
+}
+@media(max-width:620px){
+.sv-head{gap:32px;margin-bottom:56px}
+.intro p,.tm-lead{margin-top:24px;font-size:18px}
+section h2{font-size:clamp(38px,11vw,52px)}
+.button{padding:10px 20px;gap:16px;font-size:15px}
+h3{font-size:21px}
+.reach{grid-template-columns:1fr}
+.field-pair{grid-template-columns:1fr}
+.svc-text{grid-template-columns:1fr;gap:44px}
+.plans{column-gap:20px}
+.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-col:last-child{grid-column:1/-1}
+}
+@media(max-width:520px){
+.opening{padding-top:24px}
+h1{font-size:clamp(34px,9.6vw,48px);line-height:1.08;margin-bottom:24px;hyphens:manual}
+h1 .nb{white-space:normal}   /* phones: "psychotherapeutic" may break at its soft hyphen so "journey?" never sits alone */
+.opening p{font-size:18px}
+.hero-photo{height:340px;object-position:50% 60%}
+}
+
+/* ---------- phone menu (f-v1): hamburger, panel slides down from the top ---------- */
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+@media(max-width:820px){
+header>a:first-child,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+#main-nav{display:flex;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:120px 24px 32px;background:var(--paper);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(39,39,39,.18),0 30px 60px rgba(39,39,39,.28);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:14px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:nth-child(2){transition-delay:.04s}
+#main-nav.is-open a:nth-child(3){transition-delay:.08s}
+#main-nav.is-open a:nth-child(4){transition-delay:.12s}
+#main-nav.is-open a:nth-child(5){transition-delay:.16s}
+#main-nav.is-open a:nth-child(6){transition-delay:.2s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:40px;background:var(--navy);color:#fff;font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* contact: phone, email and address stacked in a narrow left column with the map under them; "Book my appointment" and the form on the right.
+   The left column runs the full height of the right one: phone label level with the title, map bottom level with the Send button. */
+.st-contact{grid-template-columns:38% 52%;align-items:stretch}
+.ct-info{display:flex;flex-direction:column}
+.ct-info .reach{grid-template-columns:1fr;row-gap:28px;margin:0}
+.ct-info .reach dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.st-map{position:relative;flex:1 1 auto;min-height:200px;margin-top:40px;overflow:hidden;border-radius:16px;background:var(--cream)}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-book{display:flex;flex-direction:column}
+.form-note:empty{display:none}
+/* below 1020 the columns stack: contact details, then the form, then the map */
+@media(max-width:1020px){
+.st-contact{display:flex;flex-direction:column;gap:0}
+.ct-info{display:contents}
+.ct-info .reach{order:1;grid-template-columns:1fr 1fr;margin-bottom:72px}
+.ct-book{order:2;margin-bottom:56px}
+.st-map{order:3;flex:none;width:100%;margin-top:0;min-height:0;aspect-ratio:4/3;max-height:420px}
+}
+@media(max-width:620px){.ct-info .reach{grid-template-columns:1fr}}
+
+/* the address reads as a short paragraph at body size, under the two big contact links (Filipe's usual treatment) */
+.reach-addr{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:40px}
+.reach-addr dt{grid-column:1/-1}
+.reach-addr dd{font:400 17px/1.6 var(--sans);letter-spacing:-.011em;margin-top:10px}
+
+/* Phones: tighter section spacing (owner) */
+@media(max-width:620px){:root{--section:60px}}
+/* phones: the two addresses stack, the plan list is one column */
+@media(max-width:520px){.reach-addr{grid-template-columns:1fr}.reach-addr dd+dd{margin-top:16px}.plans{columns:1}.plans li{padding:4px 0}}
+/* Owner: hero title ~15% smaller; section titles step down with it so the hero stays the largest */
+h2{font-size:clamp(34px,3.4vw,50px)}
+h1{font-size:min(4.1vw,60px)}
+@media(max-width:1020px){h1{font-size:min(6vw,58px)}}
+@media(max-width:820px){h1{font-size:calc((100vw - 48px) / 14.5)}}
+@media(max-width:620px){h1{font-size:clamp(30px,8.2vw,42px)}h2{font-size:clamp(30px,8.4vw,38px)}}
+/* Insurance, rebuilt for hierarchy (owner): in-network plans lead full width, then out-of-network and sliding scale side by side */
+.ins2{margin-top:72px}
+.ins2 h3{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.025em}
+.ins2 p{max-width:58ch;margin-top:12px}
+.ins-in-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:48px;align-items:baseline}
+.ins-in-head p{margin-top:0}
+.plans4{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 32px;font-size:17px;line-height:1.4}
+.ins-small{font-size:15px;opacity:.8}
+.ins-in .ins-small{margin-top:24px}
+.ins-in .arrow-link{margin-top:20px}
+.ins-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 64px;margin-top:88px}
+.plans-one2{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:17px;line-height:1.4}
+.ins-pair p{margin-top:16px}
+.ins-pair .arrow-link{margin-top:20px}
+@media(max-width:1020px){.plans4{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.ins-in-head{grid-template-columns:100%;row-gap:12px}.plans4{grid-template-columns:repeat(2,minmax(0,1fr))}.ins-pair{grid-template-columns:100%;margin-top:64px}}
+@media(max-width:620px){.ins2{margin-top:48px}.plans4{gap:12px 20px;font-size:16px}.ins-pair{margin-top:56px;gap:48px}}
+@media(max-width:1020px) and (min-width:821px){h1{font-size:min(4.6vw,46px)}}
+@media(max-width:820px) and (min-width:621px){h1{font-size:calc((100vw - 48px) / 16.5)}}
+@media(max-width:620px){section h2,.wrap h2{font-size:clamp(28px,7.6vw,32px)}}
+/* Insurance v3 (owner: no hierarchy, needs separation): three parts, each a strong heading left and its content right, wide space between */
+.ins3{margin-top:96px;display:grid;row-gap:112px}
+.ins-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;align-items:start}
+.ins-row h3{font-size:clamp(26px,2.2vw,32px);font-weight:600;line-height:1.15;letter-spacing:-.03em}
+.ins-body{min-width:0}
+.ins-body .ins-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.015em;max-width:40ch;margin:0;text-wrap:pretty}
+.ins-plans{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 32px;font-size:17px;line-height:1.4}
+.ins-plans-out{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ins-body .ins-small{font-size:15px;line-height:1.5;opacity:.75;margin:28px 0 0;max-width:60ch}
+.ins-body .arrow-link{margin-top:24px}
+.ins-body .ins-lead + .arrow-link{margin-top:28px}
+@media(max-width:1020px){.ins-row{grid-template-columns:100%;row-gap:20px}.ins3{row-gap:88px;margin-top:72px}}
+@media(max-width:620px){.ins3{row-gap:64px;margin-top:48px}.ins-plans,.ins-plans-out{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;font-size:16px;margin-top:28px}}
+@media(min-width:1021px){.ins-plans,.ins-plans-out{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;max-width:720px}}
+/* Owner: more space between phone, email and locations */
+.ct-info .reach{row-gap:52px}
+.reach dd{margin-top:12px}
+.reach-addr{column-gap:64px}
+.reach-addr dd{margin-top:14px}
+/* Location switch: plain text buttons under each address, the one on the map is quiet */
+.addr{display:block}
+.map-pick{display:inline-flex;margin-top:12px;padding:0;border:0;background:none;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;color:var(--text);cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.map-pick:hover{opacity:.7}
+.map-pick[aria-pressed="true"]{text-decoration:none;color:var(--ink);cursor:default}
+.map-pick[aria-pressed="true"]:hover{opacity:1}
+.map-pick:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:2px}
+@media(max-width:1020px){.ct-info .reach{row-gap:40px}}
+@media(max-width:520px){.reach-addr dd+dd{margin-top:28px}}
+/* Owner rule: no underline on links except phone and email; the switch uses the arrow instead */
+.map-pick{text-decoration:none;align-items:center;gap:10px}
+.map-pick svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s var(--ease,ease)}
+.map-pick:hover svg{transform:translateX(3px)}
+.map-pick[aria-pressed="true"] svg{display:none}
+/* Map full width under both columns (more room after the owner's extra spacing) */
+.st-contact{align-items:start}
+.contact > .st-map{flex:none;width:100%;margin-top:88px;min-height:0;aspect-ratio:auto;height:440px;max-height:none;order:initial}
+@media(max-width:1020px){.ct-info{display:flex;flex-direction:column;width:100%;margin-bottom:72px}.ct-info .reach{order:0;margin-bottom:0}.ct-book{width:100%}.contact > .st-map{margin-top:72px;height:400px}}
+@media(max-width:620px){.contact > .st-map{margin-top:56px;height:320px}.ct-info{margin-bottom:56px}}
+@media(max-width:1020px){.contact .ct-book{margin-bottom:0}}
+/* Owner: left details span the form's height; Phone level with the form title, locations end level with Send */
+@media(min-width:1021px){
+.st-contact{align-items:stretch}
+.ct-info{display:flex;flex-direction:column}
+.ct-info .reach{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;row-gap:52px}
+}
+@media(min-width:1021px){.ct-info .reach{margin-bottom:-3px}}
+/* Owner: phone and email stay together at the top; only the locations sit down at the Send line */
+@media(min-width:1021px){
+.ct-info .reach{justify-content:flex-start}
+.ct-info .reach > .reach-addr{margin-top:auto}
+}
+
+/* Owner: make the office on the map obvious. The label gets the same tan highlighter as the section titles */
+.map-pick[aria-pressed="true"]{color:var(--text);font-weight:600}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23e6dfd1' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
