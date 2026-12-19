@@ -8,16 +8,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <link rel="stylesheet" href="team.css">
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 </head>
 <body id="home">
 <header class="wrap">
 <a class="brand" href="#home"><img class="logo" src="assets/logo.png" width="559" height="446" alt="Empowered Life Mental Health Counseling"></a>
 <button class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <nav id="main-nav"><a href="#about">About</a><a href="#issues">Issues we treat</a><a href="#team">Our team</a><a href="#services">Services</a><a href="#insurance">Insurance</a><a href="#contact">Contact</a><a class="mobile-phone" href="tel:+16313197678"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>Call 631-319-7678</a></nav>
-<a class="phone" href="tel:+16313197678"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>631-319-7678</a>
+<div class="head-end"><a class="phone" href="tel:+16313197678"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>631-319-7678</a><div class="lang" role="group" aria-label="Language"><button type="button" aria-pressed="true" lang="en" title="English"><svg aria-hidden="true" class="lang-flag" viewBox="0 0 20 20"><defs><clipPath id="flag-us"><circle cx="10" cy="10" r="10"/></clipPath></defs><g clip-path="url(#flag-us)"><rect fill="#fff" height="20" width="20"/><rect fill="#b22234" height="1.5385" width="20" y="0.0000"/><rect fill="#b22234" height="1.5385" width="20" y="3.0769"/><rect fill="#b22234" height="1.5385" width="20" y="6.1538"/><rect fill="#b22234" height="1.5385" width="20" y="9.2308"/><rect fill="#b22234" height="1.5385" width="20" y="12.3077"/><rect fill="#b22234" height="1.5385" width="20" y="15.3846"/><rect fill="#b22234" height="1.5385" width="20" y="18.4615"/><rect fill="#3c3b6e" height="10.7692" width="9.5"/><circle cx="2" cy="2" fill="#fff" r="0.55"/><circle cx="5" cy="2" fill="#fff" r="0.55"/><circle cx="8" cy="2" fill="#fff" r="0.55"/><circle cx="3.5" cy="4.2" fill="#fff" r="0.55"/><circle cx="6.5" cy="4.2" fill="#fff" r="0.55"/><circle cx="2" cy="6.4" fill="#fff" r="0.55"/><circle cx="5" cy="6.4" fill="#fff" r="0.55"/><circle cx="8" cy="6.4" fill="#fff" r="0.55"/><circle cx="3.5" cy="8.6" fill="#fff" r="0.55"/><circle cx="6.5" cy="8.6" fill="#fff" r="0.55"/></g><circle cx="10" cy="10" fill="none" r="9.5"/></svg><span>EN</span></button><button type="button" aria-pressed="false" lang="es" title="Español" data-href="https://www.empoweredlifemhc.com/es"><svg aria-hidden="true" class="lang-flag" viewBox="0 0 20 20"><defs><clipPath id="flag-es"><circle cx="10" cy="10" r="10"/></clipPath></defs><g clip-path="url(#flag-es)"><rect fill="#c60b1e" height="20" width="20"/><rect fill="#ffc400" height="10" width="20" y="5"/></g><circle cx="10" cy="10" fill="none" r="9.5"/></svg><span>ES</span></button></div></div>
 </header>
 <main>
 
@@ -25,6 +25,7 @@
 <h1 id="hero-title">Where you are empowered to change your life through counseling and&nbsp;education!</h1>
 <p class="lead">Welcome to Empowered Life Mental Health Counseling.</p>
 <a class="button" href="#contact">Send us a message <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+<p class="hero-es" lang="es">Hablamos en español</p>
 <img class="hero-photo" src="assets/office-wide.jpg" width="2000" height="1000" alt="The Empowered Life waiting room, with the round Empowered Life emblem on a blue wall, armchairs and a fireplace">
 </section>
 
@@ -196,6 +197,7 @@
 <div class="cols ct2">
 <div class="ct-side">
 <img class="ct-photo" src="assets/office-room.jpg" width="1300" height="1100" loading="lazy" alt="The Empowered Life waiting room, with armchairs, a coffee table and a fireplace">
+<p class="crisis">This site is not monitored 24 hours.  If your experiencing an emergency crisis, immediately dial 911.</p>
 <p class="sms">By messaging, you agree to receive messages related to appointment reminders, status updates, and answers to FAQ’s at the provided number from Empowered Life Mental Health Counseling . Message frequency varies, and standard message and data rates may apply. You have the right to OPT-OUT receiving messages at any time. To OPT-OUT, reply &quot;STOP&quot; to any text message you receive from us. Reply HELP for assistance.</p>
 </div>
 <form class="contact-form" id="contact-form" novalidate>
