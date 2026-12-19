@@ -35,3 +35,20 @@ document.querySelectorAll('.sv-list').forEach(function (list) {
   items[rows - 1].classList.add('end');
   if (n % 2 === 0) items[n - 1].classList.add('end');
 });
+/* appointment form: concept only, never sends (same pattern as the other prototypes) */
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var note = document.getElementById('form-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      var bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute('aria-invalid', bad);
+      document.getElementById(f.id + '-error').hidden = !bad;
+      if (bad && ok) { f.focus(); ok = false; }
+    });
+    note.textContent = 'This form is a design concept and does not send messages.';
+  });
+})();

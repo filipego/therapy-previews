@@ -17,15 +17,15 @@
   });
 })();
 
-/* services accordion: one open at a time; Children open by default */
-document.querySelectorAll('.sv-acc').forEach(function (acc) {
-  var buttons = acc.querySelectorAll('.sv-row button');
+/* service tabs: one service shown at a time; Children shown by default */
+document.querySelectorAll('.chooser').forEach(function (chooser) {
+  var buttons = chooser.querySelectorAll('.choices button');
   buttons.forEach(function (button) {
     button.addEventListener('click', function () {
-      var open = button.getAttribute('aria-expanded') !== 'true';
-      /* each row opens and closes on its own, so nothing above the click ever moves */
-      button.setAttribute('aria-expanded', open);
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+      buttons.forEach(function (item) {
+        item.setAttribute('aria-pressed', item === button);
+        document.getElementById(item.getAttribute('aria-controls')).hidden = item !== button;
+      });
     });
   });
 });
@@ -36,3 +36,20 @@ document.querySelectorAll('.sv-list').forEach(function (list) {
   items[rows - 1].classList.add('end');
   if (n % 2 === 0) items[n - 1].classList.add('end');
 });
+/* appointment form: concept only, never sends (same pattern as the other prototypes) */
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var note = document.getElementById('form-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = true;
+    form.querySelectorAll('[required]').forEach(function (f) {
+      var bad = !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute('aria-invalid', bad);
+      document.getElementById(f.id + '-error').hidden = !bad;
+      if (bad && ok) { f.focus(); ok = false; }
+    });
+    note.textContent = 'This form is a design concept and does not send messages.';
+  });
+})();
