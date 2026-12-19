@@ -1,0 +1,82 @@
+/* Meet our team, Version 2: centered title and pills; their eight photos large and round, names, titles and languages
+   centered under each (Tri-Meta v2 team). Their originals are tiny, so these are Version 1's 480px upscales, shown as
+   large as in Version 1 (up to 280px). The section is white, so the pills use the band tint. */
+.tm-filter{border:0;min-width:0;margin:56px auto 0;padding:0;text-align:center}
+.tm-filter legend{margin-inline:auto;padding:0;font-size:14px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chip{position:relative;flex:none;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.chip>span{display:block;padding:10px 18px;border-radius:999px;background:var(--cream);font:500 14px/1.45 var(--sans);letter-spacing:0;white-space:nowrap;transition:background .2s,color .2s}
+.chip:hover>span{background:var(--gold-tint)}
+.chip input:checked+span{background:var(--navy);color:#fff}
+.count{margin-left:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.tm-filter .status{margin-top:16px;font-size:14px;min-height:1.6em}
+
+/* four across on desktop: the eight sit as two even rows */
+.tm-people{--per:4;--gx:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:64px var(--gx);max-width:var(--cols);margin:72px auto 0}
+.tm-person{flex:0 0 calc((100% - (var(--per) - 1) * var(--gx)) / var(--per))}
+.tm-person[hidden]{display:none}
+.tm-open{display:block;width:100%;text-align:center;line-height:1.25}
+.tm-photo{position:relative;display:block;width:100%;max-width:280px;margin-inline:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--gold-soft)}
+.tm-photo img{position:absolute;inset:0;width:100%;height:100%;transition:transform .6s var(--ease)}
+.tm-open:hover img{transform:scale(1.04)}
+.tm-text{display:block;margin-top:22px}
+.tm-name{display:block;font-size:18px;font-weight:500}
+.tm-open:hover .tm-name{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.tm-cred{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:var(--ink)}
+.tm-cred span{display:block;text-wrap:balance}
+.tm-lang{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--text)}
+
+/* board members: centered under the team, space (no line) above */
+.board{max-width:var(--cols);margin:128px auto 0;text-align:center}
+.board ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 40px;margin-top:20px;font-size:18px}
+.board li{white-space:nowrap}
+.board .arrow-link{margin-top:28px}
+
+/* bio pop-up: round photo, round corners */
+.bio{width:min(92vw,760px);max-height:min(88dvh,860px);padding:48px;border:0;border-radius:32px;background:var(--paper);color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(42,42,42,.28)}
+.bio::backdrop{background:rgba(42,42,42,.55)}
+.bio[open]{animation:bio-in .35s var(--ease)}
+@keyframes bio-in{from{opacity:0;transform:translateY(12px)}}
+.bio-close{float:right;margin:-20px -20px 0 16px;padding:10px 18px;border-radius:999px;background:var(--cream);font-weight:500;font-size:15px}
+.bio-close:hover{background:var(--gold-tint)}
+.bio-top{display:grid;grid-template-columns:128px 1fr;gap:28px;align-items:center}
+.bio-photo{display:block;width:128px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--gold-soft)}
+.bio-photo img{width:100%;height:100%}
+.bio-top h2{font:620 clamp(26px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.03em;margin:0}
+.bio-cred{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.bio-body{margin-top:32px;font-size:17px;line-height:1.65}
+.bio-body p{max-width:62ch}
+.bio-body p+p{margin-top:16px}
+.bio-body p:first-child{font-size:20px;line-height:1.45;letter-spacing:-.015em}
+.bio-body .bio-meta{font-size:14px;color:var(--ink)}
+html:has(.bio[open]){overflow:hidden}
+
+@media(max-width:1020px){.tm-people{--per:3;--gx:32px;max-width:760px}}
+@media(max-width:820px){.tm-filter{margin-top:40px}.tm-people{margin-top:48px;row-gap:48px;max-width:640px}.board{margin-top:96px}}
+@media(max-width:620px){
+.tm-people{--per:2;--gx:16px;row-gap:40px}
+.tm-name{font-size:16px}
+.tm-cred{font-size:13px}
+.tm-lang{font-size:13px}
+.board{margin-top:72px}
+.board ul{gap:6px 28px}
+.chips{flex-wrap:nowrap;justify-content:flex-start;margin-inline:-24px;padding:4px 24px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip:last-child{margin-right:24px}
+.chip>span{padding:9px 14px;font-size:13px}
+.bio{padding:28px 22px}
+.bio-top{grid-template-columns:88px 1fr;gap:18px;margin-top:36px}
+.bio-photo{width:88px}
+.bio-top h2{font-size:26px}
+.bio-body p:first-child{font-size:18px}
+.bio-close{position:absolute;top:18px;right:18px;float:none;margin:0}
+}
+.tm-cred span span{display:inline;white-space:nowrap}   /* keeps "Health Counselor-LP" together without pushing "Mental" onto its own line */
+.bio-body p.bio-meta{font-size:14px;line-height:1.5}   /* the language line stays small even though it is the first paragraph */
+@media(max-width:620px){.tm-text{margin-inline:-10px}}   /* phones: titles get a little more width, so "Mental Health Counselor-LP" stays on one line */
+/* owner: "More about our team" well below the board names, so it reads as the section's link, not part of the board */
+.board .arrow-link{margin-top:88px}
+@media(max-width:820px){.board .arrow-link{margin-top:64px}}
+@media(max-width:620px){.board .arrow-link{margin-top:48px}}
