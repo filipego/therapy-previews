@@ -329,3 +329,8 @@ h2{font-size:clamp(34px,9.6vw,46px)}
 .hero.wrap + #about{padding-top:60px}
 @media(max-width:820px){.hero.wrap + #about{padding-top:40px}}
 @media(max-width:520px){.hero.wrap + #about{padding-top:28px}}
+/* Owner: notebook photo on the left, the letter on the right (bigger first paragraph on top, the rest under it) */
+.letter-side{align-items:stretch;margin-top:var(--head-gap)}
+.letter-side .letter-photo{max-width:none;margin:0;height:100%;min-height:360px;aspect-ratio:auto;object-fit:cover;object-position:40% 50%}
+.letter-side .ab-body{margin-top:32px}
+@media(max-width:820px){.letter-side{row-gap:40px}.letter-side .letter-photo{height:auto;min-height:0;aspect-ratio:3/2}}
