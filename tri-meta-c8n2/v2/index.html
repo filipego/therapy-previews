@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 <link rel="stylesheet" href="team.css">
-<script src="script.js" defer></script>
+<script src="script.js?v=2" defer></script>
 </head>
 <body id="home">
 <header class="wrap">
@@ -25,7 +25,13 @@
 <h1 id="hero-title">Your <span class="nb">story matters</span></h1>
 <p class="lead">At Tri-Meta, we believe that your story and who you are extends far beyond the problems and issues you’re facing right now.</p>
 <a class="button" href="#contact">Book my appointment <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-<img class="hero-photo" src="assets/hero-room.jpg" width="1344" height="756" alt="A calm therapy room with a cream sofa, an armchair, a round wooden table and a sea painting on the wall">
+<div class="hero-photo slides" role="region" aria-roledescription="carousel" aria-label="Slideshow">
+<div class="slides-track">
+<figure class="slide is-on"><img src="assets/slide-relationship.jpg" width="2000" height="657" fetchpriority="high" alt="Two smiling women hugging in a bright room by a window" style="object-position:80% 50%"><figcaption>Relationship Therapy</figcaption></figure>
+<figure class="slide" aria-hidden="true"><img src="assets/slide-family.jpg" width="2000" height="796" alt="A smiling mother, father and young daughter leaning in together" style="object-position:50% 50%"><figcaption>Family Therapy</figcaption></figure>
+<figure class="slide" aria-hidden="true"><img src="assets/slide-individual.jpg" width="2000" height="642" alt="A young man in a cap and earbuds looking down and smiling" style="object-position:50% 50%"><figcaption>Individual Therapy</figcaption></figure>
+</div>
+</div>
 </section>
 
 <section class="space" id="about" aria-labelledby="about-title">
@@ -34,16 +40,13 @@
 <h2 class="hl" id="about-title">A Letter <mark>from the Directors</mark></h2>
 <p class="lead">We know how important it is to take your entire life experience and identity into account when helping you navigate through your present struggles.</p>
 </div>
-<ul class="directors">
-<li><img src="assets/director-rebecca-gillespie.jpg" width="640" height="800" loading="lazy" alt="Photo of Rebecca Gillespie"><p class="dir-name">Rebecca Gillespie</p><p class="dir-role">Clinical Director</p></li>
-<li><img src="assets/director-roxanne-ruiz-adams.jpg" width="640" height="800" loading="lazy" alt="Photo of Roxanne Ruiz-Adams"><p class="dir-name">Roxanne <span class="nb">Ruiz-Adams</span></p><p class="dir-role">Clinical Director</p></li>
-<li><img src="assets/director-carla-vitola.jpg" width="640" height="800" loading="lazy" alt="Photo of Carla Vitola"><p class="dir-name">Carla Vitola</p><p class="dir-role">Clinical Director</p></li>
-</ul>
+<img class="letter-photo" src="assets/letter-notebook.jpg" width="1600" height="955" loading="lazy" alt="Writing on a Notebook">
 <div class="cols letter">
 <p class="ab-say">We have worked hard to build a team of several diverse, experienced, and dedicated therapists who are passionate about the idea of providing counseling support to all individuals from all communities.</p>
 <div class="ab-body">
 <p>Each of our therapists has extensive training in systemic psychotherapy – meaning we are qualified to treat individuals, adolescents, couples, and families for all manner of therapeutic needs and are especially qualified to offer and incorporate family work into any client experience. Whether you come to us with family challenges as your primary concern, or discover throughout your treatment that incorporating family/friends into your journey would be beneficial – we are ready and passionate about guiding you through that experience.</p>
 <p>We strive to create a comfortable and welcoming environment to allow you the space you need and the time to find your voice.</p>
+<a class="arrow-link letter-link" href="#contact">Start here <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
 </div>
 </div>
 </div>
@@ -270,6 +273,23 @@
 </div>
 </section>
 
+<section class="space ig" aria-labelledby="ig-title">
+<div class="wrap">
+<div class="v2-head">
+<h2 class="hl" id="ig-title">Follow us <mark>on Instagram</mark></h2>
+</div>
+<ul class="ig-grid">
+<li><a href="https://www.instagram.com/p/Dg0ScskNbYV/" target="_blank" rel="noopener"><img src="assets/ig-1.jpg" width="800" height="1000" loading="lazy" alt="Team members holding certificates for the 2026 Tri-Meta Awards"></a></li>
+<li><a href="https://www.instagram.com/p/DgXxh89NrFv/" target="_blank" rel="noopener"><img src="assets/ig-2.jpg" width="800" height="1000" loading="lazy" alt="Mental Health Cyber Monday Special graphic with tear-off tabs"></a></li>
+<li><a href="https://www.instagram.com/p/DgSfvKpt_EB/" target="_blank" rel="noopener"><img src="assets/ig-3.jpg" width="800" height="1000" loading="lazy" alt="Support Small Businesses graphic with the Tri-Meta logo on sand"></a></li>
+<li><a href="https://www.instagram.com/p/DgNf-yctn-u/" target="_blank" rel="noopener"><img src="assets/ig-4.jpg" width="800" height="1000" loading="lazy" alt="A Thanksgiving table under the words There is room at the table for more than gratitude"></a></li>
+<li><a href="https://www.instagram.com/p/DgK71NPNHNK/" target="_blank" rel="noopener"><img src="assets/ig-5.jpg" width="800" height="1000" loading="lazy" alt="Thanksgiving Permission Slip checklist framed by autumn leaves"></a></li>
+<li><a href="https://www.instagram.com/p/DgDoQKmHe9M/" target="_blank" rel="noopener"><img src="assets/ig-6.jpg" width="800" height="1000" loading="lazy" alt="Holiday Stress Guide note tied with a gold ribbon"></a></li>
+</ul>
+<p class="ig-more"><a class="arrow-link" href="https://www.instagram.com/trimetacounseling" target="_blank" rel="noopener">@trimetacounseling <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></p>
+</div>
+</section>
+
 <section class="space" id="contact" aria-labelledby="contact-title">
 <div class="wrap">
 <div class="v2-head">
@@ -332,7 +352,7 @@
         <h2 id="f-pol">Policies</h2>
         <ul>
           <li><a href="https://www.trimetacounseling.com/hippa-privacy">Privacy</a></li>
-          <li><a href="https://www.trimetacounseling.com/policies">Policies <span class="nb">and Procedures</span></a></li>
+          <li><a href="https://www.trimetacounseling.com/policies" target="_blank" rel="noopener">Policies <span class="nb">and Procedures</span></a></li>
         </ul>
       </nav>
       <div class="footer-col">
@@ -345,7 +365,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <p>Tri-Meta Counseling and Associates is a group practice of licensed practitioners designated by the state of New Jersey to provide counseling. All counselors are fully independent and <span class="nb">non-affiliated.</span></p>
+      <p>Non-Affiliation Disclaimer: Tri-Meta Counseling and Associates is a group practice of licensed practitioners designated by the state of New Jersey to provide counseling. All counselors are fully independent and <span class="nb">non-affiliated.</span></p>
       <p>© 2026 Tri-Meta Counseling and Associates</p>
     </div>
   </div>
