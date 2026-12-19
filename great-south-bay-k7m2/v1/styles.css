@@ -230,3 +230,38 @@ details>div{padding-right:0}
 
 /* Phones: tighter section spacing (owner) */
 @media(max-width:620px){:root{--section:60px}}
+
+/* Homepage fix: hero video, welcome line, ready block, footer badges */
+video.shore{display:block;width:100%;height:auto;aspect-ratio:2172/724;object-fit:cover;object-position:center 60%;border-radius:16px;background:var(--mist)}
+.opening .welcome{margin-bottom:16px;text-wrap:balance}
+.st-ready-text{margin:0 0 40px;max-width:56ch;font-size:clamp(17px,1.3vw,19px);line-height:1.55;color:var(--text);text-wrap:pretty}
+.footer-end{display:flex;align-items:center;gap:32px;flex-shrink:0}
+.badges{display:flex;align-items:center;gap:16px}
+.badges a{display:block;line-height:0}
+.badges img{width:auto;height:24px;object-fit:contain}
+@media(max-width:820px){
+video.shore{height:clamp(320px,50svh,540px);aspect-ratio:auto;object-position:58% center}
+.footer-end{flex-direction:column;align-items:start;gap:16px}
+}
+@media(max-width:520px){video.shore{height:360px}}
+/* Owner: show more sky so the sun rays aren't cut off */
+video.shore{aspect-ratio:2.4;object-position:center 28%}
+@media(max-width:820px){video.shore{aspect-ratio:auto;object-position:72% 28%}}
+@media(max-width:520px){video.shore{object-position:78% 30%}}
+/* Owner: welcome line as a paragraph under the heading */
+.opening .opening-title .welcome{margin:20px 0 0;max-width:none;text-wrap:pretty}
+.opening .opening-title .welcome{margin-top:clamp(28px,2.6vw,38px)}
+/* Owner: welcome line lower and smaller */
+.opening .opening-title .welcome{margin-top:clamp(36px,3.6vw,52px);font-size:clamp(15px,1.15vw,17px);line-height:1.45}
+/* Owner: copyright on the left under the paragraph, badges bottom right */
+.footer-base{align-items:flex-end}
+.footer-text .copyright{margin-top:16px}
+.footer-text p:first-child{max-width:60ch}
+@media(max-width:820px){.footer-base{align-items:flex-start}}
+@media(max-width:820px){.opening .opening-title{margin-bottom:36px}}   /* owner: more room under the welcome line on phones */
+@media(max-width:820px){.opening .opening-title .welcome{font-size:inherit}}
+@media(max-width:820px){.opening .opening-title .welcome{font-size:clamp(18px,2.44vw,20px);line-height:1.4}}   /* owner: same size as the hero paragraph on tablet and phone */
+@media(max-width:820px){.opening .opening-title .welcome{font-size:20px}}
+@media(max-width:520px){.opening .opening-title .welcome{font-size:18px}}
+/* Owner: badges a little bigger */
+.badges img{height:32px}

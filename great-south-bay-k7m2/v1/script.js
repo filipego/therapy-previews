@@ -32,6 +32,16 @@
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { btn.click(); btn.focus(); }
   });
+  // hero video: paused on its poster when reduced motion is on
+  var hero = document.querySelector('video.shore');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotion() {
+    if (!hero) return;
+    if (calm.matches) { hero.removeAttribute('autoplay'); hero.pause(); hero.load(); }
+    else { hero.play().catch(function () {}); }
+  }
+  setMotion();
+  calm.addEventListener('change', setMotion);
   // contact form: concept only, never submits
   var form = document.getElementById('contact-form');
   var note = document.getElementById('form-note');
