@@ -274,3 +274,6 @@ header>a:first-child,.menu-toggle{position:relative;z-index:3}
 .contact-form .field:has(textarea){display:flex;flex-direction:column}
 .contact-form .field textarea{flex:1 1 auto;min-height:140px}
 }
+/* a11y: the visit heading is an h3 now (was h4, skipped a level); same look as before */
+.visit .visit-h{font:600 24px/1.25 var(--sans);letter-spacing:-.02em}
+@media(max-width:820px){.visit .visit-h{font-size:21px}}
