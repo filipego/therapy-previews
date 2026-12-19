@@ -314,3 +314,114 @@ h2{font-size:clamp(34px,9.6vw,46px)}
 @media(max-width:1180px){.tier{max-width:var(--cols)}.tier dl{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin-inline:auto}}
 @media(max-width:820px){.tier{max-width:var(--cols)}}
 @media(max-width:620px){.tier-row{margin-top:32px}.tier dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}.tier-side{padding-top:40px}}
+
+/* ---------- Version 1 owner decisions, drawn in Version 2's style (Dec 18) ---------- */
+/* Owner: hero paragraph at body size; "Hablamos Español | Spanish Speaking" as one small quiet line under the button */
+.hero .lead{font-size:17px;line-height:1.6;letter-spacing:-.011em;max-width:44ch}
+.hero .hero-es{margin-top:16px;font-size:15px;font-weight:400;line-height:1.4}
+@media(max-width:620px){.hero .lead{font-size:16px}.hero .hero-es{font-size:14px}}
+/* Owner: About shows the lounge (the practice), centered under the title, in v2's round corners */
+.lounge{max-width:760px;margin:var(--head-gap) auto 0}
+.lounge img{width:100%;aspect-ratio:3/2;object-position:50% 55%;border-radius:32px;background:var(--cream)}
+@media(max-width:820px){.lounge{max-width:640px}.lounge img{border-radius:28px}}
+@media(max-width:620px){.lounge img{aspect-ratio:4/3;border-radius:24px}}
+/* Owner: the butterfly quote closes About, centered and big, more room below it than above */
+.about-quote{max-width:var(--cols);margin:128px auto 0;text-align:center}
+.about-quote p{max-width:34ch;margin-inline:auto;font-size:clamp(30px,3vw,46px);line-height:1.25;font-style:italic;font-weight:400;letter-spacing:-.025em;text-wrap:balance}
+#about{padding-bottom:0}
+#meet{padding-top:184px}
+@media(max-width:820px){.about-quote{margin-top:120px}.about-quote p{font-size:26px}#meet{padding-top:148px}}
+@media(max-width:620px){.about-quote p{font-size:22px}}
+/* Owner: Meet Jacqueline Powell: her lead sentence under the title, the arched portrait, then her bio and credentials */
+.meet-text{align-items:start;margin-top:88px}
+.meet-text p{font-size:17px;line-height:1.65}
+.meet-cred p+p{margin-top:20px}
+.meet-more{margin-top:64px;text-align:center}
+@media(max-width:820px){.meet-text{row-gap:20px;margin-top:64px;max-width:640px}.meet-more{margin-top:48px}}
+@media(max-width:620px){.meet-text{margin-top:48px}.meet-more{margin-top:40px}}
+/* Services: their article link after the teen list */
+.run-link{font-weight:500;white-space:nowrap}
+/* Owner: "My job" band: wide photo, then Individual Therapy title on the left;
+   on the right one sentence split around the list: intro on top, smaller indented list, closing line, link */
+#teens .it-photo{max-width:var(--cols);margin:var(--head-gap) auto 0}
+#teens .it-photo img{width:100%;aspect-ratio:21/9;object-position:50% 38%;border-radius:32px;background:var(--white)}
+#teens .it-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px var(--col-gap);max-width:var(--cols);margin:80px auto 0;align-items:start}
+#teens .it-lead h3{font:var(--h3);letter-spacing:-.025em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+#teens .it-intro,#teens .it-outro{font-size:17px;line-height:1.5;font-weight:500}
+#teens .it-intro{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+#teens .it-list{display:grid;gap:10px;margin:16px 0 0 28px}
+#teens .it-list li{position:relative;padding-left:22px;max-width:60ch;font-size:15px;line-height:1.5}
+#teens .it-list li::before{content:"";position:absolute;left:2px;top:.68em;width:6px;height:6px;border-radius:50%;background:currentColor}
+#teens .it-outro{margin-top:16px}
+#teens .it-body .arrow-link{margin-top:28px}
+@media(max-width:820px){
+#teens .it-photo,#teens .it-grid{max-width:640px}
+#teens .it-photo img{aspect-ratio:16/9;border-radius:28px}
+#teens .it-grid{grid-template-columns:1fr;gap:24px;margin-top:56px}
+}
+@media(max-width:620px){#teens .it-photo img{aspect-ratio:4/3;border-radius:24px}#teens .it-list{margin-left:16px}#teens .it-grid{margin-top:48px}}
+/* Owner: "Have some questions first?" is the Contact section, on one tinted band; Spanish line smaller than the line above */
+#contact .ct-es{margin-top:12px;font-size:15px;line-height:1.5}
+@media(max-width:620px){#contact .ct-es{font-size:14px}}
+.ct-photo img{object-position:50% 35%}
+/* Owner: white footer with their Psychology Today badge under the logo */
+.site-footer{background:var(--white)}
+.footer-brand .badge-pt img{width:150px;height:auto;object-fit:contain;mix-blend-mode:normal}
+/* her name is highlighted in two pieces that meet at the space, so on phones the title breaks as "Meet Jacqueline / Powell, LCSW" (no lone word) */
+.hl .hl-a{padding-right:0}
+.hl .hl-a::before{right:-.2em}
+.hl .hl-b{padding-left:0}
+.hl .hl-b::before{left:-.2em}
+/* Owner: Meet text: bio + Bachelor's in the left column, Master's alone on the right, same size; the link ends the content at the left edge */
+.meet-text p{font-size:17px;line-height:1.65}
+.meet-more{max-width:var(--cols);margin:48px auto 0;text-align:left}
+@media(max-width:820px){.meet-more{max-width:640px;margin-top:32px}}
+@media(max-width:620px){.meet-more{margin-top:28px}}
+/* Owner: hero paragraph a little wider */
+.hero > p.lead{max-width:min(640px,100%)}
+.hero > p.lead{text-wrap:pretty}
+/* Owner: English / Spanish toggle to the right of the phone in the header */
+.head-end{display:flex;align-items:center;gap:24px}
+.lang{display:inline-flex;align-items:center;padding:3px;border:1px solid var(--field,#d9d3db);border-radius:999px}
+.lang button{min-width:40px;min-height:32px;padding:0 10px;border:0;border-radius:calc(999px - 3px);background:transparent;font:600 13px/1 var(--sans);letter-spacing:.02em;color:var(--text);opacity:.55;cursor:pointer;transition:background .2s,opacity .2s}
+.lang button[aria-pressed=true]{background:var(--text);color:#fff;opacity:1}
+.lang button:hover{opacity:1}
+.lang button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+@media(max-width:820px){header>.head-end{margin-left:auto;margin-right:16px}}
+/* Owner: the toggle matches the one on Gladys's site: flag + EN / ES, the chosen one raised */
+.lang{gap:2px;padding:2px;height:34px;border:1px solid var(--field,#e4dce3);border-radius:999px;background:var(--cream)}
+.lang button{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;min-height:0;padding:0 10px 0 5px;border-radius:calc(999px - 2px);background:transparent;color:var(--text);opacity:.6;font:500 13px/1 var(--sans);letter-spacing:-.01em;transition:background .2s,opacity .2s,box-shadow .2s}
+.lang button[aria-pressed=true]{background:#fff;color:var(--text);opacity:1;cursor:default;box-shadow:0 1px 2px rgb(23 19 15 / .1),0 2px 8px rgb(23 19 15 / .08)}
+.lang-flag{display:block;flex:none;width:18px;height:18px}
+.lang-flag,.lang-flag *{stroke:none}
+.lang-flag>circle{stroke:rgb(23 19 15 / .12);stroke-width:1}
+@media(max-width:820px){header>.brand{order:1}header>.head-end{order:2;margin-left:auto;margin-right:12px}header>.menu-toggle{order:3}}
+
+/* Owner: English / Spanish toggle right of the phone, same as Gladys's site: round flags, round pill in both versions */
+.head-end{display:flex;align-items:center;gap:24px}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:2px;height:34px;border:1px solid rgb(23 19 15 / .12);border-radius:999px;background:var(--cream)}
+.lang button{display:inline-flex;align-items:center;gap:6px;height:28px;min-width:0;min-height:0;padding:0 10px 0 5px;border:0;border-radius:999px;background:transparent;color:var(--text);opacity:.6;font:500 13px/1 var(--sans);letter-spacing:-.01em;cursor:pointer;transition:background .2s,opacity .2s,box-shadow .2s}
+.lang button[aria-pressed=true]{background:#fff;color:var(--text);opacity:1;cursor:default;box-shadow:0 1px 2px rgb(23 19 15 / .1),0 2px 8px rgb(23 19 15 / .08)}
+.lang button:not([aria-pressed=true]):hover{opacity:1}
+.lang button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+.lang-flag{display:block;flex:none;width:18px;height:18px}
+.lang-flag,.lang-flag *{stroke:none}
+.lang-flag>circle{stroke:rgb(23 19 15 / .12);stroke-width:1}
+@media(max-width:820px){header>.brand{order:1}header>.head-end{order:2;margin-left:auto;margin-right:12px}header>.menu-toggle{order:3}}
+/* Owner: smaller language toggle on phones */
+@media(max-width:620px){
+header{column-gap:12px}
+header>.head-end{margin-right:8px}
+.lang{height:28px;padding:2px;gap:1px}
+.lang button{height:22px;gap:4px;padding:0 7px 0 3px;font-size:11px}
+.lang-flag{width:15px;height:15px}
+}
+/* Owner: the smaller toggle on tablets too */
+@media(max-width:1020px){
+.lang{height:28px;padding:2px;gap:1px}
+.lang button{height:22px;gap:4px;padding:0 7px 0 3px;font-size:11px}
+.lang-flag{width:15px;height:15px}
+}
+/* Owner: toggle sits closer to the menu button */
+@media(max-width:820px){header{column-gap:0}header>.head-end{margin-right:4px}}
+@media(max-width:620px){header>.head-end{margin-right:-3px}}   /* owner: closer to the menu on phones */

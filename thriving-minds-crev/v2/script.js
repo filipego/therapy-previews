@@ -29,3 +29,12 @@
     note.textContent = 'This form is a design concept and does not send messages.';
   });
 })();
+
+// Owner: English / Spanish toggle in the header (moves the highlight; a button with data-href opens that page)
+document.querySelectorAll('.lang').forEach(function (g) {
+  g.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.href) { window.location.href = b.dataset.href; return; }
+    g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+  });
+});
