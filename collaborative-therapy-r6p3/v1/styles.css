@@ -194,3 +194,17 @@ h2{font-size:clamp(34px,10.5vw,44px)}
 
 /* Phones: tighter section spacing (owner) */
 @media(max-width:620px){:root{--section:60px}}
+/* Owner: their office photo on the left, under the Who we are sentence */
+.ab-photo{display:block;width:100%;max-width:520px;height:auto;aspect-ratio:4/3;object-fit:cover;margin-top:48px;border-radius:var(--radius)}
+@media(max-width:820px){.ab-photo{margin-top:36px;max-width:600px}}
+/* Owner: the office photo's bottom lines up with the last line of the About Us paragraph */
+@media(min-width:821px){.ab{align-items:stretch}.ab-intro{display:flex;flex-direction:column}.ab-intro .ab-photo{margin-top:auto}.ab-say{margin-bottom:48px}}
+/* narrower two-column widths: the photo grows to fill the space down to the About Us bottom instead of leaving a gap under the sentence */
+@media(min-width:821px) and (max-width:1240px){.ab-intro .ab-photo{flex:1 1 auto;aspect-ratio:auto;min-height:300px;object-position:45% 60%}}
+/* Owner: their Social links (Facebook, Instagram, X) as a fourth footer column, Privacy Policy and Terms in the bottom row */
+.footer-top{grid-template-columns:minmax(0,1fr) repeat(4,max-content)}
+.footer-base{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:40px;row-gap:12px}
+.footer-legal{display:flex;flex-wrap:wrap;column-gap:28px;row-gap:6px}
+.footer-legal a{font-size:14px;line-height:1.5;color:var(--ink)}
+@media(min-width:621px) and (max-width:1180px){.footer-top{grid-template-columns:repeat(4,max-content)}}
+@media(max-width:620px){.footer-top{grid-template-columns:repeat(3,max-content);column-gap:32px}}
