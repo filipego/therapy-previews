@@ -42,3 +42,22 @@
     note.textContent = 'This form is a design concept and does not send messages.';
   });
 })();
+
+/* Owner: click an office to see it on the map (same as Life in Progress v1). */
+(function () {
+  var map = document.getElementById('office-map');
+  var picks = document.querySelectorAll('.map-pick');
+  if (!map || !picks.length) return;
+  picks.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      map.src = 'https://www.google.com/maps?q=' + b.dataset.q + '&z=15&output=embed';
+      map.title = 'Map showing ' + decodeURIComponent(b.dataset.q).replace(/\+/g, ' ');
+      picks.forEach(function (o) {
+        var on = o === b;
+        o.setAttribute('aria-pressed', on ? 'true' : 'false');
+        o.querySelector('.mp-label').textContent = on ? 'Shown on map' : 'Show on map';
+      });
+    });
+  });
+})();

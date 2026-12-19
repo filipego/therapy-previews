@@ -30,6 +30,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;strok
 .nb{white-space:nowrap}
 .space{padding-block:var(--section)}
 .band{background:var(--band)}
+.mint{background:var(--mint)}
 
 /* ---------- header (f-v1) ---------- */
 header,#main-nav,.phone,.button{display:flex;align-items:center}
@@ -48,7 +49,7 @@ h1 .l{display:block;white-space:nowrap}
 .button{width:fit-content;gap:24px;background:var(--btn);color:#fff;border-radius:40px;padding:12px 24px;margin-top:24px;font-size:16px;font-weight:500;transition:background .2s,color .2s}
 .button:hover{background:var(--mint);color:var(--text);text-decoration:none}
 .hero{padding-bottom:var(--section)}
-#about{padding-top:calc(var(--section)*.24)}   /* hero to Why Choose: about 38% tighter than a full section gap */
+#services{padding-top:calc(var(--section)*.24)}   /* hero to Services: about 38% tighter than a full section gap */
 .hero-photo{width:100%;height:auto;aspect-ratio:2.3;object-position:50% 38%;border-radius:16px;background:var(--band)}
 .access{display:grid;grid-template-columns:49% 43%;justify-content:space-between;margin-top:64px;font-size:20px;line-height:1.4}
 .access p{max-width:40ch;text-wrap:pretty}
@@ -113,10 +114,12 @@ section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
 .fee-notes .arrow-link{margin-top:20px}
 
 /* ---------- how it works: their four steps, plain ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 64px;margin-bottom:136px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px 64px}
 .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:start;align-content:start}
-.step-n{font:300 20px/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
-.steps h3{font-size:20px;line-height:1.25}
+.step-icon{grid-column:1/-1;display:grid;place-items:center;width:52px;height:52px;margin-bottom:24px;border-radius:50%;background:var(--paper);color:var(--btn)}
+.step-icon svg{width:24px;height:24px}
+.step-n{font:300 24px/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.steps h3{font-size:24px;line-height:1.25}
 .steps p{grid-column:2;margin-top:10px;max-width:34ch;font-size:17px;text-wrap:pretty}
 
 /* ---------- contact (Tri-Meta v1): details and map left, inquiry form right ---------- */
@@ -199,7 +202,6 @@ h1{font-size:7.3vw;margin-bottom:28px}
 .access{grid-template-columns:100%;gap:24px;margin-top:40px;font-size:18px}
 .split,.about{grid-template-columns:100%;gap:56px}
 .founder{max-width:420px}
-.steps{margin-bottom:96px}
 .footer-base{flex-direction:column;align-items:start;gap:16px}
 }
 @media(max-width:620px){
@@ -226,7 +228,7 @@ h3,.fee-notes h3{font-size:21px}
 h1{font-size:clamp(34px,10.5vw,51px);line-height:1.04}
 h1 .l{display:inline;white-space:normal}
 .opening p{font-size:18px}
-.hero-photo{height:340px;object-position:64% 50%}
+.hero-photo{height:340px;object-position:42% 50%}
 }
 
 /* ---------- phone menu (f-v1): hamburger, panel slides down from the top ---------- */
@@ -261,5 +263,133 @@ header>a:first-child,.menu-toggle{position:relative;z-index:3}
 .panels>div[hidden]{display:block!important;visibility:hidden}
 .panels>.ins-note{grid-area:2/1}
 
+/* ---------- Version 1 additions: the rest of their homepage ---------- */
+/* hero: their two short lines, normal weight, readable size */
+.tagline{margin-top:28px;font:300 clamp(22px,2.1vw,32px)/1.25 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.opening .care{font-weight:600;font-size:clamp(18px,1.4vw,21px);margin-bottom:12px}
+.in-link{color:inherit;text-decoration:none}
+.in-link:hover{text-decoration:underline;text-decoration-thickness:1px}
+a.ul{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.head-button{margin-top:0}
+.sv-head.find-head{margin-bottom:0}
+/* Get Started line and their two badges, closing Why Choose */
+.get-started{display:flex;justify-content:space-between;align-items:center;gap:40px 64px;margin-top:112px}
+.get-started h3{font-size:clamp(26px,2.2vw,34px);letter-spacing:-.03em}
+.get-started h3 a:hover{text-decoration:none}
+.get-started p{margin-top:12px;font-size:clamp(18px,1.45vw,21px);line-height:1.5}
+.badges{display:flex;align-items:center;gap:32px;flex:none}
+.badges a{display:block}
+.badge-pt img{width:200px;height:auto;object-fit:contain}
+.badge-td img{width:88px;height:auto;object-fit:contain}
+/* FAQ: shown open, two columns of question and answer */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 96px}
+.faq h3{font-size:24px}
+.faq p{margin-top:12px;max-width:60ch;text-wrap:pretty}
+.faq p+p{margin-top:10px}
+/* Find Support band (their shared green band, in the mint) */
+.support{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.25fr);gap:56px 96px;align-items:start}
+.support-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px}
+.support-info h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.support-info p{margin-top:12px;max-width:40ch;text-wrap:pretty}
+.support-info .support-big{font-size:20px;font-weight:500;letter-spacing:-.015em}
+.support-info .support-big+p{margin-top:8px}
+.urgent{font:500 clamp(22px,1.9vw,28px)/1.35 var(--sans);letter-spacing:-.02em;text-wrap:pretty}
+.support-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:32px}
+.support-actions .button{margin:0;white-space:nowrap}
+.support-actions .button svg{color:#fff}
+.button.button-light{background:var(--paper);color:var(--text)}
+.button.button-light svg{color:var(--btn)}
+.button.button-light:hover{background:var(--btn);color:#fff}
+.button.button-light:hover svg{color:#fff}
+.button{white-space:nowrap}
+.offices li{display:grid;gap:2px}
+.offices li+li{margin-top:10px}
+.offices li span:first-child{margin-right:0}
+@media(max-width:1240px){.support{grid-template-columns:1fr;gap:56px}.urgent{max-width:36ch}}
+@media(max-width:1020px){.get-started{margin-top:88px}.faq{gap:56px 48px}}
+@media(max-width:820px){.h1-wrap{margin-bottom:32px}.tagline{margin-top:0}.faq{grid-template-columns:1fr;gap:48px}.get-started{flex-direction:column;align-items:flex-start;margin-top:72px}}
+@media(max-width:620px){
+.tagline{font-size:22px}
+.faq h3{font-size:21px}
+.support-info{grid-template-columns:1fr;gap:32px}
+.urgent{font-size:21px}
+.get-started{margin-top:56px}
+.badges{gap:24px}.badge-pt img{width:170px}.badge-td img{width:76px}
+}
+
 /* Phones: tighter section spacing (owner) */
 @media(max-width:620px){:root{--section:60px}}
+/* Owner: Get Started block removed; their two badges sit under "All therapy appointments are currently held online." */
+.footer-brand .badges{gap:24px;margin-top:4px}
+.footer-brand .badge-pt img{width:160px}.footer-brand .badge-td img{width:72px}
+/* Owner: icon centered on top of each step, step text centered under it */
+.steps li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.steps .step-icon{width:52px;height:52px;margin:0 0 20px}
+.steps h3{text-wrap:balance}
+.steps p{margin-top:10px;margin-inline:auto}
+
+/* Owner: three offices in a row, each switches the full-width map under them (as Life in Progress v1) */
+.locations{margin-top:56px}
+.loc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.loc-list li{display:flex;flex-direction:column}
+.loc-name{font:600 22px/1.25 var(--sans);letter-spacing:-.02em}
+.loc-list .addr{margin-top:10px;font-size:17px;line-height:1.5;color:var(--ink);max-width:28ch}
+.loc-links{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding-top:16px}
+.loc-links .arrow-link{font-size:15px}
+.map-pick{padding:0;border:0;background:none;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;color:var(--text);cursor:pointer}
+.map-pick:hover .mp-label{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.map-pick[aria-pressed="true"]{font-weight:600;cursor:default}
+.map-pick[aria-pressed="true"]:hover .mp-label{text-decoration:none}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23cfe4dd' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.map-pick:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:2px}
+.office-map{position:relative;margin-top:48px;height:440px;overflow:hidden;border-radius:16px;background:var(--band)}
+.office-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.contact .st-contact{margin-top:112px}
+.contact .ct-info{justify-content:flex-start}
+@media(max-width:1020px){.office-map{height:380px}.contact .st-contact{margin-top:88px}}
+@media(max-width:820px){.loc-list{grid-template-columns:1fr;gap:32px}.loc-links{margin-top:0;padding-top:12px}.office-map{height:auto;aspect-ratio:4/3;max-height:420px;margin-top:40px}.contact .st-contact{margin-top:72px}}
+@media(max-width:820px){.office-map{aspect-ratio:auto;max-height:none;height:380px}}
+@media(max-width:620px){.office-map{height:300px}}
+/* Owner: phone, fax and email sit under "Send an Inquiry" on the left, the form on the right */
+.contact .st-contact{grid-template-columns:40% 52%}
+.contact .ct-info .st-ready{font-size:clamp(32px,2.8vw,44px)}
+.contact .ct-info .form-intro{margin-top:16px;font-size:19px;line-height:1.5;max-width:32ch}
+.contact .ct-info .reach{margin-top:48px}
+@media(max-width:1020px){.contact .ct-info{display:block;margin-bottom:56px}.contact .ct-info .reach{grid-template-columns:repeat(3,auto);justify-content:start;gap:32px 56px;margin-bottom:0}}
+@media(max-width:620px){.contact .ct-info .reach{grid-template-columns:1fr}}
+.contact .ct-info .reach{row-gap:40px}
+.contact .ct-info .reach dd{font-size:clamp(22px,2vw,30px);margin-top:10px}
+.contact .ct-info .reach dt{font-size:15px}
+/* Owner: the hero paragraph is a small paragraph */
+.opening > div:last-child > p:not(.care){font-size:17px;line-height:1.55;max-width:40ch;color:var(--ink)}
+@media(max-width:620px){.opening > div:last-child > p:not(.care){font-size:16px}}
+/* Owner: hours and answering service on top, the 911 sentence under them, bigger, with the two actions on the right on its bottom line */
+.support{grid-template-columns:1fr;gap:72px}
+.support-info{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 96px;max-width:none}
+.support-info h3{font-size:clamp(26px,2.2vw,32px);line-height:1.15}
+.support-info p{margin-top:14px;font-size:17px}
+.support-info .support-big{margin-top:16px;font-size:19px;font-weight:500}
+.support-urgent{display:flex;justify-content:space-between;align-items:flex-end;gap:40px 72px}
+.support-urgent .urgent{max-width:30ch;font-size:clamp(28px,2.6vw,38px);line-height:1.25;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.support-urgent .support-actions{margin-top:0;flex:none;flex-wrap:nowrap}
+@media(max-width:1240px){.support{gap:64px}.support-urgent .urgent{max-width:26ch}}
+@media(max-width:900px){.support-urgent{flex-direction:column;align-items:flex-start}.support-urgent .support-actions{flex-wrap:wrap}}
+@media(max-width:620px){.support-info{grid-template-columns:1fr;gap:36px}.support-info h3{font-size:24px}.support-urgent .urgent{font-size:24px}.support{gap:48px}}
+.support-urgent .urgent{max-width:36ch;text-wrap:pretty}
+@media(max-width:1240px){.support-urgent .urgent{max-width:32ch}}
+@media(max-width:1180px){.support-urgent{flex-direction:column;align-items:flex-start;gap:32px}.support-urgent .urgent{max-width:34ch}.support-urgent .support-actions{flex-wrap:wrap}}
+/* Owner: more space between hours/answering and the 911 row */
+.support{gap:112px}
+@media(max-width:1240px){.support{gap:96px}}
+@media(max-width:620px){.support{gap:64px}}
+/* Owner: the 911 sentence smaller than the Hours / Answering Service titles */
+.support-urgent .urgent{font-size:22px;line-height:1.4;font-weight:500;letter-spacing:-.015em;max-width:46ch}
+@media(max-width:1240px){.support-urgent .urgent{max-width:44ch}}
+@media(max-width:620px){.support-urgent .urgent{font-size:19px}}
+/* Owner: phone, fax and email not bold */
+.contact .ct-info .reach dd{font-weight:400}
+/* Owner: "Send an Inquiry" sits over the form; phone, fax, email alone on the left, top lined up with the heading */
+.contact .ct-info .reach{margin-top:0}
+.contact .ct-book .st-ready{font-size:clamp(32px,2.8vw,44px)}
+@media(max-width:1020px){.contact .ct-info{margin-bottom:56px}}

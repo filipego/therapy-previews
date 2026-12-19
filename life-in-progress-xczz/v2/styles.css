@@ -283,3 +283,86 @@ h2{font-size:clamp(30px,8.2vw,38px)}
 .reach-pe{display:flex;flex-wrap:wrap;gap:36px 56px}
 @media(max-width:1020px){.reach{gap:40px 72px}}
 @media(max-width:620px){.reach-pe{flex-direction:column;gap:36px}}
+
+/* ===== Owner: everything from their live homepage is back (top bar, hero photo + referral, telehealth lines,
+   psychotherapy, disorders link, video, three locations with the map switch, crisis band) ===== */
+.topbar{background:var(--navy);color:var(--white);font-size:14px;line-height:1.45;font-weight:500;letter-spacing:-.005em;text-align:center;padding:9px 0;text-wrap:balance}
+.topbar .wrap{display:block}
+.topbar a{color:var(--white);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+.topbar a:hover{text-decoration-thickness:2px}
+.topbar a:focus-visible{outline-color:var(--white)}
+/* hero: two pills side by side; their photo, never wider than the 1240 columns (the file is 1257 wide) */
+.hero-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.hero .hero-buttons .button{margin:0;gap:16px}
+.button-2{background:var(--green-tint);color:var(--navy)}
+.button-2:hover{background:#bcdcc4;color:var(--navy)}
+.hero-photo{max-width:var(--cols);object-position:60% 26%}
+@media(max-width:820px){.hero-buttons{margin-top:32px}.hero-photo{object-position:60% 30%}}
+@media(max-width:620px){.hero-photo{object-position:62% 30%}}
+@media(max-width:520px){.hero-buttons{gap:10px;width:100%}.hero .hero-buttons .button{flex:1 1 auto;justify-content:center;padding:12px 18px}}
+/* telehealth: their extra lines */
+.tele .tele-lead{font-size:17px;font-weight:500;line-height:1.5}
+.tele p+p{margin-top:8px}
+/* about: their psychotherapy paragraph */
+.psycho{margin-top:40px}
+.psycho h3{font-size:20px;font-weight:600;letter-spacing:-.02em}
+.psycho p{margin-top:12px;font-size:18px;line-height:1.65}
+@media(max-width:620px){.psycho p{font-size:17px}}
+/* services: both links centered */
+.svc-more{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px}
+/* video: centered title and lead, the video under it, round like the other photos */
+.video{padding-top:var(--section);padding-bottom:0}
+.video-frame{position:relative;max-width:1000px;margin:var(--head-gap) auto 0;aspect-ratio:16/9;overflow:hidden;border-radius:32px;background:var(--sage)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:620px){.video-frame{border-radius:24px}}
+/* contact: the three locations in a row under phone and email, each one switches the map */
+.locations{max-width:var(--cols);margin:64px auto 0}
+.loc-title{font:600 22px/1.25 var(--sans);letter-spacing:-.02em}
+.loc-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px var(--col-gap);margin-top:24px}
+.loc-name{font-weight:600;font-size:19px;letter-spacing:-.015em}
+.loc-list .addr{margin-top:6px}
+.loc-tel{margin-top:4px}
+.loc-tel a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.loc-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin-top:14px}
+.loc-links .arrow-link{font-size:15px}
+.map-pick{display:inline-flex;align-items:center;gap:10px;padding:0;border:0;background:none;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;color:var(--text);cursor:pointer}
+.map-pick svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+.map-pick:hover svg{transform:translateX(3px)}
+.map-pick[aria-pressed="true"]{font-weight:600;cursor:default}
+.map-pick[aria-pressed="true"] svg{display:none}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23d3e7d8' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.map-pick:focus-visible{outline:2px solid var(--navy);outline-offset:3px;border-radius:2px}
+.locations+.ct2{margin-top:120px}
+@media(max-width:1020px){.locations{max-width:640px;margin-top:56px}.loc-list{gap:32px 24px}}
+@media(max-width:820px){.locations+.ct2{margin-top:88px}}
+@media(max-width:620px){.locations{margin-top:48px}.loc-list{grid-template-columns:1fr;gap:28px}.loc-title{font-size:21px}.locations+.ct2{margin-top:72px}}
+/* crisis (owner: "mega important"): its own centered band right after Contact */
+.crisis{padding-block:96px;text-align:center}
+.crisis .crisis-h{max-width:30ch;margin-inline:auto;font:600 clamp(28px,2.6vw,40px)/1.2 var(--sans);letter-spacing:-.03em}
+.crisis-link{margin-top:28px;font-size:19px}
+@media(max-width:620px){.crisis{padding-block:64px}.crisis .crisis-h{font-size:26px}.crisis-link{margin-top:20px;font-size:18px}}
+/* ===== Owner changes, same as Version 1 ===== */
+/* Telehealth and Psychotherapy share one row, headings level and clearly bigger than body */
+.about-2{margin-top:88px;align-items:start;text-align:left}
+.about-2 .psycho,.about-2 .tele{margin-top:0}
+.about-2 h3{font-size:clamp(26px,2.2vw,32px);line-height:1.15;font-weight:600;letter-spacing:-.025em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.about-2 p{margin:0;max-width:60ch;font-size:18px;line-height:1.6;text-wrap:pretty}
+.about-2 h3+p{margin-top:20px}
+.about-2 p+p{margin-top:12px}
+.about-2 .tele .tele-lead{font-size:19px;font-weight:500;line-height:1.45}
+@media(max-width:1020px){.about-2{grid-template-columns:100%;row-gap:56px;max-width:640px;margin-top:64px}.about-2 h3{font-size:26px}}
+/* clear separation: video keeps its bottom spacing, Contact sits on the tinted band, crisis on white */
+.video{padding-bottom:var(--section)}
+#contact.band input,#contact.band textarea,#contact.band select{background:#fff}
+.band .hl mark{background:none}
+.band .hl mark::before,.band .hl mark::after{display:none}
+/* crisis line bigger */
+.crisis .crisis-h{max-width:28ch;font-size:clamp(34px,3.4vw,52px);line-height:1.15}
+.crisis-link{font-size:21px;margin-top:32px}
+@media(max-width:620px){.crisis .crisis-h{font-size:30px}.crisis-link{font-size:19px;margin-top:24px}}
+/* Get directions on top, Show on map under it with no arrow, links level across the three offices */
+.loc-links .arrow-link{order:0}
+.loc-links .map-pick{order:1}
+.map-pick svg{display:none}
+@media(min-width:621px){.loc-list li{display:flex;flex-direction:column;height:100%}.loc-list li .loc-links{margin-top:auto;padding-top:14px}}
