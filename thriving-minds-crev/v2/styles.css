@@ -1,0 +1,316 @@
+/* Thriving Minds Counseling, Version 2: centered titles, round shapes.
+   Built on Tri-Meta Version 2 (centered hero, arched portrait, round team photos, 32px photo corners, pill buttons),
+   in Version 1's colors: text #363636, pink #ffb3c7 (highlighter, hover), a very light lilac band.
+   The team and the bio pop-up are in team.css. */
+:root{
+  --navy:#363636;         /* all text, buttons and the selected pill */
+  --cream:#f7f0f6;        /* tinted bands (team, rates) and light pills */
+  --gold-tint:#ffb3c7;    /* highlighter and hover */
+  --gold-soft:#f7f0f6;    /* behind a photo that has not loaded */
+  --white:#fff;
+  --foot:#fdf7f9;         /* footer (Version 1) */
+  --field:#8c8389;        /* input outline (Version 1) */
+  --error:#a3263b;
+  --section:120px;
+  --head-gap:96px;        /* space under a centered section title before its content */
+  --sans:"Inter",sans-serif;
+  --lead:clamp(19px,1.6vw,23px);
+  --h3:600 clamp(24px,2.1vw,30px)/1.18 var(--sans);   /* the one size for content titles */
+  --cols:1240px;          /* every section's content shares these two edges */
+  --col-gap:clamp(40px,6vw,96px);
+  --gx3:56px;             /* gap of the three-column photo rows */
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,fieldset,ul,dl,dd,figure{margin:0;padding:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--white);color:var(--navy);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--gold-tint);color:var(--navy)}
+.wrap{width:min(91%,1440px);margin-inline:auto}
+h1,h2,h3,h4{color:var(--navy);text-wrap:balance}
+h2{font:620 clamp(38px,4.2vw,60px)/1.06 var(--sans);letter-spacing:-.04em}
+p{text-wrap:pretty}
+button,a,select{font:inherit;color:var(--navy);cursor:pointer}
+button{border:0;background:none;padding:0}
+a{text-decoration:none;transition:opacity .2s}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+/* no underlines (owner): text links fade a little on hover instead */
+#main-nav a:not(.mobile-phone):hover,header .phone:hover,.footer-col a:hover{opacity:.62}
+
+/* ---------- header (Version 1, same logo size) ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+.brand{display:block}
+header .logo{width:auto;height:84px;mix-blend-mode:multiply}   /* their script logo sits on white inside the JPG */
+#main-nav{gap:clamp(16px,2.6vw,48px)}
+.phone{gap:8px;font-variant-numeric:tabular-nums}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- buttons and links ---------- */
+.button{width:fit-content;gap:20px;background:var(--navy);color:var(--white);border-radius:999px;padding:14px 26px;font-size:16px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.button:hover{background:var(--gold-tint);color:var(--navy)}
+.button:active{transform:translateY(1px)}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500}   /* the arrow, no underline (owner) */
+.arrow-link svg{flex:none;transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(3px)}
+
+/* ---------- section rhythm: every title centered ---------- */
+.space{padding-block:var(--section)}
+.band{background:var(--cream)}
+section h2{margin-top:-.16em}
+@supports (text-box-trim:trim-start){section h2{margin-top:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}}
+.v2-head{max-width:860px;margin-inline:auto;text-align:center}
+.v2-head h2{margin-inline:auto}
+.lead{font-size:var(--lead);line-height:1.45;letter-spacing:-.018em}
+.v2-head .lead{margin:32px auto 0;max-width:46ch;text-wrap:balance}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col-gap);max-width:var(--cols);margin:var(--head-gap) auto 0}
+
+/* highlighter title: only on white sections; the same overhang above the capitals and below the baseline */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.12em -.14em .12em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23ffb3c7' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* content titles share one size */
+.lists h3,.tier h3,.fee-notes h3,.st-ready{font:var(--h3);letter-spacing:-.025em}
+
+/* ---------- hero: centered headline, their sentence and the button, then the photo ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,5vw,72px) 0 calc(var(--section) * .4)}   /* hero to About gap kept short, about the same as Version 1 (owner) */
+.hero h1{font:640 min(5.6vw,88px)/1 var(--sans);letter-spacing:-.04em}
+.hero .lead{margin-top:32px;max-width:40ch;text-wrap:balance}
+.hero .button{margin-top:40px}
+.hero-photo{width:100%;margin-top:64px;aspect-ratio:2.3;object-fit:cover;object-position:50% 14%;border-radius:40px;background:var(--cream)}
+
+/* ---------- about: their title and lead centered, Jacqueline as an arch topped portrait, then the text in two columns ---------- */
+.director{width:clamp(200px,19vw,272px);margin:var(--head-gap) auto 0;text-align:center}
+.director img{width:100%;aspect-ratio:4/5;object-position:50% 22%;border-radius:50% 50% 32px 32px/40% 40% 32px 32px;background:var(--gold-soft)}
+.director figcaption{margin-inline:-80px}   /* name and license stay on one line under the narrow portrait */
+.dir-name{margin-top:20px;font-size:18px;font-weight:500;line-height:1.3}
+.dir-role{margin-top:4px;font-size:15px}
+.letter{align-items:start;margin-top:88px}
+.ab-say{font:560 clamp(21px,1.9vw,27px)/1.38 var(--sans);letter-spacing:-.022em}   /* the first paragraph leads the block */
+.ab-body p{font-size:17px;line-height:1.65}
+.ab-body p+p{margin-top:20px}
+
+/* ---------- services: their photos in a centered three, two, three rhythm, names under each ---------- */
+.svc-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:64px var(--gx3);max-width:var(--cols);margin:var(--head-gap) auto 0;text-align:center}
+.svc-grid li{flex:0 0 calc((100% - 2 * var(--gx3)) / 3)}
+.svc-grid li:nth-child(4){margin-left:calc((100% - 2 * var(--gx3)) / 6 + var(--gx3) / 2)}
+.svc-grid li:nth-child(5){margin-right:calc((100% - 2 * var(--gx3)) / 6 + var(--gx3) / 2)}
+.svc-grid a{display:block}
+.svc-photo{display:block;overflow:hidden;border-radius:32px;background:var(--cream)}
+.svc-photo img{width:100%;aspect-ratio:4/3;transition:transform .6s var(--ease)}
+.svc-grid a:hover .svc-photo img{transform:scale(1.04)}
+.svc-grid h3{margin:20px auto 0;max-width:24ch;font-size:18px;font-weight:500;line-height:1.35;letter-spacing:-.011em}   /* labels, not headings */
+.svc-more{margin-top:72px;text-align:center}
+/* their two homepage lists, each as one flowing run with commas (Version 1), on the shared two columns */
+.lists{margin-top:120px;align-items:start}
+.lists .run{margin-top:20px;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em}
+
+/* ---------- rates: centered title, the packages as one narrow centered list, the four notes in a row under it ---------- */
+.tier{max-width:var(--cols);margin:var(--head-gap) auto 0}
+.tier h3{text-align:center}
+/* the list stays centered under its title; the link and the CareCredit note sit to its right, the link level with the first row (owner) */
+.tier-row{display:grid;grid-template-columns:minmax(0,1fr) 440px minmax(0,1fr);column-gap:56px;align-items:start;margin-top:24px}
+.tier dl{grid-column:2}
+.tier dl div{display:flex;justify-content:space-between;gap:24px;padding:10px 0}   /* no lines between rows (owner): spacing only */
+.tier dd{font-weight:600;font-variant-numeric:tabular-nums}
+.tier-side{grid-column:3;padding-top:10px}
+.fee-note{margin-top:12px;font-size:15px}
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px;max-width:var(--cols);margin:112px auto 0}
+.fee-notes h3{text-wrap:balance}
+.fee-notes p{margin-top:16px;line-height:1.65}
+.fees-more{margin-top:72px;text-align:center}
+
+/* ---------- contact: phone and email in one centered row, then their photo beside the form ---------- */
+.reach{display:flex;flex-wrap:wrap;justify-content:center;gap:32px clamp(48px,6vw,96px);margin-top:72px;text-align:center}
+.reach dt,.field label{font-size:14px;font-weight:500;color:var(--navy)}
+.reach dd{margin-top:8px;font-size:22px;line-height:1.35;font-weight:560;letter-spacing:-.02em;overflow-wrap:anywhere}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:currentColor;text-underline-offset:6px}   /* the only underlines: phone and email, in the text color */
+.reach a:hover{text-decoration-thickness:2px}
+.reach+.ct2{margin-top:120px}
+.ct2{align-items:stretch}
+.ct-photo{position:relative;min-height:320px;overflow:hidden;border-radius:32px;background:var(--cream)}   /* runs from the top of the form title to the bottom of the Send button */
+.ct-photo img{position:absolute;inset:0;width:100%;height:100%;object-position:40% 60%}
+.ct-book{min-width:0}
+.st-ready{margin-bottom:32px;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.contact-form{display:grid;gap:24px;min-width:0}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label{padding-inline:4px;line-height:1.4;text-wrap:pretty}
+.field input,.field textarea{width:100%;min-height:52px;padding:13px 20px;font:400 17px/1.5 var(--sans);color:var(--navy);background:var(--white);border:1px solid var(--field);border-radius:16px;transition:border-color .2s;caret-color:var(--navy)}
+.field textarea{min-height:140px;resize:vertical;border-radius:20px}
+.field input:hover,.field textarea:hover{border-color:var(--navy)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field [aria-invalid="true"]{border-color:var(--error)}
+.field-error{padding-inline:4px;font-size:14px;color:var(--error)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-note{font-size:14px;line-height:1.5;max-width:36ch}
+.form-note:empty{display:none}
+
+/* ---------- footer (Version 1, no rule line) ---------- */
+.site-footer{background:var(--foot);padding:104px 0 56px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) 216px 216px 264px;gap:48px 24px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:24px}
+.footer-brand img{height:96px;width:auto;mix-blend-mode:multiply}
+.footer-brand p{font-size:15px;line-height:1.5}
+.footer-col{min-width:0}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin:0 0 14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{margin-top:72px}
+.footer-base p{font-size:14px;line-height:1.5}
+
+/* ---------- tablet ---------- */
+@media(max-width:1180px){.tier-row{grid-template-columns:minmax(0,440px) auto;justify-content:start;column-gap:48px;max-width:860px;margin-inline:auto}.tier dl{grid-column:1}.tier-side{grid-column:2}}
+@media(max-width:1180px){.quad{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:56px;max-width:860px}}
+@media(max-width:1020px){
+.phone{display:none}
+.svc-grid li,.svc-grid li:nth-child(n){flex-basis:calc((100% - var(--gx3)) / 2);margin:0}
+.footer-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+.footer-brand{grid-column:1/-1}
+.reach+.ct2{margin-top:96px}
+}
+@media(max-width:820px){
+:root{--section:80px;--head-gap:56px;--gx3:32px}
+.wrap{width:calc(100% - 48px)}
+header .logo{height:72px}
+/* phone menu: hamburger, panel drops from the top */
+header{z-index:20}
+.brand,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px}
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--navy);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav{display:flex;position:absolute;top:0;left:-24px;right:-24px;z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:120px 24px 32px;background:var(--white);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(54,54,54,.18),0 30px 60px rgba(54,54,54,.28);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:12px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav.is-open a:not(.mobile-phone):hover{opacity:.62}
+#main-nav.is-open a:nth-child(2){transition-delay:.04s}
+#main-nav.is-open a:nth-child(3){transition-delay:.08s}
+#main-nav.is-open a:nth-child(4){transition-delay:.12s}
+#main-nav.is-open a:nth-child(5){transition-delay:.16s}
+#main-nav.is-open a:nth-child(6){transition-delay:.2s}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:16px 24px;border-radius:999px;background:var(--navy);color:var(--white);font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+
+.hero h1{font-size:min(9.7vw,72px)}
+.hero .lead{margin-top:24px}
+.hero .button{margin-top:32px}
+.hero-photo{margin-top:56px;aspect-ratio:1.5;border-radius:32px}
+.v2-head .lead{margin-top:24px}
+.cols{grid-template-columns:100%}
+.letter{row-gap:28px;margin-top:64px;max-width:640px}
+.dir-name{font-size:16px}
+.dir-role{font-size:14px}
+.svc-grid{row-gap:48px}
+.svc-more,.fees-more{margin-top:56px}
+.lists{row-gap:48px;margin-top:88px}
+.quad{margin-top:80px;max-width:640px;column-gap:32px}
+.tier-row{max-width:640px}   /* same left edge as the notes under it */
+.reach{margin-top:48px}
+/* phone: details, the form, then the photo */
+.ct2{row-gap:56px}
+.ct-book{order:1}
+.ct-photo{order:2;min-height:0;height:clamp(300px,52vw,420px)}
+.reach+.ct2{margin-top:72px}
+/* below 820 the text blocks share one 640px column */
+.letter,.ct2,.svc-grid,.lists{max-width:640px}
+}
+@media(max-width:620px){
+:root{--gx3:16px;--section:56px}   /* phones: tighter section spacing (owner) */
+.button{padding:12px 22px;gap:16px;font-size:15px}
+h2{font-size:clamp(34px,9.6vw,46px)}
+.hero{padding-top:24px}
+.hero h1{font-size:clamp(38px,11.4vw,54px);line-height:1.02}
+.hero .lead{font-size:18px}
+.hero-photo{aspect-ratio:1.08;border-radius:28px;object-position:50% 20%}
+.lead{font-size:18px}
+.lead,.v2-head .lead{text-wrap:pretty}
+.director{width:200px}
+.dir-name{margin-top:14px;font-size:16px}
+.letter{margin-top:48px}
+.ab-say{font-size:20px}
+.svc-grid{row-gap:36px}
+.svc-photo{border-radius:20px}
+.svc-grid h3{margin:12px -8px 0;font-size:16px}
+.lists{margin-top:64px;row-gap:40px}
+.lists .run{font-size:18px}
+.tier dl div{padding:9px 0}
+.tier-row{grid-template-columns:minmax(0,1fr)}   /* phones: the link and note go under the list */
+.tier-side{grid-column:1;padding-top:24px}
+.quad{grid-template-columns:1fr;row-gap:40px;margin-top:64px}
+.reach{flex-direction:column;align-items:center;gap:24px}
+.reach dd{font-size:20px}
+.reach+.ct2{margin-top:56px}
+.field-pair{grid-template-columns:1fr}
+.ct-photo{border-radius:24px;height:clamp(280px,80vw,380px)}
+.footer-top{grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-col:last-child{grid-column:1/-1}
+.footer-base{margin-top:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Packages (owner): one block: title left + link at the right end of the same line, list, CareCredit note under it */
+.tier{display:grid;grid-template-columns:1fr auto;max-width:440px;margin-inline:auto;align-items:baseline;column-gap:24px}
+.tier-row,.tier-side{display:contents}
+.tier h3{grid-column:1;grid-row:1;text-align:left}
+.tier .arrow-link{grid-column:2;grid-row:1;justify-self:end;margin-top:0}
+.tier dl{grid-column:1 / -1;grid-row:2;margin-top:16px}
+.tier .fee-note{grid-column:1 / -1;grid-row:3;margin-top:16px}
+@media(max-width:620px){
+.tier h3{grid-column:1 / -1}
+.tier .arrow-link{grid-column:1 / -1;grid-row:3;justify-self:start;margin-top:20px}
+.tier .fee-note{grid-row:4;margin-top:12px}
+}
+.tier h3{white-space:nowrap}
+.tier .arrow-link{white-space:nowrap;width:auto;display:inline-flex;justify-content:flex-start;gap:8px}
+/* Packages, final (owner): title and list on the left; link and CareCredit note at the bottom right, level with the last row */
+.tier{display:block;max-width:var(--cols);margin-inline:auto}
+.tier h3{grid-column:auto;grid-row:auto;text-align:left}
+.tier-row{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);column-gap:56px;align-items:end;margin-top:16px}
+.tier dl{grid-column:1;grid-row:1;margin-top:0}
+.tier-side{display:flex;flex-direction:column;align-items:flex-end;text-align:right;grid-column:2;grid-row:1;padding:0 0 10px}
+.tier .arrow-link{grid-column:auto;grid-row:auto;margin-top:0;justify-self:auto}
+.tier .fee-note{grid-column:auto;grid-row:auto;margin-top:12px}
+@media(max-width:620px){
+.tier-row{grid-template-columns:minmax(0,1fr)}
+.tier-side{grid-column:1;grid-row:2;align-items:flex-start;text-align:left;padding:24px 0 0}
+.tier .arrow-link{margin-top:0}
+}
+/* the title follows the row's left edge at every width (owner) */
+@media(max-width:1180px){.tier{max-width:860px}.tier-row{max-width:none;margin-inline:0}}
+@media(max-width:820px){.tier{max-width:640px}}
+/* Packages (owner): more room above and below so the block stands apart from the intro and the four notes */
+.tier{margin-top:112px}
+.fee-notes{margin-top:128px}
+@media(max-width:1180px){.tier{margin-top:88px}.fee-notes{margin-top:104px}}
+@media(max-width:620px){.tier{margin-top:56px}.fee-notes{margin-top:72px}}
+/* Packages, centered stack (owner): title, list, link, CareCredit note, all down the middle */
+.tier{max-width:520px;margin-inline:auto}
+.tier h3{text-align:center}
+.tier-row{display:block;max-width:none;margin:24px 0 0}
+.tier-side{display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 0 0}
+.tier .fee-note{margin-top:12px}
+@media(max-width:1180px){.tier{max-width:520px}}
+@media(max-width:820px){.tier{max-width:520px}}
+@media(max-width:620px){.tier-side{padding-top:28px}}
+/* Packages as a row of six prices (owner): price large on top, their label under it, no boxes or lines */
+.tier{max-width:var(--cols)}
+.tier-row{margin-top:48px}
+.tier dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 24px;text-align:center}
+.tier dl div{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:10px;padding:0}
+.tier dd{font-size:clamp(32px,2.9vw,44px);font-weight:500;line-height:1;letter-spacing:-.035em}
+.tier dt{font-size:16px;line-height:1.35;text-wrap:balance}
+.tier-side{padding-top:48px}
+@media(max-width:1180px){.tier{max-width:var(--cols)}.tier dl{grid-template-columns:repeat(3,minmax(0,1fr));max-width:640px;margin-inline:auto}}
+@media(max-width:820px){.tier{max-width:var(--cols)}}
+@media(max-width:620px){.tier-row{margin-top:32px}.tier dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}.tier-side{padding-top:40px}}
