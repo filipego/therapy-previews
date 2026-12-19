@@ -120,3 +120,6 @@ details>div{padding-right:0}
 .mobile-phone{display:block}
 .access{gap:16px;margin-top:24px}
 }
+
+/* Phones: tighter section spacing (owner) */
+@media(max-width:620px){:root{--section:48px}}

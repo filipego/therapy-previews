@@ -213,3 +213,6 @@ h2{font-size:clamp(38px,11vw,48px)}
 .nb{white-space:nowrap}
 .footer-col li{text-wrap:balance}
 .issues p,.services p,.ins-note{text-wrap:balance}
+
+/* Phones: tighter section spacing (owner) */
+@media(max-width:620px){:root{--section:60px}}

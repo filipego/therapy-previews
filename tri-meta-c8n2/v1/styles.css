@@ -247,3 +247,6 @@ header>a:first-child,.menu-toggle{position:relative;z-index:3}
 @media(max-width:620px){.assess p{font-size:18px}.assess-list{grid-template-columns:1fr;gap:28px}.assess-list li{display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:center}.assess-icon{width:56px;height:56px}.assess-list h4{margin:0;font-size:17px}}
 /* the address reads as a short paragraph at body size, under the two big contact links (Filipe's usual treatment) */
 .reach-addr dd{font:400 17px/1.6 var(--sans);letter-spacing:-.011em;margin-top:10px}
+
+/* Phones: tighter section spacing (owner) */
+@media(max-width:620px){:root{--section:60px}}

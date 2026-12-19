@@ -227,3 +227,6 @@ details>div{padding-right:0}
 @media(max-width:520px){
 .special h2,.team h2,#start h2,#insurance h2,.locations h2,.contact h2{font-size:clamp(42px,12vw,52px)}
 }
+
+/* Phones: tighter section spacing (owner) */
+@media(max-width:620px){:root{--section:60px}}
