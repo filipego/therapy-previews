@@ -1,0 +1,414 @@
+/* New York Psychological Practice PC, Version 1 (left-aligned). Built on Great South Bay f-v1 and the finished practices
+   (Psychotherapy & Counseling Center, Long Island Counseling Group): same grid, section header, highlighter titles on white
+   sections, photo-left blocks, one contact section (details + hours + form + map), email sign-up last, footer.
+   Colors: their orange, deepened one step so white button text passes AA. Inter only. */
+:root{--btn:#ad5600;--btn-hover:#1b1b1b;--mist:#fdf0e2;--band:#f6d3a8;--paper:#fff;--ink:#454545;--text:#1b1b1b;--field:#8b8378;
+--section:104px;--t-small:14px;--sans:"Inter",sans-serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;overflow-x:clip}
+::selection{background:var(--band);color:var(--text)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3{font-family:var(--sans);color:var(--text);text-wrap:balance}
+h2{font-weight:620;font-size:clamp(34px,3.4vw,50px);line-height:1.06;letter-spacing:-.04em}
+h3{font-weight:600;font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.03em}
+button,a{font:inherit;color:var(--text);cursor:pointer}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+:focus-visible{outline:3px solid #7a4300;outline-offset:3px}
+img{display:block;max-width:100%;object-fit:cover;height:auto}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+ul{list-style:none}
+[hidden]{display:none!important}
+.nb{white-space:nowrap}
+.space{padding-block:var(--section)}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+
+/* header (f-v1: 24px above and below, nothing above it) */
+.ico{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--text);transition:background .2s}
+.ico:hover{background:var(--mist)}
+.ico svg{width:19px;height:19px}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;position:relative}
+.brand{display:flex;align-items:center;gap:14px;flex:0 1 auto;min-width:0}
+.logo{width:64px;height:64px;flex:none}
+.brand-text{display:grid;line-height:1.25;min-width:0}
+.brand-text b{font-weight:620;font-size:18px;letter-spacing:-.02em;color:var(--text);text-wrap:balance}
+.brand-text span{font-size:14px;color:var(--ink)}
+#main-nav{display:flex;align-items:center;gap:clamp(16px,1.6vw,34px);font-size:15px;font-weight:500;white-space:nowrap}
+#main-nav>a,.dd>button{display:flex;align-items:center;gap:4px;padding:8px 0}
+#main-nav a:hover,.dd>button:hover{color:var(--btn)}
+.chev{width:15px;height:15px}
+.dd{position:relative}
+.dd-panel{position:absolute;top:100%;left:-20px;z-index:30;min-width:240px;padding:12px 20px 16px;background:#fff;border-radius:14px;box-shadow:0 18px 40px -12px rgba(40,25,5,.28);display:none}
+.dd:hover .dd-panel,.dd:focus-within .dd-panel,.dd.is-open .dd-panel{display:block}
+.dd-panel a{display:block;padding:7px 0;font-weight:450}
+.dd-panel>a{font-weight:600}
+.dd-panel ul{margin-top:2px}
+.menu-toggle,#main-nav .mobile-phone{display:none}
+
+/* hero (Psychotherapy & Counseling Center v1 pattern): message left, button right, the wide slideshow under them.
+   64px under the header; the space under the photo equals the next section's top padding (the welcome band is tinted). */
+.hero{position:relative;padding-block:64px var(--section)}
+.opening{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;align-items:end;margin-bottom:48px}
+.titles{display:grid}
+.slide-title{grid-area:1/1;align-self:end;font-weight:620;font-size:min(4.1vw,60px);line-height:1.04;letter-spacing:-.04em;color:var(--text);text-wrap:balance;max-width:15em;text-box-trim:trim-both;text-box-edge:cap alphabetic;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.slide-title.is-on{opacity:1;visibility:visible;transition:opacity .55s ease .35s,visibility 0s 0s}
+.opening-side{display:flex;flex-direction:column;align-items:flex-start}
+.hero-photo{position:relative;display:grid;aspect-ratio:2;border-radius:16px;overflow:hidden;background:var(--mist)}
+.hero-photo .slide{grid-area:1/1;margin:0;opacity:0;transition:opacity .9s cubic-bezier(.45,0,.55,1)}
+.hero-photo .slide.is-on{opacity:1}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+
+/* buttons: their orange one step deeper (#ad5600), white text, 5.1:1 */
+.button{display:inline-flex;align-items:center;gap:20px;width:fit-content;padding:13px 26px;border-radius:40px;background:var(--btn);color:#fff;font-size:16px;font-weight:550;transition:background .2s}
+.button:hover{background:var(--btn-hover);color:#fff}
+
+/* tinted bands */
+.band-mist{background:var(--mist)}
+
+/* section header (f-v1): title and paragraph left, pills right */
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:104px}
+.intro p{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.intro .arrow-link{margin-top:24px}
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.15em -.14em .15em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23fadbb4' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.hl b{font-weight:620}
+.two-line span{display:block}
+/* links inside sentences: near-black and bold */
+a.tl{font-weight:650;color:var(--text)}
+a.tl:hover{color:var(--btn)}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:650;color:var(--btn)}
+.arrow-link:hover{color:var(--text)}
+.arrow-link svg{stroke-width:2}
+
+/* pills (only where something switches) */
+.choices{display:flex;gap:6px;flex-wrap:nowrap}
+.choices button{flex:none;white-space:nowrap;padding:8px 14px;border-radius:40px;background:var(--mist);font:500 13px/1.45 var(--sans);color:var(--text);transition:background .2s}
+.choices button:hover{background:var(--band)}
+.band-mist .choices button{background:#fff}
+.band-mist .choices button:hover{background:var(--band)}
+.choices [aria-pressed=true],.band-mist .choices [aria-pressed=true]{background:var(--text);color:#fff}
+article:not([hidden]){animation:arrive .36s ease-out}
+@keyframes arrive{from{opacity:.4;transform:translateY(6px)}}
+
+/* photo-left blocks (f-v1 49% / 43%) */
+.split{display:grid;grid-template-columns:minmax(0,49%) minmax(0,43%);justify-content:space-between;align-items:center}
+.split>img{width:100%;aspect-ratio:1.55;border-radius:16px}
+.split p{margin-top:20px;max-width:52ch}
+.split.top{align-items:start}
+#services .split{grid-template-columns:minmax(0,41%) minmax(0,50%)}
+address{font-style:normal;font:560 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.split .arrow-link{display:flex;width:fit-content}
+
+/* who we help: a plain list, flowing down each column */
+.focus{columns:3;column-gap:64px}
+.focus li{break-inside:avoid;padding-bottom:32px;font-weight:500;font-size:clamp(18px,1.45vw,21px);line-height:1.35;letter-spacing:-.015em;color:var(--text)}
+
+/* team */
+.people{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:48px 32px}
+.p-open{display:block;width:100%;line-height:1.3;text-align:left}
+.p-photo{display:block;aspect-ratio:1;border-radius:24%;overflow:hidden;background:var(--band)}
+.p-photo img{width:100%;height:100%;object-position:50% 30%;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.p-open:hover img{transform:scale(1.04)}
+.p-open:hover .p-name{color:var(--btn)}
+.p-name{display:block;margin-top:18px;font-size:18px;font-weight:560;color:var(--text)}
+.p-role{display:block;margin-top:4px;font-size:15px;color:var(--ink)}
+
+/* team filter: pills on the right of the section header, "All" first */
+.team-filter{min-width:0}
+.choices .count{margin-left:4px;font-size:11px;font-variant-numeric:tabular-nums}
+.tf-status{margin-top:12px;font-size:var(--t-small);min-height:1.5em;color:var(--text)}
+#people li[hidden],.people-more[hidden]{display:none}
+/* people without a photo on their site: names and roles in four columns under the grid, no lines or boxes */
+.people-more{margin-top:80px}
+.people-more h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.p-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin-top:32px}   /* same columns as the photo grid */
+.p-line .p-name{margin-top:0}
+
+/* bio pop-up (Psychotherapy & Counseling Center v1 pattern) */
+.bio{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 48px);padding:48px;border:0;border-radius:16px;background:var(--paper);color:var(--text);box-shadow:0 24px 64px rgba(40,25,5,.28);overscroll-behavior:contain}
+.bio::backdrop{background:rgba(27,27,27,.55)}
+.bio[open]{animation:bio-in .35s cubic-bezier(.16,1,.3,1)}
+@keyframes bio-in{from{opacity:0;transform:translateY(12px)}}
+.bio-close{position:absolute;top:20px;right:20px;padding:8px 16px;border-radius:40px;background:var(--mist);font-size:14px;font-weight:500}
+.bio-close:hover{background:var(--band)}
+.bio-top{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:center;padding-right:72px}
+.bio-top.no-photo{grid-template-columns:1fr}
+.bio-top.no-photo .bio-photo{display:none}
+.bio-photo{display:block;aspect-ratio:1;border-radius:24%;overflow:hidden;background:var(--band)}
+.bio-photo img{width:100%;height:100%;object-position:50% 30%}
+.bio h2{font:620 clamp(26px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.bio-cred{margin-top:8px;font-size:15px;color:var(--ink)}
+.bio-body{margin-top:32px}
+.bio-body p{max-width:62ch;text-wrap:pretty}
+.bio-body p+p{margin-top:16px}
+.bio-body>p:first-child{font-size:19px;line-height:1.5;letter-spacing:-.015em}
+html:has(.bio[open]){overflow:hidden}
+
+/* office: address under each photo */
+#office address{margin-top:0}
+
+/* featured */
+.tiles{display:grid;gap:56px}
+.tiles h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.tiles p{margin-top:14px}
+.tiles .arrow-link{margin-top:16px}
+
+/* journey: title on its own row; below it their two paragraphs left and phone, assistant hours and button right, first lines level */
+.jr{display:grid;grid-template-columns:minmax(0,56%) minmax(0,34%);justify-content:space-between;align-items:start;margin-top:64px}
+.jr-main p{margin-top:24px;max-width:56ch}
+.jr-main .jr-lead{margin-top:0;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jr-side{display:flex;flex-direction:column;align-items:flex-start}
+.jr-phone{font:560 clamp(26px,2.4vw,34px)/1.1 var(--sans);letter-spacing:-.025em;color:var(--text);text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jr-side p{margin-top:24px;font-size:16px;line-height:1.55;max-width:40ch}
+.jr-side .button{margin-top:32px}
+.phone-link{font-weight:600;color:var(--text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* contact: details and hours left, form right, map below (one section) */
+.ct{display:grid;grid-template-columns:38% 52%;justify-content:space-between;align-items:start}
+.reach{display:grid;row-gap:40px}
+.reach dt,.avail h3{font:500 var(--t-small)/1.4 var(--sans);letter-spacing:0;color:var(--ink)}
+.reach>div:first-child dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.reach dd{margin-top:8px;font:560 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.ct-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.reach dd.ct-addr{font:400 18px/1.55 var(--sans);letter-spacing:-.011em}
+.ct-info>.arrow-link{margin-top:16px}
+.avail{margin-top:64px}
+.hours{display:grid;gap:10px;margin-top:16px;max-width:360px;font-variant-numeric:tabular-nums}
+.hours div{display:grid;grid-template-columns:130px 1fr}
+.hours dt{font-weight:600;color:var(--text)}
+.ct-map{position:relative;margin-top:56px;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:rgba(255,255,255,.55)}
+.ct-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* forms */
+.concept-form{display:grid;gap:24px}
+.field-pair,.trio{display:grid;gap:24px;align-items:start}
+.field-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.field{display:grid;gap:8px;min-width:0}
+.field label{font-size:var(--t-small);font-weight:550;color:var(--text)}
+.field input,.field textarea{width:100%;min-height:52px;padding:12px 16px;font:400 17px/1.5 var(--sans);color:var(--text);background:rgba(255,255,255,.55);border:1px solid var(--field);border-radius:6px;transition:border-color .2s,background .2s}
+/* fields: half-white so they sit softly on the beige bands (white on the white section); edge 3:1, placeholder 4.5:1 */
+.field input:focus,.field textarea:focus{background:#fff}
+.field ::placeholder{color:#6d665d}
+.field textarea{min-height:160px;resize:vertical}
+.field input:hover,.field textarea:hover{border-color:var(--text)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--text);outline-offset:1px}
+.field [aria-invalid=true]{border-color:#a3263b;border-width:2px}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-note{font-size:var(--t-small);line-height:1.5;max-width:40ch;margin:0;color:var(--text)}
+/* email sign-up: title and their line left, a compact two-column form right (same columns as the contact block) */
+.signup{display:grid;grid-template-columns:38% 52%;justify-content:space-between;align-items:start}
+.signup-intro p{margin-top:32px;max-width:36ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text);text-wrap:pretty}
+.signup-form{grid-template-columns:minmax(0,1fr) auto;gap:16px 16px}
+.signup-form label{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.signup-go{display:flex;align-items:flex-end;height:100%}
+.signup-go .button{min-height:52px}
+.signup-form .form-note{grid-column:1/-1;max-width:none}
+
+/* footer */
+.site-footer{padding-block:104px 56px;background:var(--mist)}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(4,max-content);gap:48px 64px;align-items:start}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col li,.footer-col a{font-size:15px;line-height:1.45;color:var(--text)}
+.footer-col a:hover{color:var(--btn)}
+.foot-icons{display:grid;grid-template-columns:repeat(4,36px);gap:4px 6px;margin-left:-8px}
+.footer-base{display:flex;justify-content:space-between;gap:32px;margin-top:72px;font-size:var(--t-small)}
+.footer-base a:hover{color:var(--btn)}
+.site-footer .ico:hover{background:var(--band)}
+.site-footer .logo{mix-blend-mode:multiply}   /* their logo is a JPEG on white: let the tint show through the corners */
+
+@media(max-width:1240px){
+.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:80px}
+.choices{flex-wrap:wrap}
+.footer-top{grid-template-columns:repeat(4,max-content);column-gap:56px}
+.footer-brand{grid-column:1/-1}
+}
+@media(max-width:1180px){
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px;position:relative;z-index:3}
+.bars{position:relative;display:block;width:26px;height:18px}
+.bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .2s,top .45s cubic-bezier(.16,1,.3,1)}
+.bars i:nth-child(1){top:0}.bars i:nth-child(2){top:8px}.bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+header{z-index:20}
+.brand{position:relative;z-index:3}
+#main-nav{position:absolute;top:0;left:-4.5vw;right:-4.5vw;flex-direction:column;align-items:stretch;gap:0;padding:112px max(4.5vw,24px) 32px;background:#fff;border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(40,25,5,.2),0 30px 60px rgba(40,25,5,.3);font-size:22px;font-weight:540;letter-spacing:-.02em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1),visibility 0s .55s;max-height:100svh;overflow:auto;white-space:normal}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1),visibility 0s}
+#main-nav>a,.dd>button{padding:12px 0}
+.dd>button .chev{display:none}
+.dd{display:contents}
+.dd-panel{display:block;position:static;box-shadow:none;padding:0 0 8px 16px;min-width:0;background:none}
+.dd-panel a{font-size:17px;padding:6px 0;color:var(--ink)}
+.dd-panel>a{display:none}
+.dd>button{font-weight:650;color:var(--text);pointer-events:none;padding-bottom:4px}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:15px 24px;border-radius:40px;background:var(--btn);color:#fff;font-size:17px;font-weight:550;letter-spacing:0}
+.mobile-phone svg{display:block}
+}
+@media(max-width:1020px){
+.people{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ct{grid-template-columns:40% 54%}
+.focus{columns:2}
+}
+@media(max-width:820px){
+:root{--section:80px}
+.wrap{width:calc(100% - 48px)}
+.hero{padding-top:40px}
+.opening{grid-template-columns:100%;gap:28px;margin-bottom:40px}
+.slide-title{font-size:min(calc((100vw - 48px) / 15),52px)}
+.hero-photo{aspect-ratio:3/2}
+.signup{grid-template-columns:100%;row-gap:48px}
+.jr{grid-template-columns:100%;row-gap:48px;margin-top:40px}
+.split,#services .split{grid-template-columns:100%;gap:36px}
+.ct{grid-template-columns:100%;row-gap:72px}
+.reach{grid-template-columns:1fr 1fr;gap:40px 32px}
+.reach>div:first-child dt{text-box-trim:none}
+.reach>div:last-child{grid-column:1/-1}
+.ct-map{margin-top:48px;aspect-ratio:2}
+.trio{grid-template-columns:100%}
+.footer-top{grid-template-columns:repeat(2,max-content);column-gap:64px}
+.footer-base{flex-direction:column;gap:12px}
+#main-nav{left:-24px;right:-24px;padding-inline:24px}
+.brand-text b{font-size:15px}
+.brand{gap:12px}
+}
+@media(max-width:620px){
+:root{--section:60px}
+.hero{padding-top:28px}
+.slide-title{font-size:clamp(30px,8.6vw,40px)}
+.opening{gap:24px;margin-bottom:32px}
+.hero-photo{aspect-ratio:4/3}
+.signup-form{grid-template-columns:100%}
+
+section h2{font-size:clamp(28px,7.6vw,32px)}
+h3{font-size:22px}
+.sv-head{gap:28px;margin-bottom:48px}
+.intro p{margin-top:24px;font-size:18px}
+.focus li{padding-bottom:20px;font-size:17px}
+.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+.p-name{font-size:16px}
+.people-more{margin-top:56px}
+.p-list{gap:24px 20px}
+.bio{padding:64px 24px 32px}
+.bio-top{grid-template-columns:88px 1fr;gap:16px;padding-right:0}
+.bio-close{top:14px;right:14px}
+.bio-body>p:first-child{font-size:18px}
+.field-pair{grid-template-columns:100%}
+.reach{grid-template-columns:100%;row-gap:28px}
+.reach a[href^="mailto"]{font-size:min(22px,calc((100vw - 48px) / 19))}
+.avail{margin-top:48px}
+.hours div{grid-template-columns:110px 1fr}
+.ct{row-gap:56px}
+.ct-map{margin-top:40px;aspect-ratio:4/3}
+.site-footer{padding-block:72px 40px}
+.footer-top{grid-template-columns:100%;gap:36px}
+.footer-base{margin-top:48px}
+.choices{margin-inline:calc((100% - 100vw)/2);padding:4px calc((100vw - 100%)/2);overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.choices::-webkit-scrollbar{display:none}
+.button{padding:11px 22px;font-size:15px}
+.logo{width:56px;height:56px}
+.tiles{gap:44px}
+.hl mark{white-space:normal;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23fadbb4' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 78% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+.hl mark::before{display:none}
+.two-line span{display:inline}
+}
+@media(max-width:480px){.focus{columns:1}}
+@media(max-width:400px){.brand-text b{font-size:14px}.logo{width:48px;height:48px}.brand{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* tablet: hours sit beside the address instead of leaving the right half empty */
+@media(min-width:621px) and (max-width:820px){
+.ct-info{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"p e" "l a" "d a" "m m";grid-template-rows:auto auto 1fr auto;gap:0 32px;align-items:start}
+.reach{display:contents}
+.reach>div:nth-child(1){grid-area:p}.reach>div:nth-child(2){grid-area:e}.reach>div:nth-child(3){grid-area:l;margin-top:40px}
+.ct-info>.arrow-link{grid-area:d}
+.avail{grid-area:a;margin-top:40px}
+.ct-map{grid-area:m;aspect-ratio:2}
+}
+
+
+/* owner r4: Begin Your Journey = one text column (title, their text, button + phone, assistant note) beside their couch photo */
+.jy{display:grid;grid-template-columns:7fr 5fr;gap:clamp(48px,7vw,112px);align-items:center}
+.jy-text{max-width:640px}
+.jy-text h2{margin-bottom:32px}
+.jy-text p+p{margin-top:16px}
+.jy-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.5;color:var(--text)}
+.jy-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin-top:40px}
+.jy-phone{font:600 clamp(22px,1.9vw,28px)/1.2 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.jy-note{margin-top:20px !important;max-width:520px;font-size:15px;line-height:1.55;color:var(--muted,#57534e)}
+.jy-photo{margin:0}
+.jy-photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 60%;border-radius:20px}
+@media (max-width:900px){.jy{grid-template-columns:100%;gap:48px}.jy-photo img{aspect-ratio:3/2}}
+
+/* owner r4: Contact = details in one row of three columns, then the form beside a map of the same height */
+.ct2-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(32px,4vw,64px);margin:0;align-items:start}
+.ct2-info dt{font:500 var(--t-small)/1.4 var(--sans);color:var(--ink)}
+.ct2-info dd{margin:8px 0 0}
+.ct2-reach{display:grid;row-gap:32px}
+.ct2-reach dd{font:560 clamp(19px,1.45vw,23px)/1.3 var(--sans);letter-spacing:-.02em;color:var(--text);overflow-wrap:anywhere}
+.ct2-info dd.ct-addr{font:400 18px/1.55 var(--sans);letter-spacing:-.011em;color:var(--text)}
+.ct2-dir{margin-top:16px !important}
+.ct2-hours .hours{margin-top:4px}
+.ct2-row{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,72px);margin-top:clamp(64px,6vw,88px);align-items:stretch}
+#contact .ct2 .ct-map{margin:0;aspect-ratio:auto;min-height:320px;height:100%;grid-area:auto}
+@media (max-width:1020px){.ct2-info{grid-template-columns:1fr 1fr}.ct2-info>div:last-child{grid-column:1/-1}.ct2-row{grid-template-columns:100%}#contact .ct2 .ct-map{height:auto;aspect-ratio:2;min-height:0}}
+@media (max-width:600px){.ct2-info{grid-template-columns:100%}#contact .ct2 .ct-map{aspect-ratio:4/3}}
+.jy-note{margin-top:16px !important}
+.jy-act{margin-top:36px}
+.ct2-info .hours dd{margin:0}
+.ct2-info .hours div{align-items:baseline}
+.ct2-info .hours dt{font:500 16px/1.5 var(--sans);color:var(--text)}
+.ct2-info .hours dd{font-size:16px;line-height:1.5}
+.jy-note{font-size:16px}
+.jy{grid-template-columns:100%}
+
+/* owner r5: Begin Your Journey, no image: title + button/phone on the left, their text on the right, tops level (house row pattern) */
+.jy2{display:grid;grid-template-columns:5fr 7fr;gap:48px clamp(48px,7vw,120px);align-items:start}
+.jy2-head h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jy2-head .jy-act{margin-top:40px;flex-direction:column;align-items:flex-start;gap:20px}
+.jy2-body{max-width:680px}
+.jy2-body .jy-lead{font-size:clamp(20px,1.7vw,24px);line-height:1.45;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jy2-body p+p{margin-top:20px}
+.jy2-body .jy-note{margin-top:20px !important;max-width:600px}
+@media (max-width:900px){.jy2{grid-template-columns:100%}.jy2-head .jy-act{flex-direction:row;align-items:center;flex-wrap:wrap}.jy2-body{order:2}}
+@media (max-width:900px){.jy2-head{display:contents}.jy2-head h2{order:0}.jy2-body{order:1}.jy2-head .jy-act{order:2;margin-top:0}}
+
+/* owner r6: Begin Your Journey per Filipe */
+.jy3{display:grid;grid-template-columns:5fr 7fr;column-gap:clamp(48px,7vw,120px);grid-template-areas:"h body" "lead body" "act body";align-items:start}
+.jy3-h{grid-area:h;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jy3-lead{grid-area:lead;margin-top:28px;font-size:clamp(19px,1.5vw,22px);line-height:1.5}
+.jy3-act{grid-area:act;margin-top:36px}
+.jy3-body{grid-area:body;max-width:640px}
+.jy3-body p+p{margin-top:20px}
+.jy3-body p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+@media (max-width:900px){.jy3{grid-template-columns:1fr;grid-template-areas:"h" "lead" "act" "body"}.jy3-body{margin-top:32px}}
+
+/* owner r7: journey right column starts level with the first paragraph */
+.jy3{grid-template-areas:"h ." "lead body" "act body"}
+.jy3-lead{margin-top:72px;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.jy3-body{margin-top:72px}
+.jy3-act{margin-top:56px}
+.jy3-body p:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+@media (max-width:900px){.jy3{grid-template-areas:"h" "lead" "act" "body"}.jy3-lead{margin-top:56px}.jy3-act{margin-top:44px}.jy3-body{margin-top:32px}}
+
+/* owner r7: smaller footer logo, more room for the footer columns */
+.site-footer .logo{width:44px;height:44px}
+.site-footer .brand{gap:12px}
+.site-footer .brand-text b{font-size:15px}
+.site-footer .brand-text span{font-size:13px}
+
+/* owner r7: hero slideshow frame matches the Psychotherapy & Counseling Center hero */
+.hero-photo{aspect-ratio:2.3}
+@media (max-width:820px){.hero-photo{aspect-ratio:auto;height:clamp(320px,50svh,480px)}}
+@media (max-width:620px){.hero-photo{height:340px}}
+
+/* owner r7: hero message 3 breaks as two even lines on wide screens only */
+@media (max-width:620px){.slide-title br.d{display:none}}
+
+/* owner r8: contact form note sits under the message box, Submit below it */
+.ct-form .form-foot{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:24px;margin-top:-12px}
+.ct-form .form-note{max-width:none;text-align:left}
+.ct-form .form-foot .button{align-self:flex-start;margin:0}
