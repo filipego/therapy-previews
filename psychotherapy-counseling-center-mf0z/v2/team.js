@@ -20,8 +20,11 @@
       if (hit) n++;
     });
     // the "Also on our team" heading only shows when someone in its list matches
-    more.querySelector('h3').hidden = !list.querySelector('.tm-person:not([hidden])');
-    list.hidden = more.querySelector('h3').hidden;
+    section.querySelectorAll('.tm-more, .tm-leads').forEach(function (g) {
+      var none = !g.querySelector('.tm-person:not([hidden])');
+      g.querySelector('h3').hidden = none;
+      g.querySelector('.tm-list').hidden = none;
+    });
     status.textContent = v === 'all' ? 'Showing all ' + people.length + ' clinicians.' : 'Showing ' + n + ' of ' + people.length + ' clinicians.';
   }
   section.querySelectorAll('.tm-filter input').forEach(function (input) {
