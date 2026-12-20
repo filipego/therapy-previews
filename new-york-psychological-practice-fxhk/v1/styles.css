@@ -412,3 +412,6 @@ h3{font-size:22px}
 .ct-form .form-foot{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:24px;margin-top:-12px}
 .ct-form .form-note{max-width:none;text-align:left}
 .ct-form .form-foot .button{align-self:flex-start;margin:0}
+
+/* owner r9: More menu opens leftward, stays on screen */
+@media(min-width:1181px){.dd:last-of-type .dd-panel{left:auto;right:0}}
