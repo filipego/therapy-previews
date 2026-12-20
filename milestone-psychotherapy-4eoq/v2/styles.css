@@ -1,0 +1,200 @@
+/* Milestone Psychotherapy, Version 2 (centered titles, round photos). Same content, colors and header as Version 1;
+   section titles and their short intros are centered, photos have large round corners, rows and lists stay left-aligned.
+   The footer is Version 1's, unchanged. Backgrounds: hero white, then tint / white alternating down to the footer. */
+:root{--green:#23883D;--green-dark:#1b6c30;--tint:#e9f4ec;--hl:#cfe8d5;--text:#111;--ink:#4a4a4a;--sans:"Inter",system-ui,sans-serif;--section:104px;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body,h1,h2,h3,h4,p,ul,dl,dd,address,blockquote{margin:0;padding:0}
+body{background:#fff;color:var(--ink);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;overflow-x:hidden}
+::selection{background:var(--hl);color:var(--text)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3,h4{color:var(--text);font-family:var(--sans);text-wrap:balance}
+h1,h2{font-weight:620;letter-spacing:-.04em;line-height:1.06}
+h2{font-size:clamp(34px,3.4vw,50px)}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+h3{font-size:clamp(24px,2.1vw,30px);font-weight:620;letter-spacing:-.03em;line-height:1.15}
+h4{font-size:20px;font-weight:600;letter-spacing:-.02em}
+a{color:var(--text);text-decoration:none}
+button{font:inherit;color:var(--text);border:0;background:none;padding:0;cursor:pointer}
+ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--green);outline-offset:4px;border-radius:4px}
+[hidden]{display:none!important}
+address{font-style:normal}
+
+/* header (same as Version 1) */
+header{display:flex;align-items:center;gap:32px;padding:24px 0;font-size:15px;font-weight:500;position:relative}
+.brand{font-size:23px;letter-spacing:-.035em;color:var(--text);line-height:1;white-space:nowrap}
+.brand b{font-weight:680}.brand span{font-weight:300}
+#main-nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,48px);margin:0 auto}
+#main-nav a{white-space:nowrap}
+#main-nav a:hover{color:var(--green)}
+.head-end{display:flex;align-items:center}
+.menu-toggle{display:none}
+.lang{display:inline-flex;align-items:center;gap:2px;padding:2px;height:34px;border-radius:999px;background:var(--tint)}
+.lang button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 5px;border-radius:999px;color:var(--text);opacity:.65;font:500 13px/1 "Inter",sans-serif;transition:background .2s,opacity .2s}
+.lang button[aria-pressed=true]{background:#fff;opacity:1;cursor:default;box-shadow:0 1px 2px rgb(17 17 17/.1),0 2px 8px rgb(17 17 17/.08)}
+.lang button:not([aria-pressed=true]):hover{opacity:1}
+.lang-flag{display:block;flex:none;width:18px;height:18px}
+.lang-flag,.lang-flag *{stroke:none}
+.lang-flag>circle{stroke:rgb(17 17 17/.14);stroke-width:1}
+.lang-note{font-size:14px;color:var(--ink);padding-bottom:8px;text-align:right}
+
+/* buttons and links */
+.button{display:inline-flex;align-items:center;gap:20px;width:fit-content;margin-top:36px;padding:13px 26px;border-radius:40px;background:var(--green);color:#fff;font-size:16px;font-weight:600;transition:background .2s}
+.button:hover{background:var(--green-dark)}
+.arrow-link{display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:650;color:var(--green)}
+.arrow-link:hover{color:var(--green-dark)}
+.arrow-link svg{width:18px;height:18px;transition:transform .25s var(--ease)}
+.arrow-link:hover svg{transform:translateX(4px)}
+h2 mark{position:relative;isolation:isolate;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+h2 mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:var(--hl);border-radius:6px}
+
+/* sections: equal top and bottom padding; hero white, then tint and white alternate */
+.sec{padding-block:var(--section)}
+.tint{background:var(--tint)}
+.v2-head{max-width:860px;margin-inline:auto;text-align:center}
+.v2-head p{margin:28px auto 0;max-width:52ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
+.v2-head+*{margin-top:88px}
+.v2-head .arrow-link{margin-top:24px}
+
+/* hero: centered, round photo underneath */
+.hero{padding:64px 0 var(--section);text-align:center}
+.hero h1{margin-inline:auto;max-width:12ch;font-size:clamp(48px,6vw,84px);line-height:1;overflow-wrap:anywhere}
+.lead{margin:36px auto 0;max-width:46ch;font-size:clamp(19px,1.6vw,23px);line-height:1.45;color:var(--text);text-wrap:balance}
+.hero .button{margin-top:36px}
+.pond{width:min(100%,1000px);margin:72px auto 0;border-radius:40px;aspect-ratio:2/1;object-fit:cover}
+
+/* services: pills centered, one service at a time, round photo above its text */
+.choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:940px;margin:48px auto 0}
+.choices button{padding:9px 18px;border-radius:40px;background:#fff;font:500 14px/1.45 var(--sans);white-space:nowrap;transition:background .2s,color .2s}
+.choices button:hover{background:var(--hl)}
+.choices [aria-pressed=true]{background:var(--green);color:#fff}
+.panels{margin-top:72px}
+.panels article:not([hidden]){display:block;max-width:760px;margin-inline:auto;animation:arrive .4s var(--ease)}
+@keyframes arrive{from{opacity:.3;transform:translateY(8px)}}
+.panels img{width:100%;aspect-ratio:1.6;object-fit:cover;border-radius:40px}
+.panels h3{margin:44px 0 20px;text-align:center}
+.panels p+p,.panels p+ul{margin-top:16px}
+.plain li+li{margin-top:12px}
+.panels .arrow-link{display:flex;width:fit-content;margin:32px auto 0}
+
+/* who we are: founder block is text only, centered name and quote, bio as a left-aligned column */
+.founder-row{max-width:720px;margin-inline:auto;text-align:center}
+.founder-side h4{margin-top:12px;font-size:18px}
+.founder-side .quote{margin:32px auto 0;max-width:28ch;font-size:clamp(22px,2vw,28px);font-weight:500;line-height:1.35;letter-spacing:-.025em;color:var(--text);text-wrap:balance}
+.founder-bio{margin-top:56px;text-align:left}
+.founder-bio p+p{margin-top:16px}
+.founder-bio p{text-wrap:pretty}
+.logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:32px 64px;margin-top:88px}
+.logos img{width:auto;mix-blend-mode:multiply}
+.logos .wide img{height:44px}
+.logos .tall img{height:68px}
+
+/* team: round photo under the centered text */
+.team-photo{width:min(100%,880px);margin-inline:auto;aspect-ratio:1.8;object-fit:cover;border-radius:40px}
+
+/* insurance: a plain readable list in columns, block centered */
+.plans{columns:3;column-gap:72px;width:fit-content;max-width:100%;margin-inline:auto;font-size:20px;font-weight:500;letter-spacing:-.02em;line-height:1.35;color:var(--text);text-align:left}
+.plans li{break-inside:avoid;padding-bottom:24px}
+
+/* quote */
+.big-quote{text-align:center}
+.big-quote p{max-width:18ch;margin-inline:auto;font-size:clamp(38px,5.2vw,76px);line-height:1.08;letter-spacing:-.04em;font-weight:560;color:var(--text);text-wrap:balance}
+.big-quote cite{display:block;margin-top:36px;font-style:normal;font-size:18px;color:var(--ink)}
+
+/* contact: details and hours side by side, map as a wide round-cornered strip below */
+.st-contact{max-width:1000px;margin-inline:auto;display:grid;grid-template-columns:1fr 1fr;gap:56px 72px;align-items:start}
+.reach{display:grid;gap:32px}
+.reach dt{font-size:14px;font-weight:500;color:var(--ink);line-height:1.4}
+.reach>div:first-child dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.reach dd{margin-top:8px;font:560 clamp(20px,1.6vw,24px)/1.4 var(--sans);letter-spacing:-.02em;color:var(--text)}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.reach-addr dd{font:400 18px/1.55 var(--sans);letter-spacing:-.011em}
+.ct-hours h3{margin-bottom:28px;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.hours{display:grid;gap:14px}
+.hours div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:16px;font-size:19px;line-height:1.45;color:var(--text)}
+.hours dt{font-weight:600}
+.st-map{position:relative;max-width:1240px;margin:80px auto 0;aspect-ratio:21/8;overflow:hidden;border-radius:40px;background:var(--tint)}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* footer (identical to Version 1) */
+.site-footer{background:var(--tint);padding:96px 0 56px}
+.footer-top{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,3fr));column-gap:64px;row-gap:48px}
+.footer-brand{display:grid;justify-items:start;align-content:start;gap:20px}
+.footer-brand p{max-width:32ch}
+.footer-col{min-width:0;overflow-wrap:anywhere}
+.footer-col h2{font-size:15px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:14px}
+.footer-col ul{display:grid;gap:8px}
+.footer-col li,.footer-col a,.footer-col address{font-size:15px;line-height:1.5}
+.footer-col a:hover{color:var(--green)}
+.footer-col a[href^="tel"],.footer-col a[href^="mailto"]{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.footer-base{margin-top:72px;font-size:14px}
+
+@media(max-width:1240px){
+.footer-top{column-gap:40px}
+.plans{columns:2}
+}
+@media(max-width:1020px){
+:root{--section:80px}
+header{gap:16px}
+.lang{height:28px}
+.lang button{height:24px;gap:4px;padding:0 7px 0 3px;font-size:11px}
+.lang-flag{width:15px;height:15px}
+.st-contact{gap:48px 40px}
+}
+@media(max-width:820px){
+.wrap{width:calc(100% - 48px)}
+header{gap:0}
+header>.brand{order:1;position:relative;z-index:3;font-size:21px}
+.head-end{order:2;margin-left:auto;margin-right:12px;position:relative;z-index:3}
+.menu-toggle{display:block;order:3;position:relative;z-index:3;padding:8px 0}
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}.menu-toggle .bars i:nth-child(2){top:8px}.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+#main-nav{display:none;position:absolute;top:0;left:-24px;right:-24px;width:auto;background:#fff;z-index:2;padding:96px 24px 32px;flex-direction:column;align-items:flex-start;gap:20px;font-size:22px;margin:0;box-shadow:0 12px 24px rgb(17 17 17/.12)}
+#main-nav.is-open{display:flex}
+.hero{padding-top:40px}
+h1{font-size:clamp(34px,11vw,80px);white-space:nowrap;max-width:none}
+.lead{margin-top:28px}
+.pond{margin-top:44px;border-radius:32px}
+.v2-head+*{margin-top:56px}
+.v2-head p{margin-top:24px}
+.panels{margin-top:48px}
+.panels img,.team-photo,.st-map{border-radius:32px}
+.panels h3{margin-top:32px}
+.founder-bio{margin-top:40px}
+.logos{margin-top:56px;gap:24px 40px}
+.st-contact{grid-template-columns:100%;gap:48px}
+.st-map{aspect-ratio:16/9;margin-top:56px}
+.footer-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+.footer-brand{grid-column:1/-1}
+.lang-note{text-align:left}
+.site-footer{padding:72px 0 48px}
+}
+@media(max-width:620px){
+.button{padding:11px 22px;font-size:15px}
+.v2-head p{font-size:18px}
+.choices button{padding:8px 14px;font-size:13px}
+.plans{columns:1;font-size:18px}
+.plans li{padding-bottom:16px}
+.reach a[href^="mailto"]{font-size:min(22px,calc((100vw - 48px) / 15))}
+.st-map{aspect-ratio:1}
+.hours div{grid-template-columns:minmax(0,120px) minmax(0,1fr);font-size:17px}
+.logos .wide img{height:36px}.logos .tall img{height:56px}
+.footer-base{margin-top:48px}
+.footer-top{grid-template-columns:1fr;gap:32px}
+header>.head-end{margin-right:4px}
+}
+@media(max-width:520px){:root{--section:60px}.hero{padding-top:28px}}
+@media(max-width:420px){header>.brand{margin-right:10px;font-size:18px}.head-end{margin-right:8px}.lang button{padding:0 6px 0 3px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* owner: more room between "Services Provided" and the service buttons */
+#services .choices{margin-top:clamp(56px,6vw,80px)}
+/* owner: map lines up with the contact block (starts at Phone, ends at the hours) and is shorter */
+#contact .st-map{max-width:1000px;margin-inline:auto}
+#contact .st-map iframe{height:clamp(260px,26vw,340px)}
