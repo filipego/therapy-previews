@@ -1,0 +1,370 @@
+/* The Long Island Counseling Group, Version 2: centered titles, round shapes.
+   Built on Tri-Meta Version 2 (the centered, round direction: centered hero and section titles, 32 to 40px photo corners,
+   round people photos, pill buttons, tinted bands alternating with white), in Version 1's colors and with every owner
+   rule from Version 1: near-black text, their menu navy #073763 for buttons and arrow links, their aqua only as a light
+   band tint, chips and the highlighter. Owner: no underlines on links, not even on hover; the only underlines are the
+   contact section's phone and email. Hover is a color change or the arrow nudge. The team and the bio pop-up are in team.css. */
+:root{
+  --navy:#073763;         /* buttons, arrow links, link hover, the selected pill (their menu navy) */
+  --text:#16191d;         /* all text and titles */
+  --ink:#4b5159;          /* small secondary lines */
+  --aqua-deep:#138fab;    /* small icons only */
+  --aqua-tint:#c9eef6;    /* highlighter and hover */
+  --aqua-soft:#e3f4f8;    /* behind a photo that has not loaded */
+  --band:#eef8fa;         /* tinted sections (Version 1 tint) */
+  --white:#fff;
+  --field:#8a9098;        /* input outline (Version 1) */
+  --error:#a3263b;
+  --section:128px;
+  --head-gap:96px;        /* space under a centered section title before its content */
+  --sans:"Inter",sans-serif;
+  --lead:clamp(19px,1.55vw,22px);
+  --h3:600 clamp(22px,1.9vw,27px)/1.2 var(--sans);   /* the one size for content titles */
+  --cols:1240px;          /* every section's content shares these two edges */
+  --col-gap:clamp(40px,6vw,96px);
+  --gx3:56px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd,figure,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{background:var(--white);color:var(--text);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--aqua-tint);color:var(--text)}
+.wrap{width:min(91%,1440px);margin-inline:auto}
+h1,h2,h3{color:var(--text);text-wrap:balance}
+h2{font:620 clamp(36px,4vw,58px)/1.06 var(--sans);letter-spacing:-.04em}
+h3{font:var(--h3);letter-spacing:-.025em}
+p{text-wrap:pretty}
+button,a,select,textarea{font:inherit;color:var(--text);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a,a:hover{text-decoration:none}
+a{transition:color .2s}
+a:not(.button):hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+img{display:block;max-width:100%;height:auto;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+/* the contact section's phone and email: the only underlined links */
+.in-text,.in-text:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- header (Version 1): logo, their real pages, phone ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;gap:32px;padding:20px 0;font-size:15px;font-weight:500;position:relative}
+header .brand{flex:none}
+.logo{height:56px;width:auto}   /* owner: Version 1's reduced logo size */
+#main-nav{gap:clamp(16px,1.6vw,28px)}
+#main-nav a{white-space:nowrap}
+.phone{gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone svg,.mobile-phone svg{color:var(--aqua-deep)}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- buttons and links ---------- */
+.button{width:fit-content;gap:20px;background:var(--navy);color:var(--white);border-radius:999px;padding:14px 26px;font-size:16px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.button:hover{background:var(--aqua-tint);color:var(--text)}
+.button:active{transform:translateY(1px)}
+.arrow-link,.arrow-link:hover,.map-pick{color:var(--navy)}   /* owner: arrow links in the dark blue of the buttons */
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.arrow-link svg{flex:none;transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(4px)}
+.center-link{margin-top:72px;text-align:center}
+
+/* ---------- section rhythm: tinted bands alternate with white, every title centered ---------- */
+.space{padding-block:var(--section)}
+.band{background:var(--band)}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.v2-head{max-width:880px;margin-inline:auto;text-align:center}
+.v2-head h2{margin-inline:auto}
+.lead{font-size:var(--lead);line-height:1.45;letter-spacing:-.018em}
+.v2-head .lead{margin:32px auto 0;max-width:50ch;text-wrap:balance}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col-gap);max-width:var(--cols);margin:var(--head-gap) auto 0}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gx3);max-width:var(--cols);margin-inline:auto;text-align:center}
+.tri p{margin:16px auto 0;max-width:40ch}
+
+/* highlighter title, white sections only (Version 1 mark, their aqua as a light tint) */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.2em -.14em .02em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23c9eef6' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* ---------- hero: centered title, their sentence and the button, then their four slides with large round corners ---------- */
+.hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(40px,5vw,80px) 0 var(--section)}
+.hero h1{font:640 clamp(44px,5.4vw,80px)/1.03 var(--sans);letter-spacing:-.04em;max-width:17ch}
+.hero .lead{margin-top:32px;max-width:44ch;text-wrap:balance}
+.hero .button{margin-top:40px}
+.hero-photo{width:100%;margin-top:72px;aspect-ratio:2.3;border-radius:40px;background:var(--aqua-soft)}
+/* slideshow (Version 1): crossfades every 6 seconds, no controls, no pause on hover (owner); reduced motion stays on slide 1 */
+.slides{--slide-every:6000ms;--slide-fade:950ms;position:relative;display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.slide{grid-area:1/1;position:relative;margin:0;opacity:0;transition:opacity var(--slide-fade) cubic-bezier(.45,0,.55,1)}
+.slide.is-on{opacity:1}
+.slide img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+
+/* ---------- Suffolk announcement: its own band right under the hero, centered ---------- */
+.suffolk h2{max-width:14ch}
+.lead-big{margin:36px auto 0;max-width:42ch;font:500 clamp(21px,1.9vw,27px)/1.38 var(--sans);letter-spacing:-.022em;text-wrap:balance}
+.suffolk-more{margin:20px auto 0;max-width:54ch}
+.suffolk .arrow-link{margin-top:28px}
+
+/* ---------- about: photo beside their homepage text, then their three homepage columns centered ---------- */
+.about{align-items:center}
+.about-photo{width:100%;aspect-ratio:3/2;border-radius:32px;background:var(--aqua-soft)}
+.about-body>p{max-width:58ch;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.sign{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:36px}
+.sign li{display:flex;align-items:center;gap:14px}
+.sign img{width:64px;height:64px;border-radius:50%;object-position:50% 30%;background:var(--aqua-soft)}
+.sign-name{font-weight:500;line-height:1.35;text-wrap:balance}
+.about-body .arrow-link{margin-top:36px}
+.home-cols{margin-top:120px}
+
+/* ---------- ready to get help: the pathway photo beside the title and button ---------- */
+.ready{display:grid;grid-template-columns:minmax(0,558px) minmax(0,1fr);column-gap:var(--col-gap);align-items:center;max-width:1180px}
+.ready-photo{width:100%;aspect-ratio:558/318;border-radius:32px;background:var(--aqua-soft)}
+.ready-body .lead{margin-top:24px;max-width:34ch}
+.ready-body .button{margin-top:32px}
+
+/* ---------- services: the five services centered three and two, then their list of issues ---------- */
+.svc-text{display:flex;flex-wrap:wrap;justify-content:center;gap:64px var(--gx3);max-width:var(--cols);margin:var(--head-gap) auto 0;text-align:center}
+.svc-text li{flex:0 0 calc((100% - 2 * var(--gx3)) / 3)}
+.svc-text p{margin:16px auto 0;max-width:38ch}
+.svc-text .arrow-link{margin-top:16px}
+.issues{max-width:1000px;margin:120px auto 0;text-align:center}
+.issues-lead{max-width:24ch;margin-inline:auto}
+.issue-list{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 36px;margin-top:40px}
+.issue-list li{white-space:nowrap;line-height:1.5}
+
+/* ---------- for professionals: their office photo, text centered against it ---------- */
+.pro{align-items:center}
+.pro-photo{width:100%;max-width:640px;aspect-ratio:4/3;border-radius:32px;background:var(--aqua-soft);justify-self:end}
+.pro-body>h3:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.pro-body p{margin-top:16px;max-width:54ch}
+.pro-body p+h3{margin-top:44px}
+.pro-body .arrow-link{margin-top:32px}
+
+/* ---------- rates and insurance: insurance centered, the three policies side by side, then the forms ---------- */
+.ins{max-width:920px;margin:var(--head-gap) auto 0;text-align:center}
+.ins-lead{margin:20px auto 0;font-size:var(--lead);line-height:1.45;letter-spacing:-.015em}
+.ins-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 32px;max-width:760px;margin:36px auto 0;font-weight:500}
+.ins-small{margin:20px auto 0;max-width:62ch;font-size:16px;line-height:1.55;color:var(--ink)}
+.ins-plans+.ins-small{margin-top:36px}
+.ins-notes{margin-top:120px}
+.forms{max-width:640px;margin:112px auto 0;text-align:center}
+.forms p{margin-top:16px}
+.forms .arrow-link{margin-top:20px}
+
+/* ---------- contact: phone, email and both offices in one centered row, then the map beside the form ---------- */
+.reach{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:40px clamp(48px,6vw,104px);margin-top:72px;text-align:center}
+.reach dt,.field label,.checks legend{font-size:14px;font-weight:500;line-height:1.4}
+.reach dt{color:var(--ink)}
+.reach dd{margin-top:10px;font:560 clamp(20px,1.7vw,24px)/1.35 var(--sans);letter-spacing:-.02em}
+.reach a,.reach a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}   /* the contact phone and email keep their underline */
+.reach-addr{display:grid;grid-template-columns:repeat(2,auto);column-gap:48px}
+.reach-addr dt{grid-column:1/-1}
+.reach .reach-addr dd{font:400 16px/1.55 var(--sans);letter-spacing:-.011em}
+.addr-name{display:block;font-weight:600}
+.addr{display:block}
+.map-pick{display:inline-flex;align-items:center;gap:10px;margin-top:10px;font:500 15px/1.4 var(--sans);letter-spacing:-.01em}
+.map-pick svg{width:16px;height:16px;stroke-width:1.6;transition:transform .2s var(--ease)}
+.map-pick:hover svg{transform:translateX(4px)}
+.map-pick[aria-pressed="true"]{cursor:default;font-weight:600;color:var(--text)}
+.map-pick[aria-pressed="true"] svg{display:none}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:var(--aqua-tint);border-radius:4px}
+.ct2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;margin-top:120px}
+/* the map's top is level with the form title; its bottom level with the "United Healthcare" row (height set in script.js) */
+.st-map{position:relative;height:var(--map-h,560px);overflow:hidden;border-radius:32px;background:var(--aqua-soft)}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-book{min-width:0}
+.st-ready{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.form-intro{margin:16px 0 32px;color:var(--ink)}
+.contact-form{display:grid;gap:24px;min-width:0}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label{padding-inline:4px}
+.req{color:var(--ink)}
+.field input:not([type=checkbox]),.field textarea{width:100%;min-height:52px;padding:13px 20px;font:400 17px/1.5 var(--sans);color:var(--text);background:var(--white);border:1px solid var(--field);border-radius:16px;transition:border-color .2s;caret-color:var(--navy)}
+.field textarea{resize:vertical;min-height:128px}
+.field input:not([type=checkbox]):hover,.field textarea:hover{border-color:var(--navy)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field [aria-invalid="true"]{border-color:var(--error)}
+.field-error{padding-inline:4px;font-size:14px;color:var(--error)}
+/* their checkbox groups, several options can be ticked; extra space above and below each group (owner) */
+#contact form .checks{margin-block:12px}
+.checks legend{padding:0 4px;margin-bottom:14px}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;padding-inline:4px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4;cursor:pointer}
+.check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+.check,.check:hover,.check span,.check:hover span{text-decoration:none}   /* owner: checkbox labels never underline */
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-note{font-size:14px;line-height:1.5;max-width:36ch}
+.form-note:empty{display:none}
+
+/* ---------- footer: tinted, centered, no lines ---------- */
+.site-footer{background:var(--band);padding:96px 0 40px;text-align:center}
+.foot-logo{display:block;width:fit-content;margin-inline:auto}
+.foot-logo img{height:56px;width:auto}
+.footer-top{display:flex;justify-content:center;gap:48px 96px;margin-top:56px}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{margin-top:64px}
+.footer-base p{font-size:14px;line-height:1.5}
+
+/* ---------- breakpoints ---------- */
+@media(max-width:1240px){
+.ins-plans{max-width:700px}
+}
+@media(max-width:1020px){
+.phone{display:none}
+.svc-text li{flex-basis:calc((100% - var(--gx3)) / 2)}
+.cols,.ct2{grid-template-columns:100%;row-gap:48px;max-width:640px}
+.pro-photo{justify-self:start}
+.ready{grid-template-columns:100%;row-gap:48px;max-width:640px;text-align:center}
+.ready-photo{margin-inline:auto}
+.ready-body .lead{margin-inline:auto}
+.ready-body .button{margin-inline:auto}
+/* contact stacks: details, the form, then the map */
+.ct-book{order:1}
+.st-map{order:2;height:400px}
+}
+@media(max-width:820px){
+:root{--section:88px;--head-gap:56px;--gx3:32px}
+.wrap{width:calc(100% - 48px)}
+header{z-index:20}
+.hero h1{font-size:clamp(38px,8vw,60px)}
+.hero .lead{margin-top:24px}
+.hero .button{margin-top:32px}
+.hero-photo{margin-top:56px;aspect-ratio:3/2;border-radius:32px}
+.v2-head .lead{margin-top:24px}
+.lead-big{margin-top:28px}
+.tri{grid-template-columns:100%;row-gap:48px;max-width:640px}
+.home-cols,.ins-notes{margin-top:80px}
+.svc-text{row-gap:48px}
+.issues{margin-top:88px}
+.forms{margin-top:80px}
+.center-link{margin-top:56px}
+.reach{margin-top:48px}
+.ct2{margin-top:88px}
+.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+:root{--section:56px;--gx3:16px}
+h2{font-size:clamp(30px,8.4vw,40px)}
+h3{font-size:21px}
+.lead,.hero .lead{font-size:18px}
+.lead,.v2-head .lead{text-wrap:pretty}
+.hero{padding-top:28px}
+.hero h1{font-size:clamp(32px,9.4vw,44px);line-height:1.08}
+.hero-photo{aspect-ratio:4/3;border-radius:28px;margin-top:44px}
+.button{padding:12px 22px;gap:16px;font-size:15px}
+.lead-big{font-size:20px}
+.sign img{width:56px;height:56px}
+.sign li{gap:12px}
+.sign-name{font-size:16px}
+.cols,.ready{row-gap:36px}
+.about-photo,.ready-photo,.pro-photo,.st-map{border-radius:24px}
+.home-cols,.ins-notes{margin-top:64px}
+.svc-text li{flex-basis:100%}
+.svc-text{row-gap:40px}
+.issues{margin-top:64px}
+.issue-list{gap:10px 24px;margin-top:28px}
+.ins-plans{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px}
+.forms{margin-top:64px}
+.reach{flex-direction:column;align-items:center;gap:32px}
+.reach-addr{column-gap:28px}
+.reach a[href^="mailto"]{font-size:min(22px,calc((100vw - 48px) / 15))}
+.ct2{margin-top:64px;row-gap:48px}
+.st-map{height:320px}
+.field-pair{grid-template-columns:1fr}
+.check-grid{grid-template-columns:1fr}
+.site-footer{padding:64px 0 32px}
+.footer-top{gap:40px 56px;margin-top:40px}
+.footer-base{margin-top:48px}
+}
+
+/* ---------- phone menu (Version 1): hamburger, panel slides down from the top. Six page links, so it switches at 1360 ---------- */
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+@media(max-width:1360px){
+header{z-index:20}
+header>a:first-child,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px;order:3}
+.phone{margin-left:auto}
+#main-nav{display:flex;position:absolute;top:0;left:calc((100vw - 100%) / -2);right:calc((100vw - 100%) / -2);z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:120px calc((100vw - 100%) / 2) 32px;background:var(--white);border-radius:0 0 32px 32px;box-shadow:0 10px 20px rgba(22,25,29,.12),0 30px 60px rgba(22,25,29,.18);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s;max-height:100svh;overflow:auto}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:12px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease),color .2s}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:16px 24px;border-radius:999px;background:var(--navy);color:var(--white);font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+#main-nav .mobile-phone svg{color:var(--white)}
+#main-nav .mobile-phone:hover{color:var(--white);background:#0b4a82}
+}
+@media(max-width:1020px){.logo{height:50px}}
+@media(max-width:820px){
+#main-nav{left:-24px;right:-24px;padding:100px 24px 32px;font-size:22px}
+#main-nav a{padding:10px 0}
+}
+@media(max-width:620px){.logo{height:42px}}
+@media(min-width:1361px){#main-nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* owner: footer is the same in every version: Version 1's footer, copied exactly */
+.site-footer{background:var(--foot,var(--band));padding:104px 0 32px;text-align:left}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,max-content);gap:48px 80px;margin-top:0;justify-content:normal}
+.footer-brand{display:grid;justify-items:start;align-content:start}
+.footer-brand img{height:56px;width:auto}
+.footer-col{min-width:0}
+.footer-base{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-top:64px;padding-top:32px;border-top:0}
+.footer-base p{font-size:var(--t-small,14px);line-height:1.5}
+@media(max-width:1020px){.footer-base{flex-direction:column;align-items:start;gap:12px}}
+@media(max-width:620px){.footer-top{grid-template-columns:repeat(2,max-content);gap:40px 48px}.footer-brand{grid-column:1/-1}.site-footer{padding:72px 0 28px}}
+@media(max-width:520px){.footer-top{column-gap:40px}}
+.site-footer{background:#f5fbfc}
+/* owner: Contact: phone and email on the left, the two locations (with the map switch) on the right */
+.reach{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);column-gap:clamp(48px,6vw,96px);row-gap:40px;justify-content:normal;text-align:left}
+.reach-addr{justify-self:end}
+@media(max-width:1020px){
+.reach{grid-template-columns:max-content max-content;max-width:640px;margin-inline:auto}
+.reach-addr{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:620px){
+.reach{grid-template-columns:100%;max-width:none;row-gap:32px}
+}
+@media(min-width:1021px){.reach{max-width:var(--cols);margin-inline:auto}}
+/* owner: locations on the LEFT, right above the map they switch; phone and email on the right, above the form (same columns as map and form) */
+@media(min-width:1021px){
+.reach{grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);column-gap:var(--col-gap,86px)}
+.reach-addr{order:-1;justify-self:start;grid-column:1}
+}
+@media(max-width:1020px){.reach-addr{order:-1}}
+@media(min-width:1021px){.reach{grid-template-columns:calc((100% - var(--col-gap,86px)) * 5 / 12) max-content max-content}}
+/* owner (impeccable pass on Rates & Insurance):
+   1 the plans line is smaller than the section intro; 2 plan names left-aligned in columns that run top to bottom;
+   3 the three policies read as a set (equal measure, balanced lines); 4 more room between Patient Portal and the final link */
+#rates .ins-lead{font-size:19px;line-height:1.5}
+#rates .ins-plans{display:block;columns:3;column-gap:48px;max-width:720px;text-align:left}
+#rates .ins-plans li{break-inside:avoid;margin-bottom:12px}
+#rates .ins-notes li p{max-width:30ch;margin-inline:auto;text-wrap:balance}
+#rates .center-link{margin-top:104px}
+@media(max-width:620px){#rates .ins-plans{columns:2;column-gap:24px}#rates .center-link{margin-top:64px}#rates .ins-lead{font-size:18px}}
+@media(max-width:1020px){#rates .ins-lead{font-size:17px}}
+/* owner: Rates & Insurance body = Version 1's layout (title left, text right, nothing centered); only the section heading and the last link stay centered. No lines between rows. */
+#rates .ins3{display:grid;max-width:var(--cols);margin:var(--head-gap,72px) auto 0;text-align:left}
+#rates .ins-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;align-items:start;padding:48px 0}
+#rates .ins-row:first-child{padding-top:0}
+#rates .ins-row:last-child{padding-bottom:0}
+#rates .ins-row h3{font-size:clamp(22px,1.8vw,26px);font-weight:600;line-height:1.15;letter-spacing:-.025em;text-align:left;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+#rates .ins-body{min-width:0;text-align:left}
+#rates .ins-body .ins-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.015em;max-width:46ch;margin:0;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+#rates .ins-body .ins-plans{display:block;columns:3;column-gap:40px;margin:20px 0 0;max-width:none;text-align:left}
+#rates .ins-body .ins-plans li{break-inside:avoid;padding:3px 0;margin:0;line-height:1.5}
+#rates .ins-body .ins-small{font-size:16px;line-height:1.5;color:var(--ink);margin:20px 0 0;max-width:62ch;text-align:left}
+#rates .ins-body .arrow-link{margin-top:24px}
+@media(max-width:1020px){#rates .ins-row{grid-template-columns:100%;row-gap:24px}}
+@media(max-width:820px){#rates .ins-body .ins-plans{columns:2}}
+@media(max-width:620px){#rates .ins-row{padding:36px 0}}
+@media(max-width:520px){#rates .ins-body .ins-plans{columns:1}}

@@ -1,0 +1,106 @@
+/* Psychotherapy & Counseling Center, Version 2. Meet our team: centered title, pills and rows; round photos and a round
+   bio pop-up (Long Island / Tri-Meta Version 2), with Version 1's filters, crops and bio content. The 21 people with a
+   headshot get a round photo; the 14 without one are listed by name under the grid. No underlines, no lines (owner). */
+.staff-link{margin-top:28px}
+.tm-filter{border:0;min-width:0;margin:64px auto 0;text-align:center}
+.tm-filter legend{margin-inline:auto;font-size:15px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.chip{position:relative;flex:none;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip input:focus-visible+span{outline:3px solid var(--navy);outline-offset:2px}
+.chip>span{display:block;padding:10px 18px;border-radius:999px;background:var(--band);font:500 14px/1.45 var(--sans);letter-spacing:0;white-space:nowrap;transition:background .2s,color .2s}
+.chip:hover>span{background:var(--mint-tint)}
+.chip input:checked+span{background:var(--navy);color:var(--white)}
+.count{margin-left:4px;font-size:12px;font-variant-numeric:tabular-nums}
+.tm-filter .status{margin-top:16px;font-size:14px;min-height:1.6em}
+
+/* round photos in centered rows: seven across on desktop (three rows of seven). Circles stay at most 152px so the small
+   source photos stay sharp */
+.tm-people{--per:7;--gx:36px;display:flex;flex-wrap:wrap;justify-content:center;gap:56px var(--gx);max-width:var(--cols);margin:72px auto 0}
+.tm-person{flex:0 0 calc((100% - (var(--per) - 1) * var(--gx)) / var(--per))}
+.tm-person[hidden]{display:none}
+.tm-open{display:block;width:100%;text-align:center;line-height:1.25;color:inherit}
+.tm-photo{position:relative;display:block;width:min(100%,152px);margin-inline:auto;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--mint-soft)}
+.tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-position:50% 30%;transition:transform .6s var(--ease)}
+.tm-open:hover img{transform:scale(1.05)}
+.tm-text{display:block;margin:18px -8px 0}
+.tm-name{display:block;font-size:17px;font-weight:500;text-wrap:balance;transition:color .2s}
+.tm-open:hover .tm-name{color:var(--navy)}
+.tm-cred,.tm-role{display:block;margin-top:4px;font-size:14px;color:var(--ink);text-wrap:balance}
+.tm-role{margin-top:0}
+
+/* the people without a photo: centered names in rows of four, no lines */
+.tm-more{max-width:var(--cols);margin:112px auto 0;text-align:center}
+.tm-more h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.tm-list{--per:4;--gx:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:36px var(--gx);margin-top:48px}
+.tm-list .tm-person{flex:0 0 calc((100% - (var(--per) - 1) * var(--gx)) / var(--per))}
+.tm-line{display:block;width:100%;text-align:center;line-height:1.3;color:inherit}
+.tm-line .tm-name{font-size:17px}
+.tm-line .tm-sub{display:block;margin-top:6px;color:var(--ink);font-size:14px;text-wrap:balance}
+.tm-line .tm-cred,.tm-line .tm-role{display:inline;margin:0}
+.tm-line .tm-cred::after{content:", "}
+.tm-line:hover .tm-name{color:var(--navy)}
+
+/* bio pop-up: round photo, round corners */
+.bio{width:min(92vw,760px);max-height:min(88dvh,860px);padding:48px;border:0;border-radius:32px;background:var(--white);color:var(--text);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 64px rgba(22,26,25,.28)}
+.bio::backdrop{background:rgba(22,26,25,.55)}
+.bio[open]{animation:bio-in .35s var(--ease)}
+@keyframes bio-in{from{opacity:0;transform:translateY(12px)}}
+.bio-close{position:absolute;top:22px;right:22px;padding:10px 18px;border-radius:999px;background:var(--band);font-weight:500;font-size:15px;transition:background .2s}
+.bio-close:hover{background:var(--mint-tint)}
+.bio-top{display:grid;grid-template-columns:128px 1fr;gap:28px;align-items:center;padding-right:80px}
+.bio-top.no-photo{grid-template-columns:1fr}
+.bio-top.no-photo .bio-photo{display:none}
+.bio-photo{display:block;width:128px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--mint-soft)}
+.bio-photo img{width:100%;height:100%;object-position:50% 30%}
+.bio-top h2{font:620 clamp(26px,2.6vw,34px)/1.1 var(--sans);letter-spacing:-.03em;margin:0;text-box-trim:none}
+.bio-cred{margin-top:8px;font-size:15px;line-height:1.5;color:var(--ink)}
+.bio-body{margin-top:32px;font-size:17px;line-height:1.65}
+.bio-body p{max-width:62ch}
+.bio-body p+p{margin-top:16px}
+.bio-body>p:first-child{font-size:20px;line-height:1.45;letter-spacing:-.015em}
+html:has(.bio[open]){overflow:hidden}
+
+@media(max-width:1240px){.tm-people{--per:6;--gx:28px;max-width:1000px}.tm-list{--per:3}}
+@media(max-width:1020px){.tm-people{--per:4;--gx:24px;max-width:760px}.tm-name{font-size:16px}.tm-list{--per:2;max-width:640px;margin-inline:auto}}
+@media(max-width:820px){.tm-filter{margin-top:44px}.tm-people{margin-top:48px;row-gap:44px}.tm-more{margin-top:80px}.tm-list{margin-top:36px}}
+@media(max-width:620px){
+.staff-link{margin-top:20px}
+.tm-people{--per:2;--gx:20px;row-gap:36px}
+.tm-name,.tm-line .tm-name{font-size:15px;letter-spacing:-.02em}
+.tm-cred,.tm-role,.tm-line .tm-sub{font-size:13px}
+.tm-more{margin-top:60px}
+.tm-list{--per:1;row-gap:24px;margin-top:28px}
+.chips{flex-wrap:nowrap;justify-content:flex-start;margin-inline:-24px;padding:4px 24px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip:last-child{margin-right:24px}
+.chip>span{padding:9px 14px;font-size:13px}
+.bio{padding:28px 22px;width:calc(100% - 24px)}
+.bio-close{top:16px;right:16px}
+.bio-top{grid-template-columns:88px 1fr;gap:18px;margin-top:40px;padding-right:0}
+.bio-photo{width:88px}
+.bio-top h2{font-size:26px}
+.bio-body>p:first-child{font-size:18px}
+}
+
+/* owner: cards read left-aligned (photo, name, credentials, role), for people with and without a photo; more space between
+   the photo and the name (about 20px) and between the name and the credential line (about 8px). The rows start on the left
+   edge of the shared 1240px column, so every row lines up. "Also on our team" sits further from the photos, with more room
+   under its title, also left-aligned. */
+.tm-people{display:grid;grid-template-columns:repeat(var(--per),minmax(0,1fr));gap:56px var(--gx);justify-content:start}
+.tm-open{text-align:left}
+.tm-photo{margin-inline:0}
+.tm-text{margin:22px 0 0}
+.tm-cred{margin-top:8px}
+.tm-role{margin-top:0}
+.tm-more{margin-top:144px;text-align:left}
+.tm-list{display:grid;grid-template-columns:repeat(var(--per),minmax(0,1fr));gap:40px var(--gx);justify-content:start;margin-top:56px}
+.tm-line{text-align:left}
+.tm-line .tm-sub{margin-top:8px}
+@media(max-width:1240px){.tm-people{max-width:1000px}}
+@media(max-width:1020px){.tm-list{max-width:none;margin-inline:0}}
+@media(max-width:820px){.tm-people{row-gap:44px}.tm-more{margin-top:104px}.tm-list{margin-top:44px}}
+@media(max-width:620px){.tm-people{row-gap:40px}.tm-text{margin-top:18px}.tm-more{margin-top:80px}.tm-list{row-gap:28px;margin-top:36px}}
+/* the name list shares the photo grid's left edge at every width */
+@media(max-width:1240px){.tm-more{max-width:1000px}}
+@media(max-width:1020px){.tm-more{max-width:760px}}

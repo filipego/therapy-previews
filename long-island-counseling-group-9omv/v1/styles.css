@@ -1,0 +1,326 @@
+/* The Long Island Counseling Group, Version 1. Built from Great South Bay f-v1 (via Talking Works v1 and Brooklyn
+   Psychotherapy v1, with the latest owner-approved rules): same grid, type scale, section header, highlighter title, team
+   grid, contact block and footer; section spacing from CT Counseling Group v1 (.space, --top-less). Colors from their
+   site: menu navy #073763 (their CSS) for buttons, near-black text, their aqua #22b8d6 (their CSS) only as a very light
+   band tint, the highlighter and small icons. */
+:root{
+  --navy:#073763;--aqua:#22b8d6;--aqua-deep:#138fab;--aqua-tint:#c9eef6;--tint:#eef8fa;--aqua-soft:#e3f4f8;
+  --paper:#ffffff;--foot:#f5fbfc;--text:#16191d;--ink:#4b5159;--line:rgba(22,25,29,.14);--field:#8a9098;
+  --section:136px;--sans:"Inter",sans-serif;--t-small:14px;--ease:cubic-bezier(.16,1,.3,1)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset,ul,dl,dd,figure,blockquote,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+ul{list-style:none}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{background:var(--paper);color:var(--text);font:400 17px/1.6 var(--sans);letter-spacing:-.011em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--aqua-tint);color:var(--text)}
+.wrap{width:min(91%,1440px);margin:auto}
+h1,h2,h3{font:620 clamp(34px,3.4vw,50px)/1.06 var(--sans);letter-spacing:-.04em;color:var(--text);text-wrap:balance}
+h3{font:600 24px/1.25 var(--sans);letter-spacing:-.02em}
+p{text-wrap:pretty}
+button,a,select,textarea{font:inherit;color:var(--text);cursor:pointer;text-underline-offset:5px}
+button{border:0;background:none;padding:0}
+a{text-decoration:none}
+a:hover{text-decoration:underline;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--navy);outline-offset:4px}
+img{display:block;max-width:100%;object-fit:cover}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.nb{white-space:nowrap}
+/* owner: tops read bigger than bottoms, so the top is a little less (CT Counseling Group v1) */
+.space{padding-block:calc(var(--section) - var(--top-less,12px)) var(--section)}
+.tint{background:var(--tint)}
+.in-text{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+
+/* ---------- header (f-v1): logo, their real pages, phone ---------- */
+header,#main-nav,.phone,.button{display:flex;align-items:center}
+header{justify-content:space-between;gap:32px;padding:18px 0;font-size:15px;font-weight:500;position:relative}
+header .brand{flex:none}
+.logo{height:72px;width:auto}   /* their logo, white margins cropped and made transparent: 387 x 89, never wider than that */
+#main-nav{gap:clamp(16px,1.6vw,28px)}
+#main-nav a{white-space:nowrap}
+.phone{gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone svg,.mobile-phone svg{color:var(--aqua-deep)}
+.menu-toggle,.mobile-phone{display:none}
+
+/* ---------- hero (f-v1): title left, line and button right, then the slideshow ---------- */
+.hero{padding-bottom:calc(var(--section) - var(--top-less,12px))}   /* the same as the next section's top (owner) */
+.opening{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:4%;align-items:end;padding:48px 0}
+h1{font-size:min(3.6vw,54px);line-height:1.05;letter-spacing:-.04em;margin-bottom:-.16em;text-wrap:balance;max-width:16ch}
+.opening p{font-size:clamp(18px,1.4vw,21px);line-height:1.45;max-width:40ch}
+.button{width:fit-content;gap:24px;background:var(--navy);color:#fff;border-radius:40px;padding:12px 24px;margin-top:24px;font-size:16px;font-weight:500;transition:background .2s,color .2s}
+.button:hover{background:var(--aqua-tint);color:var(--text);text-decoration:none}
+.hero-photo{width:100%;aspect-ratio:2.3;border-radius:16px;background:var(--aqua-soft)}
+
+/* hero slideshow (Talking Works v1): their four homepage photos crossfading, no text on the photos (as on their site) */
+.slides{--slide-every:6000ms;--slide-fade:950ms;position:relative;display:grid;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.slide{grid-area:1/1;position:relative;margin:0;opacity:0;transition:opacity var(--slide-fade) cubic-bezier(.45,0,.55,1)}
+.slide.is-on{opacity:1}
+.slide img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.slide-pause{position:absolute;z-index:2;right:20px;bottom:20px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--text);box-shadow:0 2px 8px rgba(22,25,29,.18);transition:background .2s}
+.slide-pause:hover{background:#fff}
+.slide-pause svg{width:18px;height:18px;stroke-width:2}
+.slide-pause .i-play{fill:currentColor;stroke-width:1.5}
+.slide-pause .i-play,.slide-pause.is-paused .i-pause{display:none}
+.slide-pause.is-paused .i-play{display:block}
+
+/* ---------- section header (f-v1 sv-head): title and paragraph left, link right ---------- */
+.sv-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px 96px;align-items:end;margin-bottom:112px}
+section h2{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.intro p,.tm-lead{margin-top:40px;max-width:56ch;font-size:clamp(18px,1.45vw,21px);line-height:1.5;letter-spacing:-.015em;color:var(--text)}
+.head-link{margin:0!important;white-space:nowrap}
+.arrow-link{display:inline-flex;gap:8px;align-items:center;font-weight:500}
+.arrow-link svg{transition:transform .3s var(--ease)}
+.arrow-link:hover svg{transform:translateX(3px)}
+
+/* highlighter title, white sections only (f-v1 mark, their aqua as a light tint) */
+.hl{isolation:isolate}
+.hl mark{position:relative;color:inherit;background:none;font-weight:300;padding:0 .08em;white-space:nowrap}
+.hl mark::before{content:"";position:absolute;z-index:-1;inset:.15em -.14em .15em -.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 48' preserveAspectRatio='none'%3E%3Cpath fill='%23c9eef6' d='M1.4,0 H197.6 V3 H200 V6 H199.5 V9 H200 V12 H196.4 V15 H197.6 V18 H200 V21 H196.4 V24 H200 V27 H199.5 V30 H195 V33 H195 V36 H196.4 V39 H200 V42 H196.4 V45 H196.4 V48 H2.2 V45 H0 V42 H0 V39 H0.6 V36 H3.2 V33 H0 V30 H3.2 V27 H1.4 V24 H0 V21 H3.2 V18 H0 V15 H0 V12 H4.4 V9 H2.2 V6 H0.6 V3 H1.4 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+
+/* two columns used down the page (f-v1 49% / 43%) */
+.split,.about,.ready{display:grid;grid-template-columns:49% 43%;justify-content:space-between;align-items:start}
+
+/* ---------- Suffolk announcement (their homepage block, its own band right under the hero) ---------- */
+#suffolk h2{max-width:12ch}
+.lead-big{font-size:clamp(20px,1.7vw,25px);line-height:1.4;font-weight:500;letter-spacing:-.02em;max-width:36ch;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.split-body p+p{margin-top:20px;max-width:52ch}
+.split-body .arrow-link{margin-top:28px}
+
+/* ---------- about (f-v1 photo left, text right), then their three homepage columns ---------- */
+.about-photo{width:100%;height:auto;aspect-ratio:3/2;border-radius:16px;background:var(--aqua-soft)}
+.about-body>p{max-width:60ch}
+.about-body>p+p{margin-top:20px}
+.about-body>p:first-child,.about-body>h3:first-child{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.sign{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:40px}
+.sign li{display:flex;align-items:center;gap:14px}
+.sign img{width:56px;height:56px;border-radius:50%;object-position:50% 30%}
+.sign-name{font-weight:500;line-height:1.35}
+.about-body .arrow-link{margin-top:40px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 48px;margin-top:112px}
+.cols h3,.svc-text h3{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.cols p,.svc-text p{margin-top:16px;max-width:44ch}
+.cols-link{margin-top:48px}
+
+/* ---------- ready to get help (their homepage box beside the pathway photo) ---------- */
+.ready{align-items:center}
+.ready-photo{width:100%;max-width:558px;height:auto;aspect-ratio:558/318;border-radius:16px}
+.ready-body p{margin-top:24px;font-size:clamp(18px,1.45vw,21px);line-height:1.5;max-width:40ch}
+
+/* ---------- services: f-v1 text grid, then their list of issues ---------- */
+.svc-text{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px 48px}
+.svc-text .arrow-link{margin-top:20px}
+.issues{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;margin-top:112px;padding-top:56px;border-top:1px solid var(--line)}
+.issues-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.015em;max-width:24ch;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.issue-list{columns:3;column-gap:40px;margin-top:-4px}
+.issue-list li{break-inside:avoid;padding:3px 0;line-height:1.5}
+
+/* ---------- for professionals: their one real office photo, never larger than its natural 640px ---------- */
+.pro-photo{width:100%;max-width:640px;height:auto;aspect-ratio:4/3;border-radius:16px}
+.pro h3{font-size:24px}
+.pro .about-body>p{margin-top:16px}
+.pro .about-body>h3+p{margin-top:16px}
+.pro .about-body>p+h3{margin-top:48px}
+
+/* ---------- rates and insurance (Brooklyn v1 rows): heading left, content right, light lines between rows ---------- */
+.ins3{display:grid}
+.ins-row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:64px;align-items:start;padding:48px 0}
+.ins-row+.ins-row{border-top:1px solid var(--line)}
+.ins-row:first-child{padding-top:0}
+.ins-row:last-child{padding-bottom:0}
+.ins-row h3{font-size:clamp(22px,1.8vw,26px);font-weight:600;line-height:1.15;letter-spacing:-.025em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-body{min-width:0}
+.ins-body .ins-lead{font-size:clamp(19px,1.5vw,22px);line-height:1.45;font-weight:500;letter-spacing:-.015em;max-width:46ch;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.ins-plans{columns:3;column-gap:40px;margin-top:20px}
+.ins-plans li{break-inside:avoid;padding:3px 0;line-height:1.5}
+.ins-body .ins-small{font-size:16px;line-height:1.5;color:var(--ink);margin-top:20px;max-width:62ch}
+.ins-body .arrow-link{margin-top:24px}
+
+/* ---------- contact (Tri-Meta v1): details and map left, title and form right ---------- */
+.st-contact{display:grid;grid-template-columns:40% 52%;justify-content:space-between;align-items:stretch}
+.ct-info{display:flex;flex-direction:column}
+.reach{display:grid;row-gap:44px}
+.reach dt{font-size:var(--t-small);font-weight:500;color:var(--ink)}
+.reach div:first-child dt{text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.reach dd{margin-top:12px;font:560 clamp(20px,1.7vw,26px)/1.3 var(--sans);letter-spacing:-.02em}
+.reach a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.reach-addr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px}
+.reach-addr dt{grid-column:1/-1}
+.reach .reach-addr dd{font:400 16px/1.55 var(--sans);letter-spacing:-.011em;margin-top:16px}
+.addr-name{display:block;font-weight:600}
+.addr{display:block}
+.map-pick{display:inline-flex;align-items:center;gap:10px;margin-top:10px;padding:0;font:500 15px/1.4 var(--sans);letter-spacing:-.01em;color:var(--text)}
+.map-pick svg{width:16px;height:16px;stroke-width:1.6;transition:transform .2s var(--ease)}
+.map-pick:hover svg{transform:translateX(3px)}
+.map-pick[aria-pressed="true"]{cursor:default;font-weight:600}
+.map-pick[aria-pressed="true"] svg{display:none}
+.map-pick[aria-pressed="true"] .mp-label{position:relative;isolation:isolate;padding:0 .12em}
+.map-pick[aria-pressed="true"] .mp-label::before{content:"";position:absolute;z-index:-1;inset:.12em -.16em .02em -.14em;background:var(--aqua-tint);border-radius:2px}
+.map-pick:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:2px}
+.st-map{position:relative;flex:1 1 auto;min-height:280px;margin-top:48px;overflow:hidden;border-radius:16px;background:var(--aqua-soft)}
+.st-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ct-book{display:flex;flex-direction:column;min-width:0}
+.st-ready{margin:0;font:620 clamp(28px,2.6vw,38px)/1.1 var(--sans);letter-spacing:-.035em;text-box-trim:trim-start;text-box-edge:cap alphabetic}
+.form-intro{margin:16px 0 32px;color:var(--ink)}
+.contact-form{display:grid;gap:28px}
+.field-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.field{display:grid;gap:8px;min-width:0}
+.field label,.checks legend{font-size:var(--t-small);font-weight:500;line-height:1.4}
+.req{color:var(--ink)}
+.field input:not([type=checkbox]),.field textarea{width:100%;min-height:52px;padding:12px 16px;font:400 17px/1.5 var(--sans);color:var(--text);background:#fff;border:1px solid var(--field);border-radius:6px;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:120px}
+.field input:not([type=checkbox]):hover,.field textarea:hover{border-color:var(--navy)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.field [aria-invalid="true"]{border-color:#a3263b}
+.field-error{font-size:var(--t-small);color:#a3263b}
+/* their checkbox groups, as on their form: several options can be ticked */
+.checks legend{padding:0;margin-bottom:12px}
+.check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 20px}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:15px;line-height:1.4;cursor:pointer}
+.check input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--navy);cursor:pointer}
+.check:hover span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:8px}
+.form-foot .button{margin:0}
+.form-note{font-size:var(--t-small);line-height:1.5;max-width:36ch}
+.form-note:empty{display:none}
+
+/* ---------- footer (f-v1, owner rules: no menu column, no addresses, columns sized to their text) ---------- */
+.site-footer{background:var(--foot);padding:104px 0 32px}
+.footer-top{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,max-content);gap:48px 80px}
+.footer-brand{display:grid;justify-items:start;align-content:start}
+.footer-brand img{height:64px;width:auto}
+.footer-col{min-width:0}
+.footer-col h2{font:600 17px/1.4 var(--sans);letter-spacing:-.01em;margin-bottom:14px;text-box-trim:none}
+.footer-col ul{display:grid;gap:6px}
+.footer-col a{font-size:15px;line-height:1.45}
+.footer-base{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 64px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line)}
+.footer-base p{font-size:var(--t-small);line-height:1.5}
+
+/* ---------- breakpoints ---------- */
+@media(max-width:1240px){
+.sv-head{grid-template-columns:1fr;align-items:start;margin-bottom:80px}
+.issue-list{columns:2}
+}
+@media(max-width:1020px){
+.phone{display:none}
+.opening{display:block;padding:40px 0 44px}
+h1{font-size:min(5.2vw,46px);margin-bottom:24px}
+.opening p{max-width:46ch}
+.svc-text,.cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}
+.ins-row,.issues{grid-template-columns:100%;row-gap:24px}
+.issue-list{columns:3}
+.split,.about,.ready{grid-template-columns:100%;gap:48px}
+.about-photo{max-width:640px}
+/* contact stacks: details, then the form, then the map */
+.st-contact{display:flex;flex-direction:column}
+.ct-info{display:contents}
+.reach{order:1;margin-bottom:72px}
+.ct-book{order:2}
+.st-map{order:3;flex:none;width:100%;margin-top:72px;min-height:0;height:400px}
+}
+@media(max-width:820px){
+:root{--section:88px}
+.wrap{width:calc(100% - 48px)}
+header{z-index:20}
+.logo{height:64px}
+h1{font-size:calc((100vw - 48px) / 15)}
+.opening p{max-width:36ch;font-size:19px}
+.hero-photo{aspect-ratio:3/2}
+.reach{grid-template-columns:1fr 1fr;column-gap:32px}
+.reach .reach-addr{grid-column:1/-1}
+.footer-base{flex-direction:column;align-items:start;gap:12px}
+.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ins-plans{columns:2}
+}
+@media(max-width:620px){
+:root{--section:60px;--top-less:6px}
+.sv-head{gap:32px;margin-bottom:48px}
+.intro p,.tm-lead{margin-top:20px;font-size:18px}
+main h2{font-size:clamp(28px,7.6vw,32px)}
+h3{font-size:21px}
+.button{padding:10px 20px;gap:16px;font-size:15px}
+.svc-text,.cols{grid-template-columns:1fr;gap:40px}
+.cols{margin-top:64px}
+.issues{margin-top:64px;padding-top:40px}
+.issue-list{columns:2;column-gap:24px}
+.ins-row{padding:36px 0}
+.reach{grid-template-columns:1fr;row-gap:36px;margin-bottom:56px}
+.field-pair{grid-template-columns:1fr}
+.st-map{margin-top:56px;height:320px}
+.footer-top{grid-template-columns:repeat(2,max-content);gap:40px 48px}
+.footer-brand{grid-column:1/-1}
+.site-footer{padding:72px 0 28px}
+.split,.about,.ready{gap:36px}
+.split-body .arrow-link,.about-body .arrow-link{margin-top:28px}
+.sign{margin-top:28px}
+.slide-pause{right:12px;bottom:12px;width:40px;height:40px}
+}
+@media(max-width:520px){
+.opening{padding-top:24px}
+h1{font-size:clamp(30px,8.4vw,40px);line-height:1.08}
+.opening p{font-size:18px}
+.hero-photo{aspect-ratio:4/3}
+.reach-addr{column-gap:20px}
+.reach a[href^="mailto"]{font-size:min(22px,calc((100vw - 48px) / 17.5))}
+.logo{height:52px}
+.check-grid{grid-template-columns:1fr 1fr;gap:10px 16px}
+.footer-top{column-gap:40px}
+}
+
+/* ---------- phone menu (f-v1): hamburger, panel slides down from the top. Six page links, so it switches at 1360 (one row above that) ---------- */
+.menu-toggle .bars{position:relative;display:block;width:26px;height:18px}
+.menu-toggle .bars i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:var(--text);transition:transform .45s var(--ease),opacity .2s,top .45s var(--ease)}
+.menu-toggle .bars i:nth-child(1){top:0}
+.menu-toggle .bars i:nth-child(2){top:8px}
+.menu-toggle .bars i:nth-child(3){top:16px}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(1){top:8px;transform:rotate(45deg)}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded=true] .bars i:nth-child(3){top:8px;transform:rotate(-45deg)}
+@media(max-width:1360px){
+header{z-index:20}
+header>a:first-child,.menu-toggle{position:relative;z-index:3}
+.menu-toggle{display:grid;place-items:center;width:48px;height:48px;margin-right:-11px;order:3}
+.phone{margin-left:auto}
+#main-nav{display:flex;position:absolute;top:0;left:calc((100vw - 100%) / -2);right:calc((100vw - 100%) / -2);z-index:2;flex-direction:column;align-items:stretch;gap:0;padding:128px calc((100vw - 100%) / 2) 32px;background:var(--paper);border-radius:0 0 28px 28px;box-shadow:0 10px 20px rgba(22,25,29,.12),0 30px 60px rgba(22,25,29,.18);font-size:24px;font-weight:540;letter-spacing:-.025em;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .55s var(--ease),visibility 0s .55s;max-height:100svh;overflow:auto}
+#main-nav.is-open{visibility:visible;clip-path:inset(0 0 -140px 0);transition:clip-path .55s var(--ease),visibility 0s}
+#main-nav a{padding:12px 0;opacity:0;transform:translateY(-10px);transition:opacity .3s,transform .5s var(--ease)}
+#main-nav a:hover{text-decoration:none}
+#main-nav.is-open a{opacity:1;transform:none}
+#main-nav .mobile-phone{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:24px;padding:16px 24px;border-radius:40px;background:var(--navy);color:#fff;font-size:17px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+#main-nav .mobile-phone svg{color:#fff}
+}
+@media(max-width:820px){
+#main-nav{left:-24px;right:-24px;padding:104px 24px 32px;font-size:22px}
+#main-nav a{padding:10px 0}
+}
+@media(min-width:1361px){#main-nav a{font-size:14px}}
+@media(max-width:1020px){.reach div:first-child dt{text-box-trim:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* phones: long list items never break inside (no lone word): issues flow in rows, plans and form options one per line */
+@media(max-width:520px){
+.issue-list{columns:auto;display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:0}
+.issue-list li{padding:0;white-space:nowrap}
+.ins-plans{columns:1}
+.check-grid{grid-template-columns:1fr;gap:10px}
+}
+
+/* owner: no lines between rows or above the footer base */
+.issues,.ins-row,.footer-base{border-top:0}
+/* owner: For Professionals text centered vertically against the photo */
+.about.pro{align-items:center}
+/* owner: map was far too tall (it stretched to the bottom of the long form); now a square under the details */
+@media(min-width:1021px){.st-map{flex:none;aspect-ratio:1;min-height:0;height:auto}}
+/* owner: no underline on checkbox options */
+.check:hover span{text-decoration:none}
+/* owner: on desktop the map ends level with the "United Healthcare" checkbox row (height set in script.js) */
+@media(min-width:1021px){.st-map{aspect-ratio:auto;height:var(--map-h,520px)}}
+/* owner: more separation between the form's checkbox groups */
+#contact form .checks{margin-block:12px}
+/* owner: arrow links in the same dark blue as the buttons */
+.arrow-link,.map-pick{color:var(--navy)}
+/* owner: header logo a little smaller */
+.logo{height:56px}
+@media(max-width:1020px){.logo{height:50px}}
+@media(max-width:620px){.logo{height:42px}}
+.footer-brand img{height:56px}
