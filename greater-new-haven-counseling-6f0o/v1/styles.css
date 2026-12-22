@@ -105,9 +105,15 @@ h1{font-weight:620;font-size:clamp(38px,4.2vw,60px);line-height:1.1;letter-spaci
 .staff li{display:flex;flex-direction:column;align-items:flex-start}
 .staff li[hidden]{display:none}
 .staff h3{font-size:21px}
+
+.staff>li{position:relative}
+.staff>li h3 .read{display:block;width:100%;color:inherit;text-align:inherit;letter-spacing:inherit;text-wrap:inherit;text-box-trim:inherit;text-box-edge:inherit;transition:opacity .2s}
+.staff>li h3 .read::after{content:"";position:absolute;inset:0}
+.staff>li h3 .read:focus-visible{outline:none}
+.staff>li h3 .read:focus-visible::after{outline:3px solid var(--btn);outline-offset:8px;border-radius:8px}
+@media(hover:hover){.staff>li:hover h3 .read{opacity:.66}}
 .role{margin-top:18px;font-size:16px;line-height:1.55;color:var(--ink)}
 .role span{display:block;text-wrap:balance}
-.read{margin-top:calc(23px - 8px);padding:0}
 
 
 .bio{width:min(760px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:56px;border:0;border-radius:var(--radius);background:#fff;color:var(--text);box-shadow:0 24px 64px rgba(28,56,58,.3);overscroll-behavior:contain}
@@ -274,7 +280,6 @@ h1{font-size:clamp(33px,9.4vw,42px)}
 .staff{gap:56px 24px;margin-top:64px}
 .staff h3{font-size:19px}
 .role{font-size:15px}
-.read{margin-top:calc(20px - 8px)}
 .rates{grid-template-columns:minmax(0,1fr);row-gap:48px}
 .rates p{margin-top:28px}
 #rates .arrow-link{margin-top:44px}
