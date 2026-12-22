@@ -112,12 +112,9 @@ h1{font-weight:620;font-size:clamp(38px,4.6vw,66px);line-height:1.08;letter-spac
 .does{color:var(--text)}
 
 .people>li{position:relative}
-.people>li h3 .p-open{display:block;width:100%;color:inherit;text-align:inherit;letter-spacing:inherit;text-wrap:inherit;text-box-trim:inherit;text-box-edge:inherit;transition:opacity .2s}
-.people>li h3 .p-open::after{content:"";position:absolute;inset:0}
-.people>li h3 .p-open:focus-visible{outline:none}
-.people>li h3 .p-open:focus-visible::after{outline:3px solid var(--btn);outline-offset:8px;border-radius:8px}
-@media(hover:hover){.people>li:hover h3 .p-open{opacity:.66}}
-.people>li h3 .p-open::after{bottom:88px}
+.people .arrow-link{margin-top:22px;padding:0}
+.people>li .p-open::after{content:"";position:absolute;inset:0}
+.people>li .p-open::after{bottom:88px}
 
 
 .bio{width:min(780px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:48px;border:0;border-radius:var(--radius);background:#fff;color:var(--text);box-shadow:0 24px 64px rgba(28,44,70,.3);overscroll-behavior:contain}
@@ -238,7 +235,7 @@ header .brand{position:relative;z-index:31}
 .opening{grid-template-columns:minmax(0,1fr) minmax(0,400px)}
 .people{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;margin-bottom:-72px}
 .more{padding-bottom:72px}
-.people>li h3 .p-open::after{bottom:72px}
+.people>li .p-open::after{bottom:72px}
 .terms{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:72px}
 }
 @media(max-width:999px){
@@ -275,7 +272,7 @@ header .brand{position:relative;z-index:31}
 @media(max-width:699px){
 .people{grid-template-columns:100%;margin-bottom:-64px}
 .more{padding-bottom:64px}
-.people>li h3 .p-open::after{bottom:64px}
+.people>li .p-open::after{bottom:64px}
 }
 @media(max-width:620px){
 :root{--section:60px;--head-gap:44px;--t-small:15px;--t3:20px}
@@ -382,7 +379,7 @@ main .kids-top .kids-intro{max-width:none}
 .initials{font-size:30px}
 .meta{text-wrap:balance}
 .more{display:flex;flex-direction:column;align-items:center;align-self:center;padding-bottom:0}
-.people>li h3 .p-open::after{bottom:0}
+.people>li .p-open::after{bottom:0}
 .does{max-width:30ch;text-wrap:balance}
 
 
