@@ -1,4 +1,3 @@
-/* Meet our team: license filter for the three review options. */
 (function () {
   var names = { lcsw: 'LCSW', lmsw: 'LMSW', mhc: 'MHC', lmft: 'LMFT' };
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,7 +49,7 @@
   });
 })();
 
-/* Drag the button rows sideways with a mouse (touch already swipes). */
+
 (function () {
   document.querySelectorAll('.tm-filter .chips, #services .choices').forEach(function (row) {
     var down = false, moved = false, startX = 0, startLeft = 0;
@@ -78,4 +77,36 @@
     }, true);
     row.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
+})();
+
+
+(function () {
+  var dlg = document.querySelector('.bio'), last = null;
+  if (!dlg) return;
+  document.querySelectorAll('.p-open').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var person = b.closest('.tm-person');
+      var data = person.querySelector('template').content;
+      last = b;
+      dlg.querySelector('#bio-name').textContent = b.textContent;
+      dlg.querySelector('.bio-cred').innerHTML = data.querySelector('[data-cred]').innerHTML;
+      var face = person.querySelector('.tm-photo').cloneNode(true);
+      var img = face.querySelector('img');
+      if (img) img.removeAttribute('loading');
+      dlg.querySelector('.bio-photo').replaceChildren(face);
+      dlg.querySelector('.bio-body').innerHTML = data.querySelector('[data-body]').innerHTML;
+      dlg.showModal();
+      dlg.scrollTop = 0;
+    });
+  });
+  dlg.querySelector('.bio-close').addEventListener('click', function () { dlg.close(); });
+
+  var downOutside = false;
+  function outside(e) {
+    var r = dlg.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  }
+  dlg.addEventListener('pointerdown', function (e) { downOutside = e.target === dlg && outside(e); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg && downOutside && outside(e)) dlg.close(); });
+  dlg.addEventListener('close', function () { if (last) last.focus({ preventScroll: true }); });
 })();
