@@ -321,7 +321,7 @@ html:not(.is-stuck) .bar-in::before{background:var(--lilac-bg)}
 @media (max-width:1200px){.scale .s8{display:none}}
 @media (max-width:899px){.site-footer .copy{order:3;margin:0}}
 .scale em{font-style:normal}
-@media (max-width:640px){.scale em,.scale .s10{display:none}}
+@media (max-width:640px){.scale .s10{display:none}.scale{font-size:clamp(11px,3.3vw,15px)}.scale span:nth-child(2){padding-left:3.4vw}}
 @media (max-width:760px){.caps{gap:52px}}
 @media (max-width:760px){.treat .tms{min-height:0!important}}
 :root{--link:#0f6b75}
