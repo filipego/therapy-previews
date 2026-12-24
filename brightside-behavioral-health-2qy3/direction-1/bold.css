@@ -583,3 +583,10 @@ html.menu-open .bar-in{background:var(--sun-soft)}
   .js .bar-in{transition:width .7s cubic-bezier(.45,.05,.15,1),padding .7s cubic-bezier(.45,.05,.15,1),background-color .3s ease,box-shadow .3s ease}
   .js .bar .brand img{transition:transform .7s cubic-bezier(.45,.05,.15,1)}
 }
+.bar .brand{position:relative}
+.bar .brand .lg-b{position:absolute;left:0;top:0;opacity:0}
+html:is(.is-stuck,.menu-open) .bar .brand .lg-b{opacity:1}
+html:is(.is-stuck,.menu-open) .bar .brand .lg-a{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .js .bar .brand img{transition:transform .7s cubic-bezier(.45,.05,.15,1),opacity .35s ease}
+}
