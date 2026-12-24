@@ -333,3 +333,10 @@ html:not(.is-stuck) .bar-in::before{background:var(--lilac-bg)}
   .js .cap .cap-t,.js .cap:not(.in) .cap-t{opacity:1;transition:none}
 }
 @media (min-width:1001px){.place{grid-template-columns:minmax(0,1fr) clamp(420px,calc((100% - var(--gut))*.38),560px);column-gap:clamp(56px,11vw,200px)}}
+@media (max-width:899px){
+  .bar,.is-stuck .bar,html.menu-open .bar{filter:none}
+  html.menu-open .bar{transform:none}
+  .js .bar-in::before,.is-stuck .bar-in::before{clip-path:none;border-radius:26px}
+  .is-stuck .bar-in::before{box-shadow:0 12px 22px rgba(6,67,70,.14)}
+  html.menu-open .bar-in::before{box-shadow:none}
+}
