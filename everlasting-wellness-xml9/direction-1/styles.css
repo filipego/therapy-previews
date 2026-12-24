@@ -375,7 +375,8 @@ h3 a .arr{width:.86em;height:.86em;margin-left:.12em;vertical-align:-.1em;color:
   .m-sheet{margin:4px 0 18px;padding:18px 22px;border-radius:26px;background:#fff}
   .m-sheet a{display:block;padding:9px 4px;color:var(--ink);font-size:17px;font-weight:480;line-height:1.35}
   .m-sheet .dd-t a{font-weight:700}
-    .m-lotus{position:fixed;z-index:-1;left:0;right:0;bottom:0;width:min(100%,520px);height:auto;margin-inline:auto;overflow:visible;pointer-events:none}
+    .m-lotus{position:fixed;z-index:-1;left:0;right:0;bottom:0;width:min(100%,520px);height:auto;margin-inline:auto;overflow:visible;pointer-events:none;transition:opacity .3s}
+  .menu:has(.m-name[aria-expanded=true]) .m-lotus{opacity:0}
   .menu:not([data-open]) .m-lotus{display:none}
   .js .m-lotus path{animation:m-open 1.2s cubic-bezier(.36,0,.16,1) calc(.15s + var(--k)*170ms) both}
   @keyframes m-open{from{transform:rotate(var(--r)) scale(.4);opacity:0}}
