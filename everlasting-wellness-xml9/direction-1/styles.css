@@ -275,7 +275,7 @@ h3 a .arr{width:.86em;height:.86em;margin-left:.12em;vertical-align:-.1em;color:
 .soc ul{display:grid;grid-template-columns:auto auto;column-gap:36px}
 .foot a{transition:color .2s}
 @media (hover:hover){.foot a:hover{color:var(--link)}}
-.foot-base{display:grid;grid-template-columns:1fr minmax(0,min(620px,39vw)) 1fr;column-gap:32px;align-items:end;margin-top:clamp(26px,2.6vw,42px)}
+.foot-base{display:grid;grid-template-columns:1fr minmax(0,min(620px,39vw)) 1fr;column-gap:32px;align-items:end;margin-top:clamp(84px,7.6vw,120px)}
 .foot-base>*{min-width:0}
 .copy{padding-bottom:26px;font-size:15px;line-height:1.5}
 .lotuses{display:block;width:100%;height:auto;overflow:visible}
@@ -407,7 +407,7 @@ h3 a .arr{width:.86em;height:.86em;margin-left:.12em;vertical-align:-.1em;color:
   .ct-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px}.ways dd{font-size:16.5px}
   .offices{--form:46vw}
   .foot-in{grid-template-columns:1fr auto;row-gap:32px}.foot-side{grid-row:1/3}.foot-col{grid-column:2}.foot-col.soc{order:2}
-  .foot-base{grid-template-columns:auto 1fr;row-gap:22px}.lotuses.wide,.lotuses:not(.slim){grid-column:1/-1;grid-row:2;max-width:560px;margin-inline:auto}
+  .foot-base{grid-template-columns:auto 1fr;row-gap:52px;margin-top:64px}.lotuses.wide,.lotuses:not(.slim){grid-column:1/-1;grid-row:2;max-width:560px;margin-inline:auto}
   .copy,.fb-end{padding-bottom:0}
 }
 @media (max-width:760px){
@@ -486,7 +486,7 @@ h3 a .arr{width:.86em;height:.86em;margin-left:.12em;vertical-align:-.1em;color:
   .foot-in{display:block}.foot-brand img{height:70px}.foot-badge{height:54px}
   .foot-col{margin-top:34px;font-size:min(16.5px,4.4vw)}.foot-in{display:flex;flex-direction:column}.foot-in>.foot-col.soc{order:2}
   .soc ul{justify-content:start;column-gap:40px}
-  .foot-base{display:flex;flex-direction:column;align-items:stretch;gap:24px;margin-top:32px}
+  .foot-base{display:flex;flex-direction:column;align-items:stretch;gap:48px;margin-top:52px}
   .lotuses:not(.slim){display:none}.lotuses.slim{display:block;order:2;margin:0;width:100%;max-width:none}
   .fb-end{order:1;text-align:left}
   .copy{order:3;font-size:12px}
