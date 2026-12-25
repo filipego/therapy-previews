@@ -19,7 +19,7 @@
   var land = document.createElement("div");
   land.className = "m-land";
   land.setAttribute("aria-hidden", "true");
-  $(".land").forEach(function (s) { land.insertAdjacentHTML("beforeend", s.outerHTML.replace(/lg-/g, "mg-")); });
+  $(".land").forEach(function (s) { land.insertAdjacentHTML("beforeend", s.outerHTML.replace(/lg-/g, "mg-").replace("1600 508", "1600 470").replace("390 372", "390 330")); });
   menu.appendChild(land);
   function setMenu(open) {
     root.classList.toggle("menu-open", open);

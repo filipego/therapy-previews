@@ -168,16 +168,16 @@ h3{font-size:clamp(20px,calc(15.5px + .72vw),27px);line-height:1.22;letter-spaci
 .addr{margin-top:14px;color:var(--ink);font-size:clamp(23px,calc(11px + 1.5vw),36px);font-weight:560;letter-spacing:-.026em;line-height:1.26}
 .where .more{margin-top:24px}
 
-.foot{overflow:clip;padding-top:clamp(84px,7.4vw,124px);background:#fff}
-.foot-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr}
+.foot{position:relative;overflow:clip;padding-top:clamp(84px,7.4vw,124px);background:#fff}
+.foot-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto}
 .foot .brand{justify-self:start}.foot .brand img{width:280px}
-.foot-col{grid-row:1/3;grid-column:2}
+.foot-col{grid-column:2}
 .foot h2{font-size:18px;font-weight:620;letter-spacing:-.01em;line-height:1.3}
 .foot-col ul{margin-top:12px}
 .foot-col li{padding-block:4px;color:var(--ink);line-height:1.5}
-.copy{grid-column:1;grid-row:2;align-self:start;margin:clamp(96px,8vw,140px) 0 -110px;color:var(--ink);font-size:14.5px;line-height:1.5}
-.copy a{margin-left:18px;white-space:nowrap}
-@media (hover:hover){.copy a:hover{color:var(--link)}}
+.foot-base{position:absolute;inset:auto 0 clamp(14px,1.5vw,26px);z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-inline:var(--side);color:var(--ink);font-size:14.5px;line-height:1.4}
+.foot-base a{flex:none}
+@media (hover:hover){.foot-base a:hover{color:var(--link)}}
 .land-row{display:flex;justify-content:center;margin-top:clamp(76px,7.6vw,132px);pointer-events:none}
 .land{flex:none;display:block;height:auto;overflow:hidden}
 .land-wide{width:100%}
@@ -352,8 +352,7 @@ html:not(.js) .menu-btn{display:none}
   .foot-in{display:block}
   .foot .brand{display:block}.foot .brand img{width:230px}
   .foot-col{margin-top:34px}
-  .copy{display:flex;flex-direction:column-reverse;margin:52px 0 0;font-size:12.5px}
-  .copy a{margin:0 0 10px;font-size:14px}
+  .foot-base{bottom:16px;font-size:12.5px}.foot-base p{text-wrap:balance}
   .land-row{margin-top:60px}
   .land-wide{display:none}.land-slim{display:block}
   .m-land .land-slim{display:block}.m-land .land-wide{display:none}
