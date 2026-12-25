@@ -78,11 +78,11 @@ main>section{overflow-x:clip}
 .hero-go p{color:var(--ink);font-size:clamp(17px,1.2vw,20px);line-height:1.5}
 .hero-go .btn{margin-top:clamp(26px,2.1vw,36px)}
 .sea{margin-top:12px}
-.isle{height:auto;max-width:none;pointer-events:none}
-.isle-wide{width:max(100%,1240px);margin-left:clamp(-24px,calc((100vw - 1240px)*.04),0px)}
-.isle-phone{display:none;width:100%}
+.isle{width:100%;height:auto;max-width:none;pointer-events:none}
+.isle-mid,.isle-phone{display:none}
 .town text{fill:var(--ink);font-family:var(--font);font-size:21px;font-weight:600;letter-spacing:-.2px}
-.isle-phone text{font-size:15.5px}
+.lead{fill:none;stroke:var(--ink);stroke-opacity:.55}
+.isle-phone text{font-size:15px}
 .face-open{color:var(--ink);font-size:clamp(16.5px,1.06vw,18.5px);font-weight:560;letter-spacing:-.008em;line-height:1.35}
 .face-open::after{content:"";position:absolute;inset:0;border-radius:36px}
 .face-open:focus-visible{outline:none}.face-open:focus-visible::after{outline:2.5px solid var(--go);outline-offset:6px}
@@ -278,8 +278,14 @@ main>section{overflow-x:clip}
 }
 
 @media (max-width:1400px){.isle-wide text{font-size:23px}}
-@media (max-width:600px){.sea{margin-top:0}.isle-wide{display:none}.isle-phone{display:block}}
-@media (max-width:375px){.isle-phone text{font-size:17.4px}}
+@media (max-width:1239.9px){.isle-wide,.step-off{display:none}.isle-mid{display:block}.isle-mid text{font-size:25px}}
+@media (max-width:1040px){.isle-mid text{font-size:27.6px}}
+@media (max-width:900px){.isle-mid text{font-size:30.6px}}
+@media (max-width:799.9px){.isle-mid text{font-size:32px}}
+@media (max-width:760.9px){.sea{margin-top:10px}.isle-mid{display:none}.isle-phone{display:block}.isle-phone text{font-size:11px}}
+@media (max-width:600px){.isle-phone text{font-size:13px}}
+@media (max-width:480px){.isle-phone text{font-size:15px}}
+@media (max-width:375px){.isle-phone text{font-size:17.2px}}
 @media (max-width:1240px){
   .bar-in{height:116px}.brand img{height:82px}
   .people{column-gap:16px}.who-ph,.who-open::after{border-radius:22px}

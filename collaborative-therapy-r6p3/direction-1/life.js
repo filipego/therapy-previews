@@ -322,29 +322,52 @@
     };
   }
 
+  var seas = {
+    wide: {
+      width: 1733, out: 72, grow: 1,
+      lanes: {
+        far: [[-100, 44], [120, 47], [262, 50], [450, 61], [640, 74], [1000, 62], [1400, 44], [1600, 40], [1840, 37]],
+        near: [[-100, 96], [120, 93], [262, 92], [450, 106], [640, 122], [968, 146], [1130, 128], [1290, 100], [1430, 82], [1600, 78], [1840, 75]],
+        south: [[-100, 589], [210, 588], [500, 566], [850, 538], [1200, 518], [1560, 470], [1840, 438]],
+        coast: [[-100, 630], [210, 629], [600, 612], [1200, 566], [1560, 549], [1840, 540]]
+      },
+      boats: [["far", 640, 0.7, -1, "#6b7f9b", 6], ["near", 262, 0.92, 1, "#7b5a9c", 8], ["near", 968, 0.82, 1, "#7b5a9c", 8],
+        ["south", 1560, 0, 1, "#7b5a9c", 8.5], ["south", 210, 0, 1, "#6b7f9b", 8.5], ["coast", 1200, 0, -1, "#6b7f9b", 7.5]],
+      ferry: { a: [640, 444], b: [705, 437], r: 10.4, s: 0.55, stops: [0.8, 0.42], from: 14 },
+      gulls: [[863, 565.3, 225, 18.9, 1.2, 60, 3.24, 3.43, 0], [985.9, 530.8, 193, 18.4, 0.98, 60, 3.59, 0.29, 5], [751.7, 589, 219, 14.9, 0.9, 60, 2.97, 2.8, 9]]
+    },
+    mid: {
+      width: 1733, out: 90, grow: 1.35,
+      lanes: {
+        near: [[-120, 92], [120, 90], [262, 90], [450, 104], [640, 118], [968, 138], [1130, 124], [1290, 97], [1430, 80], [1600, 76], [1860, 73]],
+        coast: [[-120, 610], [210, 608], [600, 596], [1200, 560], [1560, 545], [1860, 536]]
+      },
+      boats: [["near", 262, 1.3, 1, "#7b5a9c", 10], ["near", 968, 1.15, 1, "#7b5a9c", 10], ["coast", 1240, 0, -1, "#6b7f9b", 10], ["coast", 250, 0, -1, "#6b7f9b", 10]],
+      ferry: { a: [640, 444], b: [705, 437], r: 10.4, s: 0.68, stops: [0.8, 0.42], from: 14 },
+      gulls: [[863, 565.3, 225, 18.9, 1.6, 60, 3.24, 3.43, 0], [985.9, 530.8, 193, 18.4, 1.35, 60, 3.59, 0.29, 5]]
+    },
+    phone: {
+      width: 390, out: 34, grow: 1,
+      lanes: {
+        sound: [[-60, 69], [66, 65], [150, 57], [230, 44], [285, 35], [315, 31], [450, 27]],
+        south: [[-60, 271], [100, 270], [200, 267], [262, 262], [330, 248], [450, 230]]
+      },
+      boats: [["sound", 62, 0.6, 1, "#7b5a9c", 3.6], ["sound", 228, 0.52, 1, "#7b5a9c", 3.6], ["south", 316, 0.66, -1, "#6b7f9b", 4]],
+      ferry: { a: [127, 202.6], b: [135.5, 199.3], r: 3, s: 0.29, stops: [0.9, 0.1], from: 14 },
+      gulls: [[319.8, 206.7, 51, 7.1, 0.6, 44, 5.93, 5.9, 0], [317.4, 176.4, 30.5, 8, 0.5, 44, 1.22, 2.94, 4]]
+    }
+  };
   function Sea(svg) {
-    var small = svg.classList.contains("isle-phone"), box = svg.querySelector(".afloat"), glow = svg.querySelectorAll(".glow");
+    var sea = seas[svg.classList.contains("isle-phone") ? "phone" : svg.classList.contains("isle-mid") ? "mid" : "wide"], box = svg.querySelector(".afloat"), glow = svg.querySelectorAll(".glow");
     function make(tag, at, into) { var e = document.createElementNS(NS, tag), k; for (k in at) e.setAttribute(k, at[k]); (into || box).appendChild(e); return e; }
     function p1(x, y) { return n1(x) + " " + n1(y); }
     box.textContent = "";
 
-    var W = small ? 390 : 1733, out = small ? 40 : 72, round = W + 2 * out;
-    var lanes = small ? {
-      far: [[-60, 60], [96, 62], [200, 56], [300, 53], [450, 52]],
-      near: [[-60, 86], [75, 88], [140, 87], [220, 88], [292, 84], [450, 84]],
-      south: [[-60, 404], [60, 402], [200, 397], [306, 392], [450, 386]]
-    } : {
-      far: [[-100, 44], [120, 47], [262, 50], [450, 61], [640, 74], [1000, 62], [1400, 44], [1600, 40], [1840, 37]],
-      near: [[-100, 96], [120, 93], [262, 92], [450, 106], [640, 122], [968, 146], [1130, 128], [1290, 100], [1430, 82], [1600, 78], [1840, 75]],
-      south: [[-100, 589], [210, 588], [500, 566], [850, 538], [1200, 518], [1560, 470], [1840, 438]],
-      coast: [[-100, 630], [210, 629], [600, 612], [1200, 566], [1560, 549], [1840, 540]]
-    };
-    var boats = (small ? [["far", 96, 0.72, 1, "#7b5a9c", 4.2], ["near", 292, 0.6, -1, "#6b7f9b", 3.4], ["south", 306, 0.8, -1, "#6b7f9b", 4.6]]
-      : [["far", 640, 0.7, -1, "#6b7f9b", 6], ["near", 262, 0.92, 1, "#7b5a9c", 8], ["near", 968, 0.82, 1, "#7b5a9c", 8],
-        ["south", 1560, 0, 1, "#7b5a9c", 8.5], ["south", 210, 0, 1, "#6b7f9b", 8.5], ["coast", 1200, 0, -1, "#6b7f9b", 7.5]]).map(function (b, i) {
+    var out = sea.out, round = sea.width + 2 * out;
+    var boats = sea.boats.map(function (b, i) {
       var g = make("g", { "class": "sail" });
       make("use", { href: "#wake" }, g);
-      return { g: g, hull: make("use", { href: "#sloop", fill: b[4] }, g), lane: lanes[b[0]], x: b[1], size: b[2], way: b[3], speed: b[5], at: i * 1.7 };
+      return { g: g, hull: make("use", { href: "#sloop", fill: b[4] }, g), lane: sea.lanes[b[0]], x: b[1], size: b[2], way: b[3], speed: b[5], at: i * 1.7 };
     });
     function along(L, x) {
       var i = 1; while (i < L.length - 2 && x > L[i][0]) i++;
@@ -354,12 +377,12 @@
       return (2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * m0 + (3 * t2 - 2 * t3) * b[1] + (t3 - t2) * m1;
     }
     function sail(b, t) {
-      var x = wrap(b.x + out + b.way * b.speed * t, round) - out, y = along(b.lane, x), s = b.size || 1.08 - (588 - y) * 0.00237;
+      var x = wrap(b.x + out + b.way * b.speed * t, round) - out, y = along(b.lane, x), s = b.size || sea.grow * (1.08 - (588 - y) * 0.00237);
       set(b.g, "transform", "translate(" + p1(x, y) + ") scale(" + n2(s * b.way) + " " + n2(s) + ")");
       set(b.hull, "transform", "translate(0 " + n2(0.5 * sin(t * 0.8 + b.at)) + ") rotate(" + n2(1.5 * sin(t * 0.62 + b.at)) + ")");
     }
 
-    var F = small ? { a: [309.5, 312], b: [341, 309], r: 7, s: 0.4, stops: [0.66, 0.58] } : { a: [640, 444], b: [705, 437], r: 10.4, s: 0.55, stops: [0.8, 0.42] };
+    var F = sea.ferry;
     var E = 0.42, V = 0.34, R = F.r / E, tilt = (F.b[1] - F.a[1]) / (F.b[0] - F.a[0]), run_ = F.b[0] - F.a[0], full = 2 * run_ + 2 * PI * R;
     function route(d) {
       d = wrap(d, full);
@@ -416,7 +439,7 @@
       var fast = (where(t + 0.05) - where(t - 0.05)) / 0.1 / (full / 2 / leg), foam = "";
       if (fast > 0.06) [[-3.4, 9], [3.4, 15]].forEach(function (w) {
         for (var i = 0; i <= 4; i++) {
-          var q = route(d - s * 34 - i / 4 * w[1] * hold(fast, 0, 1)), k = w[0] * s;
+          var q = route(d - s * 34 - i / 4 * w[1] * (s / 0.55) * hold(fast, 0, 1)), k = w[0] * s;
           foam += (i ? "L" : "M") + n2(q[0] - k * sin(q[2])) + " " + n2(q[1] + k * cos(q[2]) * V + s * 1.5);
         }
       });
@@ -424,8 +447,7 @@
       set(fp.foam, "stroke-opacity", n2(hold(fast * 1.2, 0, 1)));
     }
 
-    var gulls = (small ? [[113.6, 401.3, 57, 8.7, 0.84, 46, 6.01, 3.53, 0], [184.7, 388.3, 78, 9.4, 0.68, 46, 5.54, 3.88, 4]]
-      : [[863, 565.3, 225, 18.9, 1.2, 60, 3.24, 3.43, 0], [985.9, 530.8, 193, 18.4, 0.98, 60, 3.59, 0.29, 5], [751.7, 589, 219, 14.9, 0.9, 60, 2.97, 2.8, 9]]).map(function (g) {
+    var gulls = sea.gulls.map(function (g) {
       var e = make("g", { "class": "gull" }), white = { fill: "#fff", stroke: "#93a1a7", "stroke-width": n2(0.7 * g[4]), "stroke-linejoin": "round" };
       return { g: g, a: make("path", white, e), b: make("path", white, e), tips: make("path", { fill: "#66737a" }, e), bill: make("path", { fill: "#dfa23a" }, e), body: make("path", white, e) };
     });
@@ -452,10 +474,10 @@
     }
     function pt2(p) { return n2(p[0]) + " " + n2(p[1]); }
 
-    var big = small ? 13.2 : 17;
+    var big = glow.length ? +glow[0].getAttribute("r") : 0;
     return function (t) {
       boats.forEach(function (b) { sail(b, t); });
-      ferry(t + (small ? 14.5 : 14));
+      ferry(t + F.from);
       gulls.forEach(function (g) { gull(g, t); });
       for (var i = 0; i < glow.length; i++) {
         var u = wrap(t, 13.5) - i * 4.5, k = u > 0 && u < 4.5 ? Math.pow(sin(PI * u / 4.5), 2) : 0;
