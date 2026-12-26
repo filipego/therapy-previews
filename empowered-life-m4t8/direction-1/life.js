@@ -539,7 +539,7 @@
         function strand(j, first) { return first === 2 ? D("C", [br[j], 400], [wr[j], 318], [wr[j], 239], "C", [wr[j], 160], [tr[j], 90], [tr[j], 26]) : D("M", [tr[j], first ? 26 : 36], "C", [tr[j], 90], [wr[j], 160], [wr[j], 239], "C", [wr[j], 318], [br[j], 400], [br[j], first ? 478 : 469]); }
         function hem2(xs) { var d = "", a, q; for (q = 1; q < xs.length; q++) { a = 1.7 - .6 * hold((34 - (xs[q] - xs[q - 1])) / 28, 0, 1); d += D("Q", [(xs[q] + xs[q - 1]) / 2, 478 + 2 * a], [xs[q], 478]); } return d; }
         var cloth = [P(strand(0, 1) + hem2(br) + strand(RINGS, 2) + "Z", "#a9bedb")], lines = [], deep, gapW;
-        for (i = 1; i <= RINGS; i++) { /* the inside of every fold turns darker as the folds get deeper */
+        for (i = 1; i <= RINGS; i++) {
           gapW = wr[i] - wr[i - 1]; deep = hold((26 - gapW) / 18, 0, 1);
           var m0 = function (r) { return mix(r[i - 1], r[i], .42); };
           if (i < RINGS || 1) cloth.push(P(D("M", [m0(tr), 30], "C", [m0(tr), 90], [m0(wr), 160], [m0(wr), 239], "C", [m0(wr), 318], [m0(br), 400], [m0(br), 478], "L", [br[i], 478], "C", [br[i], 400], [wr[i], 318], [wr[i], 239], "C", [wr[i], 160], [tr[i], 90], [tr[i], 30], "Z"), "#9ab1d2", { opacity: n2(.5 * deep) }));
@@ -576,7 +576,7 @@
 
       var SLANT = .06, FALL = 640, UMB = [[172, 1], [628, -1]], UK = .58, TILT = -8, GRIP = [110, -428], LIFT = 25;
       function onUmb(p, m) { var q = turned([p[0], p[1] - LIFT], GRIP, TILT); return [m[0] + m[1] * UK * q[0], 556 + UK * q[1]]; }
-      var CANOPY = UMB.map(function (m) { /* the outline from the back tip over the top to the front tip */
+      var CANOPY = UMB.map(function (m) {
         return curve([[-86, -722], [-76, -798], [-10, -866], [112, -866]], 14).concat(curve([[112, -866], [234, -866], [300, -798], [310, -722]], 14).slice(1)).map(function (p) { return onUmb(p, m); });
       });
       function roof(c, x) { var i, a, b; for (i = 1; i < c.length; i++) { a = c[i - 1]; b = c[i]; if ((x - a[0]) * (x - b[0]) <= 0 && a[0] !== b[0]) return mix(a[1], b[1], (x - a[0]) / (b[0] - a[0])); } return null; }
@@ -593,7 +593,7 @@
         }
         return r;
       })();
-      function rain(f) { /* f: how often everything has fallen through */
+      function rain(f) {
         var d = "", s = "", rings = [];
         DROPS.forEach(function (o) {
           var y = wrap(o.at + f * FALL, FALL) - 24, a = Math.max(y - 24, -30), b = Math.min(y, o.g), q = (y - o.g) / 62, x = o.x - SLANT * o.g, e, w;
@@ -817,7 +817,7 @@
         codependency: function (t) {
           var n = LEN.codependency, w = t / n * 2 * PI, a1 = loop(t, n, 13.2, 14.6, 20.4, 21.8), b1 = there(t, 7, 8.4, 12, 13.4), f = 7 * t / n + .13;
           var beatA = a1 * (sin(w * 5) + .5 * sin(w * 8 + 1)), beatB = b1 * (sin(w * 6 + 2) + .4 * sin(w * 9)), nodB = there(t, 2.2, 2.7, 2.8, 3.4) + there(t, 4.6, 5.1, 5.2, 5.8), nodA = there(t, 9, 9.5, 9.6, 10.2) + there(t, 11.4, 11.9, 12, 12.6), sa = 3 * sin(w), sb = 3 * sin(w * 2 + 1.3);
-          function umb(ink, dk, sway) { /* in the person's own measure, handle in the hand, leaning back a little so that the head is dry */
+          function umb(ink, dk, sway) {
             return [G(rot(TILT + sway, GRIP[0], GRIP[1]), [L("M112 -470V-826", "#6f7f92", 7), L("M112 -474V-428C112 -410 92 -410 92 -426", WOODD, 9), G("translate(0 " + -LIFT + ")", [P("M112 -866C-10 -866 -76 -798 -86 -722C-66 -740 -38 -740 -20 -722C0 -742 26 -742 46 -722C66 -744 156 -744 178 -722C198 -742 224 -742 244 -722C262 -740 290 -740 310 -722C300 -798 234 -866 112 -866Z", ink), L("M112 -862C68 -828 50 -778 46 -726M112 -862C156 -828 174 -778 178 -726M104 -864C26 -844 -10 -788 -20 -726M120 -864C198 -844 234 -788 244 -726", dk, 3.4), L("M112 -866V-880", "#6f7f92", 8)])])]; }
           var a = { H: [2 + sa, -384], N: [8 + .7 * sa, -576], fl: [50, 0, 42, -200], nl: [-44, 22, 2, -204], fa: [mix(8, 32, a1) + 3 * beatA, mix(34, 108, a1) + 13 * beatA, .1, 14 - 8 * beatA], na: [0, 80, 1, 0], head: { x: 0, y: 0, r: -1.5 * beatA + 6 * nodA, o: n2(mix(.35, .62 + .2 * sin(w * 21), a1)), sq: 0, br: n2(.6 + .3 * a1), f: .06, ly: 0 }, item: umb("#e2b160", "#cb9945", 0) };
           var b = { H: [0 + sb, -384], N: [8 + .7 * sb, -578], fl: [44, 0, 38, -200], nl: [-40, 20, 0, -204], fa: [mix(4, 30, b1) + 3 * beatB, mix(20, 100, b1) + 12 * beatB, .15, 10 * b1 - 6 * beatB], na: [0, 80, 1, 0], head: { x: 0, y: 0, r: 2 + 6 * nodB - 1.5 * beatB, o: n2(mix(.35, .62 + .2 * sin(w * 19), b1)), sq: 0, br: n2(.5 + .3 * b1), f: .02, ly: 0 }, item: umb("#8f84bb", "#776ca6", 0) };
